@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url'
 
 const root = resolve(import.meta.dirname, '..')
 await build({ root, build: { manifest: true } })
+await writeFile(resolve(root, 'dist/language-switch.css'), await readFile(resolve(root, 'src/language-switch.css')))
 const temporary = await mkdtemp(resolve(root, '.home-render-'))
 try {
   await build({ root, configFile: false, plugins: [react()], ssr: { noExternal: true }, build: { ssr: 'src/home-render.jsx', outDir: temporary, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'render.mjs' } } } })
@@ -27,6 +28,7 @@ try {
   let html = await readFile(resolve(root, 'dist/index.html'), 'utf8')
   html = html.replace('<div id="root"></div>', `<div id="root">${renderHome()}</div>`).replace('</head>', `${critical}\n</head>`)
   await writeFile(resolve(root, 'dist/home.html'), html)
+  await writeFile(resolve(root, 'dist/home.en.html'), html.replace(renderHome(), renderHome('en')))
   console.log('Homepage prerendered: dist/home.html')
 } finally { await rm(temporary, { recursive: true, force: true }) }
 

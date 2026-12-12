@@ -1,5 +1,6 @@
 import { readBuyerQa } from './read-buyer-qa.mjs'
 import { buildMachineContent } from './build-machine-content.mjs'
+import { buildEnglishPages } from './build-english-pages.mjs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { homeTitle, homeDescription, servicePages, servicePath } from '../shared/public-content.mjs'
@@ -40,8 +41,9 @@ export async function buildPublicPages(root) {
     faqs: buyerQa.map(entry => [entry.question, entry.answer])
   }))
   await buildMachineContent(dist, origin, buyerQa)
+  await buildEnglishPages(dist, origin, buyerQa)
   const paths = ['/', '/quote', '/buyer-qa/', ...servicePages.map(servicePath)]
-  const urls = paths.map(path => `  <url><loc>${escapeHtml(origin + path)}</loc></url>`).join('\n')
+  const urls = paths.flatMap(path => [path, `${path}?lang=en`]).map(path => `  <url><loc>${escapeHtml(origin + path)}</loc></url>`).join('\n')
   await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   const robots = (await readFile(resolve(dist, 'robots.txt'), 'utf8')).replace(/^Sitemap:.*\n?/gmi, '')
   await writeFile(resolve(dist, 'robots.txt'), `${robots.trim()}\nSitemap: ${origin}/sitemap.xml\n`)

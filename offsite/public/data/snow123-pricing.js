@@ -1325,7 +1325,7 @@ window.SNOW123_PRICING = {
         "platform": "腾讯文档",
         "time": "即时访问",
         "traffic": "",
-        "price": "299 起",
+        "price": "200 起",
         "desc": "点击商品进入影响者视频商品表，查看可选商品与相关信息。",
         "currency": "CNY"
       },
@@ -1370,7 +1370,7 @@ window.SNOW123_PRICING = {
         "platform": "",
         "time": "",
         "traffic": "",
-        "price": "598",
+        "price": "500",
         "desc": "由影响者红人拍摄可提供原视频（素人买家秀 400rmb/个）可指定部分拍摄要求，支持卖家选择男女、宠物，室内，小孩，室外，安装等模特和拍摄场景。",
         "currency": "CNY"
       }

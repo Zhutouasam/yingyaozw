@@ -1,7 +1,10 @@
+import LanguageSwitch from './language-switch.jsx'
+import { t, format, languageHref } from '../shared/language.mjs'
 import { homeDescription, procurementFaqs, servicePages, servicePath } from '../shared/public-content.mjs'
 import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, Plus, Megaphone, Video, Newspaper, Store } from 'lucide-react'
 import CaseWall from './customer-gallery.jsx'
+import JenguCase from './jengu-case.jsx'
 import SiteBrand from './site-brand.jsx'
 import WechatContact from './wechat-contact.jsx'
 import WechatDialog from './wechat-dialog.jsx'
@@ -117,62 +120,49 @@ export default function Home() {
       : `/quote?category=${encodeURIComponent(id)}`
   return (
     <div className="home-shell" id="top">
-      <a className="home-skip" href="#home-main">
-        跳转到主要内容
-      </a>
+      <a className="home-skip" href={languageHref("#home-main")}>{t("跳转到主要内容")}</a>
       <header className="home-header">
         <div className="home-container home-header-inner">
           <Brand />
-          <nav aria-label="主页导航">
+          <nav aria-label={t("主页导航")}>
             {navLinks.map(([id, label]) => (
               <a
                 key={id}
-                href={id === 'quote' ? '/quote' : `#${id}`}
+                href={languageHref(id === 'quote' ? '/quote' : `#${id}`)}
                 aria-current={active === id ? 'location' : undefined}
               >
-                {label}
+                {t(label)}
               </a>
             ))}
           </nav>
+          <LanguageSwitch />
         </div>
       </header>
       <main id="home-main">
         <section className="home-hero home-container" aria-labelledby="home-title">
           <div className="hero-copy">
             <span className="home-kicker">
-              <i />
-              美国本土 · 品类匹配 · 定制推广
-            </span>
-            <h1 id="home-title">
-              让好产品，
-              <br />
-              <span>被更多人看见。</span>
+              <i />{t("美国本土 · 品类匹配 · 定制推广")}</span>
+            <h1 id="home-title">{t("让好产品，")}<br />
+              <span>{t("被更多人看见。")}</span>
             </h1>
             <p>
-              <strong>为你的品类，找到适合的群组与红人。</strong>
-              <br />
-              从产品、受众与预算出发，定制美国本土站外推广。
-              <br className="desktop-break" />
-              让小店铺成长，让大品牌被记住。
-            </p>
+              <strong>{t("为你的品类，找到适合的群组与红人。")}</strong>
+              <br />{t("从产品、受众与预算出发，定制美国本土站外推广。")}<br className="desktop-break" />{' '}{t("让小店铺成长，让大品牌被记住。")}</p>
             <div className="hero-actions">
-              <a className="home-primary" href="/quote">
-                查看渠道报价
-                <ArrowUpRight size={18} />
+              <a className="home-primary" href={languageHref("/quote")}>{t("查看渠道报价")}<ArrowUpRight size={18} />
               </a>
               <button
                 type="button"
                 className="home-text-link hero-consult"
                 onClick={() => setWechatOpen(true)}
-              >
-                微信咨询
-                <ArrowUpRight size={16} />
+              >{t("微信咨询")}<ArrowUpRight size={16} />
               </button>
             </div>
-            <nav className="hero-footnote" aria-label="服务快捷入口">
+            <nav className="hero-footnote" aria-label={t("服务快捷入口")}>
               {services.map((service) => (
-                <a key={service.id} href={`#service-${service.id}`}>
-                  {service.title}
+                <a key={service.id} href={languageHref(`#service-${service.id}`)}>
+                  {t(service.title)}
                   <ArrowUpRight size={12} />
                 </a>
               ))}
@@ -182,53 +172,47 @@ export default function Home() {
         </section>
         {homeError && (
           <div className="home-data-error home-container" role="status">
-            <span>{homeError}</span>
+            <span>{t(homeError)}</span>
             <button type="button" disabled={loading} onClick={refresh}>
-              {loading ? '正在重试…' : '重新加载'}
+              {t(loading ? '正在重试…' : '重新加载')}
             </button>
           </div>
         )}
         <section id="services" className="home-services home-container" aria-labelledby="services-title">
           <header className="home-section-heading">
             <div>
-              <span className="home-kicker">01 / 我们的服务</span>
-              <h2 id="services-title">推广与运营服务</h2>
+              <span className="home-kicker">{t("01 / 我们的服务")}</span>
+              <h2 id="services-title">{t("推广与运营服务")}</h2>
             </div>
-            <p>
-              从品类、市场与预算出发，
-              <br />
-              再决定如何推广。
-            </p>
-            <a className="home-text-link services-all-link" href="/quote">
-              全部渠道报价
-              <ArrowUpRight size={16} />
+            <p>{t("从品类、市场与预算出发，")}<br />{t("再决定如何推广。")}</p>
+            <a className="home-text-link services-all-link" href={languageHref("/quote")}>{t("全部渠道报价")}<ArrowUpRight size={16} />
             </a>
           </header>
           <div className="home-service-content">
-            <nav className="hero-footnote service-details-nav" aria-label="服务详细介绍">
-              {servicePages.map(page => <a key={page.slug} href={servicePath(page)}>{page.title}</a>)}
+            <nav className="hero-footnote service-details-nav" aria-label={t("服务详细介绍")}>
+              {servicePages.map(page => <a key={page.slug} href={languageHref(servicePath(page))}>{t(page.title)}</a>)}
             </nav>
             <div className="home-service-list">
               {services.map((service) => (
                 <article className="home-service-row" id={`service-${service.id}`} key={service.id}>
                   <span className="home-service-number">
                     <service.icon size={20} aria-hidden="true" />
-                    <span>{service.number}</span>
+                    <span>{t(service.number)}</span>
                   </span>
                   <div className="home-service-title">
-                    <h3>{service.title}</h3>
+                    <h3>{t(service.title)}</h3>
                   </div>
                   <div className="home-service-copy">
-                    <p>{service.desc}</p>
-                    <ul aria-label={`${service.title}报价分类`}>
+                    <p>{t(service.desc)}</p>
+                    <ul aria-label={format("{{0}}报价分类", [service.title])}>
                       {service.links
                         .filter(
                           ([, id]) => !catalog || catalog.categoryMeta.some((category) => category.id === id)
                         )
                         .map(([label, id]) => (
                           <li key={id}>
-                            <a href={linkFor(id)}>
-                              {label}
+                            <a href={languageHref(linkFor(id))}>
+                              {t(label)}
                               <ArrowUpRight size={12} />
                             </a>
                           </li>
@@ -243,76 +227,54 @@ export default function Home() {
         <section id="about" className="home-about" aria-labelledby="about-title">
           <div className="home-container about-inner">
             <div className="story-heading">
-              <span className="home-kicker">02 / 品牌故事</span>
-              <h2 id="about-title">
-                从一线出发，
-                <br />
-                <span>为客户而创业。</span>
+              <span className="home-kicker">{t("02 / 品牌故事")}</span>
+              <h2 id="about-title">{t("从一线出发，")}<br />
+                <span>{t("为客户而创业。")}</span>
               </h2>
               <div className="about-signature">
-                <span />
-                荧耀站外 · YINGYAO OFFSITE
-              </div>
+                <span />{t("荧耀站外 · YINGYAO OFFSITE")}</div>
             </div>
             <div className="about-copy">
-              <p>{homeDescription}</p>
-              <p className="about-introduction">
-                从销售与运营一线，
-                <br />
-                走向我们自己的事业。
-              </p>
-              <p>
-                对接客户时，我们发现：群组质量参差不齐，产品与受众也缺少品类匹配。好产品，没能遇见合适的买家。
-              </p>
-              <p>
-                因此，我们决定独立创业，成立荧耀站外。为客户寻找优质群组，连接美国本土红人，定制更贴合产品的推广方案。
-              </p>
+              <p>{t(homeDescription)}</p>
+              <p className="about-introduction">{t("从销售与运营一线，")}<br />{t("走向我们自己的事业。")}</p>
+              <p>{t("对接客户时，我们发现：群组质量参差不齐，产品与受众也缺少品类匹配。好产品，没能遇见合适的买家。")}</p>
+              <p>{t("因此，我们决定独立创业，成立荧耀站外。为客户寻找优质群组，连接美国本土红人，定制更贴合产品的推广方案。")}</p>
               {catalog?.case && (
                 <div className="story-result">
-                  <span>{catalog.case.category} · 客户案例</span>
+                  <span>{t(catalog.case.category)}{t(" · 客户案例")}</span>
                   <p>
-                    {catalog.case.metric}增长 <strong>{catalog.case.growth}%</strong>
+                    {t(catalog.case.metric)}{t("增长 ")}<strong>{t(catalog.case.growth)}%</strong>
                   </p>
-                  <small>统计周期：{catalog.case.period}</small>
+                  <small>{t("统计周期：")}{t(catalog.case.period)}</small>
                   <details>
-                    <summary>查看案例说明</summary>
-                    <p>{catalog.case.source}</p>
-                    <small>单个案例表现，不代表所有产品的推广结果。</small>
+                    <summary>{t("查看案例说明")}</summary>
+                    <p>{t(catalog.case.source)}</p>
+                    <small>{t("单个案例表现，不代表所有产品的推广结果。")}</small>
                   </details>
                 </div>
               )}
               <details className="story-full">
-                <summary>
-                  读完整品牌故事
-                  <Plus size={16} />
+                <summary>{t("读完整品牌故事")}<Plus size={16} />
                 </summary>
-                <p>
-                  这些经历，让我们决定带着销售与运营一线的经验，专门为客户做定制化站外推广，解决渠道质量与品类匹配的痛点。
-                </p>
-                <p>
-                  我们根据客户的品类寻找优质群组，在美国本土的不同渠道连接红人与社群，围绕产品、目标买家和推广需求制定方案，让产品触达更合适的人群。
-                </p>
-                <p>
-                  让每一个客户的店铺如一颗颗萤火，点亮美国本土市场；让大品牌走进更多买家的视野，让小店铺也能与皓月争光。这是我们的愿景，也是持续努力的方向。
-                </p>
+                <p>{t("这些经历，让我们决定带着销售与运营一线的经验，专门为客户做定制化站外推广，解决渠道质量与品类匹配的痛点。")}</p>
+                <p>{t("我们根据客户的品类寻找优质群组，在美国本土的不同渠道连接红人与社群，围绕产品、目标买家和推广需求制定方案，让产品触达更合适的人群。")}</p>
+                <p>{t("让每一个客户的店铺如一颗颗萤火，点亮美国本土市场；让大品牌走进更多买家的视野，让小店铺也能与皓月争光。这是我们的愿景，也是持续努力的方向。")}</p>
               </details>
+              <a className="home-text-link" href={languageHref("#jengu-case")}>{t("查看画法几何合作案例")}<ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
-            <div className="brand-visions" aria-label="品牌愿景与努力方向">
+            <div className="brand-visions" aria-label={t("品牌愿景与努力方向")}>
               <article className="brand-vision">
-                <span className="home-kicker">为大品牌 · 持续被看见</span>
-                <h3>
-                  星星之火，<span>可以燎原。</span>
+                <span className="home-kicker">{t("为大品牌 · 持续被看见")}</span>
+                <h3>{t("星星之火，")}<span>{t("可以燎原。")}</span>
                 </h3>
-                <p>通过红人、群组与本土渠道持续曝光，在一次次触达中留下品牌印象，逐步积累影响力。</p>
+                <p>{t("通过红人、群组与本土渠道持续曝光，在一次次触达中留下品牌印象，逐步积累影响力。")}</p>
               </article>
               <article className="brand-vision">
-                <span className="home-kicker">为小品牌 · 积累成长的底气</span>
-                <h3>
-                  萤火，也能<span>与皓月争光。</span>
+                <span className="home-kicker">{t("为小品牌 · 积累成长的底气")}</span>
+                <h3>{t("萤火，也能")}<span>{t("与皓月争光。")}</span>
                 </h3>
-                <p>
-                  以品类匹配与优质渠道，帮助小店铺争取更多订单、改善利润，逐步拥有与大店铺同场竞争的能力。
-                </p>
+                <p>{t("以品类匹配与优质渠道，帮助小店铺争取更多订单、改善利润，逐步拥有与大店铺同场竞争的能力。")}</p>
               </article>
             </div>
           </div>
@@ -320,96 +282,86 @@ export default function Home() {
         <section id="cases" className="home-cases home-container" aria-labelledby="cases-title">
           <header className="home-section-heading">
             <div>
-              <span className="home-kicker">03 / 客户案例</span>
-              <h2 id="cases-title">客户沟通与推广反馈</h2>
+              <span className="home-kicker">{t("03 / 客户案例")}</span>
+              <h2 id="cases-title">{t("客户沟通与推广反馈")}</h2>
             </div>
-            <p>
-              从发布跟进到推广回访，
-              <br />
-              看见每一次合作的反馈。
-            </p>
+            <p>{t("从发布跟进到推广回访，")}<br />{t("看见每一次合作的反馈。")}</p>
           </header>
+          <JenguCase />
           <CaseWall items={catalog?.caseImages} />
         </section>
         <section id="cooperation" className="home-process home-container" aria-labelledby="process-title">
           <header className="home-section-heading">
             <div>
-              <span className="home-kicker">04 / 如何合作</span>
-              <h2 id="process-title">合作流程</h2>
+              <span className="home-kicker">{t("04 / 如何合作")}</span>
+              <h2 id="process-title">{t("合作流程")}</h2>
             </div>
-            <a className="home-text-link" href="/quote">
-              选择推广渠道
-              <ArrowUpRight size={17} />
+            <a className="home-text-link" href={languageHref("/quote")}>{t("选择推广渠道")}<ArrowUpRight size={17} />
             </a>
           </header>
           <ol>
             {steps.map(([title, desc], index) => (
               <li key={title}>
-                <span className="process-number">0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{desc}</p>
+                <span className="process-number">0{t(index + 1)}</span>
+                <h3>{t(title)}</h3>
+                <p>{t(desc)}</p>
               </li>
             ))}
           </ol>
           <div className="matching-note">
-            <strong>每次匹配，先核对这三件事</strong>
-            <span>受众与品类是否契合</span>
-            <span>产品是否符合发布门槛</span>
-            <span>预算与排期是否适合</span>
+            <strong>{t("每次匹配，先核对这三件事")}</strong>
+            <span>{t("受众与品类是否契合")}</span>
+            <span>{t("产品是否符合发布门槛")}</span>
+            <span>{t("预算与排期是否适合")}</span>
           </div>
           <WechatContact contact={catalog?.contact} />
         </section>
         <section className="home-faq home-container" aria-labelledby="faq-title">
           <div>
-            <span className="home-kicker">常见问题</span>
-            <h2 id="faq-title">合作前的几个问题</h2>
+            <span className="home-kicker">{t("常见问题")}</span>
+            <h2 id="faq-title">{t("合作前的几个问题")}</h2>
           </div>
           <div className="faq-list">
             {faqs.map(([question, answer], index) => (
               <details key={question}>
                 <summary>
-                  <span className="faq-number">0{index + 1}</span>
-                  <span className="faq-question">{question}</span>
+                  <span className="faq-number">0{t(index + 1)}</span>
+                  <span className="faq-question">{t(question)}</span>
                   <Plus size={18} aria-hidden="true" />
                 </summary>
-                <p>{answer}</p>
+                <p>{t(answer)}</p>
               </details>
             ))}
           </div>
         </section>
         <section id="contact" className="home-invitation home-container" aria-labelledby="invitation-title">
           <div>
-            <span className="home-kicker">浏览价格表</span>
-            <h2 id="invitation-title">
-              先看渠道，<span>再谈方案。</span>
+            <span className="home-kicker">{t("浏览价格表")}</span>
+            <h2 id="invitation-title">{t("先看渠道，")}<span>{t("再谈方案。")}</span>
             </h2>
-            <p>
-              比较价格与合作要求，把适合产品的渠道加入询价单。
-            </p>
+            <p>{t("比较价格与合作要求，把适合产品的渠道加入询价单。")}</p>
           </div>
           <div className="invitation-action">
-            <a className="home-primary" href="/quote">
-              查看渠道报价
-              <ArrowUpRight size={20} />
+            <a className="home-primary" href={languageHref("/quote")}>{t("查看渠道报价")}<ArrowUpRight size={20} />
             </a>
-            <span>筛选渠道，整理你的询价单</span>
+            <span>{t("筛选渠道，整理你的询价单")}</span>
           </div>
         </section>
       </main>
       <footer className="home-footer home-container">
         <div className="home-footer-top">
           <Brand />
-          <p>让好产品，被更多人看见。</p>
-          <nav aria-label="页脚导航">
-            <a href="#about">品牌故事</a>
-            <a href="#services">服务介绍</a>
-            <a href="/quote">渠道报价</a>
-            <a href="/buyer-qa/">买家问答</a>
+          <p>{t("让好产品，被更多人看见。")}</p>
+          <nav aria-label={t("页脚导航")}>
+            <a href={languageHref("#about")}>{t("品牌故事")}</a>
+            <a href={languageHref("#services")}>{t("服务介绍")}</a>
+            <a href={languageHref("/quote")}>{t("渠道报价")}</a>
+            <a href={languageHref("/buyer-qa/")}>{t("买家问答")}</a>
           </nav>
         </div>
         <div className="home-footer-bottom">
-          <span>© {new Date().getFullYear()} 深圳市荧耀科技有限公司 · 荧耀站外</span>
-          <span>参考报价与合作条件，以执行前确认为准。</span>
+          <span>© {t(new Date().getFullYear())}{t(" 深圳市荧耀科技有限公司 · 荧耀站外")}</span>
+          <span>{t("参考报价与合作条件，以执行前确认为准。")}</span>
         </div>
       </footer>
       {wechatOpen && <WechatDialog contact={catalog?.contact} onClose={() => setWechatOpen(false)} />}

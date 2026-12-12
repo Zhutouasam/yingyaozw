@@ -85,12 +85,12 @@ textarea:focus-visible {
   align-items: center;
   gap: 32px;
 }
-.home-header nav {
+.home-header nav:not(.language-switch) {
   display: flex;
   align-items: center;
   gap: 24px;
 }
-.home-header nav a {
+.home-header nav:not(.language-switch) a {
   position: relative;
   display: flex;
   align-items: center;
@@ -98,10 +98,10 @@ textarea:focus-visible {
   font-size: 15px;
   color: var(--home-muted);
 }
-.home-header nav a[aria-current] {
+.home-header nav:not(.language-switch) a[aria-current] {
   color: var(--home-orange);
 }
-.home-header nav a[aria-current]::after {
+.home-header nav:not(.language-switch) a[aria-current]::after {
   content: '';
   position: absolute;
   height: 3px;
@@ -111,7 +111,7 @@ textarea:focus-visible {
   border-radius: 2px;
   background: var(--home-brand);
 }
-.home-header nav a:hover,
+.home-header nav:not(.language-switch) a:hover,
 .home-footer a:hover {
   color: var(--home-orange);
 }
@@ -1152,10 +1152,10 @@ textarea:focus-visible {
     height: 72px;
     gap: 20px;
   }
-  .home-header nav {
+  .home-header nav:not(.language-switch) {
     gap: 20px;
   }
-  .home-header nav a {
+  .home-header nav:not(.language-switch) a {
     font-size: 12px;
   }
   .home-hero {
@@ -1282,7 +1282,7 @@ textarea:focus-visible {
     gap: 0 12px;
     padding-top: 12px;
   }
-  .home-header nav {
+  .home-header nav:not(.language-switch) {
     grid-column: 1 / -1;
     grid-row: 2;
     display: flex;
@@ -1290,7 +1290,7 @@ textarea:focus-visible {
     gap: 8px;
     margin-top: 8px;
   }
-  .home-header nav a {
+  .home-header nav:not(.language-switch) a {
     font-size: 14px;
     min-height: 42px;
   }
@@ -1579,10 +1579,10 @@ textarea:focus-visible {
   .home-header-inner {
     gap: 12px;
   }
-  .home-header nav {
+  .home-header nav:not(.language-switch) {
     gap: 14px;
   }
-  .home-header nav a {
+  .home-header nav:not(.language-switch) a {
     font-size: 13px;
   }
   .home-primary {
@@ -1596,10 +1596,10 @@ textarea:focus-visible {
   }
 }
 @media (max-width: 700px) {
-  .home-header nav {
+  .home-header nav:not(.language-switch) {
     gap: 8px;
   }
-  .home-header nav a {
+  .home-header nav:not(.language-switch) a {
     font-size: 14px;
   }
   .home-section-heading h2,

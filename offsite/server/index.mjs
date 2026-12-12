@@ -63,6 +63,11 @@ export function createWebsiteServer(options = {}) {
         : ['/', '/quote', '/quote/', '/admin', '/admin/'].includes(pathname)
           ? resolve(assets, 'index.html')
           : resolve(assets, `.${pathname}`)
+    const english = new URL(req.url, 'http://localhost').searchParams.get('lang') === 'en'
+    if (english && (pathname === '/' || pathname === '/quote' || pathname === '/buyer-qa/' || service)) {
+      const localized = file.replace(/\.html$/, '.en.html')
+      if (existsSync(localized)) file = localized
+    }
     if (!file.startsWith(assets + sep) || !existsSync(file) || !statSync(file).isFile()) {
       if (
         !extname(pathname) &&

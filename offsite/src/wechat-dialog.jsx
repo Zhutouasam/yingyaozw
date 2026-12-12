@@ -1,3 +1,4 @@
+import { t, format } from '../shared/language.mjs'
 import React, { useEffect, useRef, useState } from 'react'
 import { Copy, Download, QrCode, X } from 'lucide-react'
 import useHomeSummary from './use-home-summary.js'
@@ -25,7 +26,7 @@ export function WechatActions({ contact }) {
       const url = URL.createObjectURL(file),
         link = document.createElement('a')
       link.href = url
-      link.download = `荧耀站外-微信二维码.${extension}`
+      link.download = format("荧耀站外-微信二维码.{{0}}", [extension])
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       setNotice('已下载二维码，也可以长按图片保存，再到微信中识别。')
@@ -40,20 +41,18 @@ export function WechatActions({ contact }) {
       <div className="wechat-actions">
         {contact?.wechat && (
           <button type="button" onClick={copy}>
-            <Copy size={14} aria-hidden="true" />
-            复制微信号
-          </button>
+            <Copy size={14} aria-hidden="true" />{t("复制微信号")}</button>
         )}
         {contact?.wechatQr && (
           <button type="button" disabled={busy} onClick={download}>
             <Download size={14} aria-hidden="true" />
-            {busy ? '下载中…' : '保存二维码'}
+            {t(busy ? '下载中…' : '保存二维码')}
           </button>
         )}
       </div>
       {notice && (
         <p className="wechat-notice" role="status">
-          {notice}
+          {t(notice)}
         </p>
       )}
     </>
@@ -118,23 +117,19 @@ export default function WechatDialog({ contact, onClose }) {
       <div className="wechat-dialog-content">
         <header>
           <div>
-            <span>荧耀站外 · 微信咨询</span>
-            <h2 id="wechat-dialog-title">联系荧耀站外</h2>
+            <span>{t("荧耀站外 · 微信咨询")}</span>
+            <h2 id="wechat-dialog-title">{t("联系荧耀站外")}</h2>
           </div>
-          <button type="button" aria-label="关闭微信咨询" onClick={onClose}>
+          <button type="button" aria-label={t("关闭微信咨询")} onClick={onClose}>
             <X size={20} />
           </button>
         </header>
-        <p>
-          准备产品链接、目标市场与预算，
-          <br />
-          我们一起确认渠道、费用和排期。
-        </p>
+        <p>{t("准备产品链接、目标市场与预算，")}<br />{t("我们一起确认渠道、费用和排期。")}</p>
         {details?.wechatQr && !failed ? (
           <img
             className="wechat-dialog-image"
             src={details.wechatQr}
-            alt="荧耀站外顾问微信二维码"
+            alt={t("荧耀站外顾问微信二维码")}
             width="240"
             height="240"
             onError={() => setFailed(true)}
@@ -143,12 +138,12 @@ export default function WechatDialog({ contact, onClose }) {
           <div className="wechat-dialog-empty">
             <QrCode size={44} aria-hidden="true" />
             <span>
-              {loading && !details ? '正在读取联系方式…' : failed ? '二维码暂时无法加载' : details?.wechat ? '微信二维码待更新' : '联系方式更新中'}
+              {t(loading && !details ? '正在读取联系方式…' : failed ? '二维码暂时无法加载' : details?.wechat ? '微信二维码待更新' : '联系方式更新中')}
             </span>
           </div>
         )}
-        {details?.wechat && <p className="wechat-dialog-account">微信号：{details.wechat}</p>}
-        {details?.wechatQr && !failed && <small>微信扫一扫，或保存图片后在微信中识别</small>}
+        {details?.wechat && <p className="wechat-dialog-account">{t("微信号：")}{details.wechat}</p>}
+        {details?.wechatQr && !failed && <small>{t("微信扫一扫，或保存图片后在微信中识别")}</small>}
         <WechatActions contact={details} />
         {(error || failed) && (
           <div className="wechat-retry" role="status">
@@ -160,9 +155,7 @@ export default function WechatDialog({ contact, onClose }) {
                 refresh()
               }}
               disabled={loading}
-            >
-              重试
-            </button>
+            >{t("重试")}</button>
           </div>
         )}
       </div>

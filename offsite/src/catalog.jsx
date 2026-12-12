@@ -1,3 +1,5 @@
+import LanguageSwitch from './language-switch.jsx'
+import { t, format, languageHref } from '../shared/language.mjs'
 import CatalogServiceInfo from './catalog-service-info.jsx'
 import { company } from '../shared/public-content.mjs'
 import React, {
@@ -89,7 +91,7 @@ function catalogModel(source) {
     (source.categories[tab] || []).map((record, index) => ({
       id: `${tab}:${record.id || index}`,
       tab,
-      name: clean(record.name) || `${labelOf(tab)}服务`,
+      name: clean(record.name) || format("{{0}}服务", [labelOf(tab)]),
       type: clean(record.category) || clean(record.form) || labelOf(tab),
       market: clean(record.platform) || '待确认',
       platform: clean(record.form) || '待确认',
@@ -171,9 +173,7 @@ function CatalogProvider() {
   return (
     <CatalogContext.Provider value={model}>
       {offline && (
-        <p className="data-sync-note" role="status">
-          暂时无法更新报价，当前显示上次加载的数据。连接恢复后会自动更新。
-        </p>
+        <p className="data-sync-note" role="status">{t("暂时无法更新报价，当前显示上次加载的数据。连接恢复后会自动更新。")}</p>
       )}
       <App />
     </CatalogContext.Provider>
@@ -189,7 +189,7 @@ function Toast({ message, overlayKey }) {
     ? createPortal(
         <div className="toast visible" role="status" aria-live="polite">
           <Check size={17} />
-          <span>{message}</span>
+          <span>{t(message)}</span>
         </div>,
         target
       )
@@ -246,7 +246,7 @@ function Overlay({ children, onClose, titleId, variant = 'center' }) {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="overlay-surface">{children}</div>
+      <div className="overlay-surface">{t(children)}</div>
     </dialog>
   )
 }
@@ -254,16 +254,16 @@ function Overlay({ children, onClose, titleId, variant = 'center' }) {
 function Categories({ active, onChange }) {
   const { categoryOrder, groups, labelOf, counts } = useContext(CatalogContext)
   return (
-    <nav className="categories" aria-label="服务分类">
+    <nav className="categories" aria-label={t("服务分类")}>
       <h2 className="categories-heading">
-        <span>服务目录</span>
-        <small>{categoryOrder.length.toString().padStart(2, '0')}</small>
+        <span>{t("服务目录")}</span>
+        <small>{t(categoryOrder.length.toString().padStart(2, '0'))}</small>
       </h2>
       {groups.map((group, index) => (
         <section className="category-group" key={group.title}>
           <h3>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            {group.title}
+            <span>{t(String(index + 1).padStart(2, '0'))}</span>
+            {t(group.title)}
           </h3>
           {group.items.map((id) => (
             <button
@@ -272,18 +272,16 @@ function Categories({ active, onChange }) {
               className={active === id ? 'selected' : ''}
               onClick={() => onChange(id)}
             >
-              <span>{labelOf(id)}</span>
-              <em>{counts[id]}</em>
+              <span>{t(labelOf(id))}</span>
+              <em>{t(counts[id])}</em>
             </button>
           ))}
         </section>
       ))}
       <div className="category-note">
         <Globe2 size={18} />
-        <p>
-          全球资源，一处看清。
-          <br />
-          <span>按业务分类探索适合的渠道</span>
+        <p>{t("全球资源，一处看清。")}<br />
+          <span>{t("按业务分类探索适合的渠道")}</span>
         </p>
       </div>
     </nav>
@@ -296,7 +294,7 @@ function ChannelCard({ item, index, inCart, onAdd, onDetail }) {
     <article className={`service-card ${inCart ? 'is-selected' : ''}`}>
       <div className="service-identity">
         <span className="resource-number" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
+          {t(String(index + 1).padStart(2, '0'))}
         </span>
         <div className="service-title">
           <div className="service-title-line">
@@ -304,42 +302,40 @@ function ChannelCard({ item, index, inCart, onAdd, onDetail }) {
             <ArrowUpRight size={14} aria-hidden="true" />
           </div>
           <div className="service-meta">
-            <span>{item.type}</span>
-            {item.traffic && <span>月流量 {item.traffic}</span>}
+            <span>{t(item.type)}</span>
+            {item.traffic && <span>{t("月流量 ")}{t(item.traffic)}</span>}
           </div>
-          <p>{item.desc || '详细合作要求与排期，请在执行前确认。'}</p>
+          <p>{t(item.desc || '详细合作要求与排期，请在执行前确认。')}</p>
         </div>
       </div>
       <div className="service-delivery">
-        <span>{item.market}</span>
+        <span>{t(item.market)}</span>
         <small>
           <Clock3 size={12} />
-          {item.delivery}
+          {t(item.delivery)}
         </small>
       </div>
       <div
         className={`service-price ${item.priceText.length > 17 ? 'long-price' : ''} ${!isNumericPrice(item) ? 'text-price' : ''}`}
       >
-        <strong>{item.priceText}</strong>
+        <strong>{t(item.priceText)}</strong>
         <span>
-          {isNumericPrice(item)
+          {t(isNumericPrice(item)
             ? item.currency
             : /^(FBM|FBA)/.test(item.priceRaw)
-              ? `${item.currency} · 多档价`
-              : '服务参考价'}
+              ? format("{{0}} · 多档价", [item.currency])
+              : '服务参考价')}
         </span>
       </div>
       <div className="service-actions">
-        <button className="detail-link" onClick={() => onDetail(item)} aria-label={`查看 ${item.name} 详情`}>
-          详情
-          <ArrowUpRight size={13} />
+        <button className="detail-link" onClick={() => onDetail(item)} aria-label={format("查看 {{0}} 详情", [item.name])}>{t("详情")}<ArrowUpRight size={13} />
         </button>
         <button
           disabled={unavailable}
           className={`row-add ${inCart ? 'added' : ''}`}
           onClick={() => onAdd(item)}
-          aria-label={`${unavailable ? '暂不承接' : inCart ? '查看已选' : '加入询价单'} ${item.name}`}
-          title={unavailable ? '此服务当前暂不承接' : inCart ? '已加入，查看询价单' : '加入询价单'}
+          aria-label={`${t(unavailable ? '暂不承接' : inCart ? '查看已选' : '加入询价单')} ${item.name}`}
+          title={t(unavailable ? '此服务当前暂不承接' : inCart ? '已加入，查看询价单' : '加入询价单')}
         >
           {unavailable ? <X size={15} /> : inCart ? <Check size={17} /> : <Plus size={17} />}
         </button>
@@ -354,72 +350,65 @@ function DetailModal({ item, onClose, onAdd, inCart }) {
     <Overlay onClose={onClose} titleId="detail-title">
       <div className="detail-modal">
         <header className="modal-header">
-          <span className="eyebrow">渠道详情 / {labelOf(item.tab)}</span>
-          <button className="icon-btn" onClick={onClose} aria-label="关闭详情">
+          <span className="eyebrow">{t("渠道详情 / ")}{t(labelOf(item.tab))}</span>
+          <button className="icon-btn" onClick={onClose} aria-label={t("关闭详情")}>
             <X size={20} />
           </button>
         </header>
-        <span className="tag">{item.type}</span>
+        <span className="tag">{t(item.type)}</span>
         <h2 id="detail-title">{item.name}</h2>
         <div className="detail-price">
-          <strong>{item.priceText}</strong>
-          <span>{isNumericPrice(item) ? item.currency : '服务参考价'}</span>
+          <strong>{t(item.priceText)}</strong>
+          <span>{t(isNumericPrice(item) ? item.currency : '服务参考价')}</span>
         </div>
         <div className="detail-grid">
           <div>
-            <span>市场 / 平台</span>
-            <strong>{item.market}</strong>
+            <span>{t("市场 / 平台")}</span>
+            <strong>{t(item.market)}</strong>
           </div>
           <div>
-            <span>发布形式</span>
-            <strong>{item.platform}</strong>
+            <span>{t("发布形式")}</span>
+            <strong>{t(item.platform)}</strong>
           </div>
           <div>
-            <span>交付时效</span>
-            <strong>{item.delivery}</strong>
+            <span>{t("交付时效")}</span>
+            <strong>{t(item.delivery)}</strong>
           </div>
           <div>
-            <span>月流量</span>
+            <span>{t("月流量")}</span>
             <strong>{item.traffic || '暂未提供'}</strong>
           </div>
         </div>
         <section className="requirements">
-          <h3>合作要求与服务说明</h3>
+          <h3>{t("合作要求与服务说明")}</h3>
           <p>{item.desc || '当前渠道暂未提供详细要求，请在合作前确认适用产品、排期和交付内容。'}</p>
         </section>
         {(item.url || item.sampleUrl) && (
           <div className="resource-links">
             {item.url && (
-              <a href={item.url} target="_blank" rel="noreferrer">
-                访问渠道
-                <ArrowUpRight size={16} />
+              <a href={languageHref(item.url)} target="_blank" rel="noreferrer">{t("访问渠道")}<ArrowUpRight size={16} />
               </a>
             )}
             {item.sampleUrl && (
-              <a href={item.sampleUrl} target="_blank" rel="noreferrer">
-                查看发布案例
-                <ArrowUpRight size={16} />
+              <a href={languageHref(item.sampleUrl)} target="_blank" rel="noreferrer">{t("查看发布案例")}<ArrowUpRight size={16} />
               </a>
             )}
           </div>
         )}
-        <p className="reference-note">
-          所列为参考报价；具体排期、合作要求及最终价格，以执行前确认为准。
-          {item.updatedAt && (
-            <span className="record-updated">
-              该条更新：{new Date(item.updatedAt).toLocaleDateString('zh-CN')}
+        <p className="reference-note">{t("所列为参考报价；具体排期、合作要求及最终价格，以执行前确认为准。")}{item.updatedAt && (
+            <span className="record-updated">{t("该条更新：")}{t(new Date(item.updatedAt).toLocaleDateString('zh-CN'))}
             </span>
           )}
         </p>
         <footer className="modal-action">
-          <span>{inCart ? '已加入询价单' : '加入后可复制或导出明细'}</span>
+          <span>{t(inCart ? '已加入询价单' : '加入后可复制或导出明细')}</span>
           <button
             className="primary-button"
             disabled={/不接/.test(item.priceRaw)}
             onClick={() => onAdd(item)}
           >
-            {inCart ? <Check size={16} /> : <Plus size={16} />}{' '}
-            {/不接/.test(item.priceRaw) ? '暂不承接' : inCart ? '查看询价单' : '加入询价单'}
+            {inCart ? <Check size={16} /> : <Plus size={16} />}{t(' ')}
+            {t(/不接/.test(item.priceRaw) ? '暂不承接' : inCart ? '查看询价单' : '加入询价单')}
           </button>
         </footer>
       </div>
@@ -435,13 +424,12 @@ function CartDrawer({ cart, onClose, remove, clear, onExport, onCopy }) {
       <div className="cart-drawer">
         <header>
           <div>
-            <span className="eyebrow">已选渠道</span>
-            <h2 id="cart-title">
-              你的询价单<span>{cart.length.toString().padStart(2, '0')}</span>
+            <span className="eyebrow">{t("已选渠道")}</span>
+            <h2 id="cart-title">{t("你的询价单")}<span>{t(cart.length.toString().padStart(2, '0'))}</span>
             </h2>
-            <p>保存感兴趣的渠道，集中确认合作需求。</p>
+            <p>{t("保存感兴趣的渠道，集中确认合作需求。")}</p>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="关闭询价单">
+          <button className="icon-btn" onClick={onClose} aria-label={t("关闭询价单")}>
             <X size={20} />
           </button>
         </header>
@@ -451,28 +439,23 @@ function CartDrawer({ cart, onClose, remove, clear, onExport, onCopy }) {
               <span className="empty-icon">
                 <ShoppingBag size={32} />
               </span>
-              <h3>还没有选择渠道</h3>
-              <p>
-                点击报价旁的「+」加入询价单。
-                <br />
-                你的选择会保存在当前浏览器。
-              </p>
-              <button className="text-button" onClick={onClose}>
-                去看看渠道 <ArrowRight size={16} />
+              <h3>{t("还没有选择渠道")}</h3>
+              <p>{t("点击报价旁的「+」加入询价单。")}<br />{t("你的选择会保存在当前浏览器。")}</p>
+              <button className="text-button" onClick={onClose}>{t("去看看渠道 ")}<ArrowRight size={16} />
               </button>
             </div>
           ) : (
             cart.map((item, index) => (
               <div className="cart-item" key={item.id}>
-                <small>{String(index + 1).padStart(2, '0')}</small>
+                <small>{t(String(index + 1).padStart(2, '0'))}</small>
                 <div>
                   <span>
-                    {labelOf(item.tab)} · {item.currency}
+                    {t(labelOf(item.tab))} · {t(item.currency)}
                   </span>
                   <strong>{item.name}</strong>
-                  <em>{item.priceText}</em>
+                  <em>{t(item.priceText)}</em>
                 </div>
-                <button className="icon-btn" onClick={() => remove(item.id)} aria-label={`移除 ${item.name}`}>
+                <button className="icon-btn" onClick={() => remove(item.id)} aria-label={format("移除 {{0}}", [item.name])}>
                   <Trash2 size={16} />
                 </button>
               </div>
@@ -481,26 +464,18 @@ function CartDrawer({ cart, onClose, remove, clear, onExport, onCopy }) {
         </div>
         <footer>
           <div className="quote-note">
-            <span>逐项报价，清楚比较。</span>
-            <p>包含不同币种、区间价与套餐价，按每项明细确认，不合并为总价。</p>
+            <span>{t("逐项报价，清楚比较。")}</span>
+            <p>{t("包含不同币种、区间价与套餐价，按每项明细确认，不合并为总价。")}</p>
           </div>
           <button className="primary-button" disabled={!cart.length} onClick={onExport}>
-            <Download size={17} />
-            导出询价单
-          </button>
+            <Download size={17} />{t("导出询价单")}</button>
           <div className="cart-footer-actions">
             <button disabled={!cart.length} onClick={onCopy}>
-              <Copy size={14} />
-              复制明细
-            </button>
-            <button disabled={!cart.length} onClick={clear}>
-              清空选择
-            </button>
+              <Copy size={14} />{t("复制明细")}</button>
+            <button disabled={!cart.length} onClick={clear}>{t("清空选择")}</button>
           </div>
-          <p className="local-note">询价单保存在当前浏览器，复制或导出后可用于合作沟通。</p>
-          <button type="button" className="cart-consult" onClick={() => setContactOpen(true)}>
-            微信联系顾问
-            <ArrowUpRight size={16} />
+          <p className="local-note">{t("询价单保存在当前浏览器，复制或导出后可用于合作沟通。")}</p>
+          <button type="button" className="cart-consult" onClick={() => setContactOpen(true)}>{t("微信联系顾问")}<ArrowUpRight size={16} />
           </button>
         </footer>
         {contactOpen && <WechatDialog onClose={() => setContactOpen(false)} />}
@@ -514,38 +489,37 @@ function CooperationModal({ onClose }) {
     <Overlay onClose={onClose} titleId="cooperation-title">
       <section className="cooperation-modal">
         <header className="modal-header">
-          <span className="eyebrow">合作说明</span>
-          <button className="icon-btn" aria-label="关闭合作说明" onClick={onClose}>
+          <span className="eyebrow">{t("合作说明")}</span>
+          <button className="icon-btn" aria-label={t("关闭合作说明")} onClick={onClose}>
             <X size={20} />
           </button>
         </header>
-        <h2 id="cooperation-title">如何选择渠道与确认合作</h2>
-        <p>选择渠道、整理询价单，再与顾问确认费用和排期。</p>
+        <h2 id="cooperation-title">{t("如何选择渠道与确认合作")}</h2>
+        <p>{t("选择渠道、整理询价单，再与顾问确认费用和排期。")}</p>
         <ol>
           <li>
             <span>01</span>
             <div>
-              <h3>探索与筛选</h3>
-              <p>按业务分类查找渠道，查看价格、合作要求和发布形式。</p>
+              <h3>{t("探索与筛选")}</h3>
+              <p>{t("按业务分类查找渠道，查看价格、合作要求和发布形式。")}</p>
             </div>
           </li>
           <li>
             <span>02</span>
             <div>
-              <h3>整理你的需求</h3>
-              <p>把渠道加入询价单，导出明细后交给顾问，并补充产品链接、预算和期望时间。</p>
+              <h3>{t("整理你的需求")}</h3>
+              <p>{t("把渠道加入询价单，导出明细后交给顾问，并补充产品链接、预算和期望时间。")}</p>
             </div>
           </li>
           <li>
             <span>03</span>
             <div>
-              <h3>确认后再执行</h3>
-              <p>与顾问确认适用性、排期、最终报价和交付内容，再决定是否合作。</p>
+              <h3>{t("确认后再执行")}</h3>
+              <p>{t("与顾问确认适用性、排期、最终报价和交付内容，再决定是否合作。")}</p>
             </div>
           </li>
         </ol>
-        <button className="primary-button" onClick={onClose}>
-          开始选渠道 <ArrowRight size={17} />
+        <button className="primary-button" onClick={onClose}>{t("开始选渠道 ")}<ArrowRight size={17} />
         </button>
       </section>
     </Overlay>
@@ -556,15 +530,12 @@ function Pagination({ current, total, onChange, count, size }) {
   if (!count) return null
   return (
     <div className="pagination-row">
-      <p>
-        显示{' '}
+      <p>{t("显示")}{t(' ')}
         <strong>
-          {(current - 1) * size + 1}–{Math.min(current * size, count)}
-        </strong>{' '}
-        项，共 {count} 项
-      </p>
-      <nav className="pagination" aria-label="报价分页">
-        <button disabled={current === 1} onClick={() => onChange(current - 1)} aria-label="上一页">
+          {t((current - 1) * size + 1)}–{t(Math.min(current * size, count))}
+        </strong>{t(' ')}{t("项，共 ")}{t(count)}{t(" 项")}</p>
+      <nav className="pagination" aria-label={t("报价分页")}>
+        <button disabled={current === 1} onClick={() => onChange(current - 1)} aria-label={t("上一页")}>
           <ArrowLeft size={16} />
         </button>
         {Array.from({ length: total }, (_, i) => i + 1)
@@ -575,14 +546,14 @@ function Pagination({ current, total, onChange, count, size }) {
               <button
                 className={current === n ? 'active' : ''}
                 aria-current={current === n ? 'page' : undefined}
-                aria-label={`第 ${n} 页`}
+                aria-label={format("第 {{0}} 页", [n])}
                 onClick={() => onChange(n)}
               >
-                {n}
+                {t(n)}
               </button>
             </React.Fragment>
           ))}
-        <button disabled={current === total} onClick={() => onChange(current + 1)} aria-label="下一页">
+        <button disabled={current === total} onClick={() => onChange(current + 1)} aria-label={t("下一页")}>
           <ArrowRight size={16} />
         </button>
       </nav>
@@ -727,24 +698,24 @@ function App() {
       return
     }
     setCartIds((ids) => [...ids, item.id])
-    showToast(`已加入询价单 · ${item.name}`)
+    showToast(format("已加入询价单 · {{0}}", [item.name]))
   }
   const inquiryText = () =>
     [
       '荧耀站外 · 渠道询价单',
-      `整理日期：${new Date().toLocaleDateString('zh-CN')}`,
-      `已选服务：${cart.length} 项`,
+      format("整理日期：{{0}}", [new Date().toLocaleDateString('zh-CN')]),
+      format("已选服务：{{0}} 项", [cart.length]),
       '',
       ...cart.flatMap((item, index) => [
         `${index + 1}. ${item.name}`,
-        `分类：${labelOf(item.tab)} / ${item.type}`,
-        `参考报价：${item.priceText} (${item.currency})`,
-        `市场 / 平台：${item.market}`,
-        `发布形式：${item.platform}`,
-        `交付时效：${item.delivery}`,
-        `服务要求：${item.desc || '待确认'}`,
-        ...(item.url ? [`渠道链接：${item.url}`] : []),
-        ...(item.sampleUrl ? [`案例链接：${item.sampleUrl}`] : []),
+        format("分类：{{0}} / {{1}}", [labelOf(item.tab), item.type]),
+        format("参考报价：{{0}} ({{1}})", [item.priceText, item.currency]),
+        format("市场 / 平台：{{0}}", [item.market]),
+        format("发布形式：{{0}}", [item.platform]),
+        format("交付时效：{{0}}", [item.delivery]),
+        format("服务要求：{{0}}", [item.desc || '待确认']),
+        ...(item.url ? [format("渠道链接：{{0}}", [item.url])] : []),
+        ...(item.sampleUrl ? [format("案例链接：{{0}}", [item.sampleUrl])] : []),
         ''
       ]),
       '产品链接：',
@@ -753,14 +724,14 @@ function App() {
       '其他需求：',
       '',
       '报价包含不同币种、区间价与套餐价；具体排期、要求和最终价格，以执行前确认为准。'
-    ].join('\n')
+    ].map(value => t(value)).join('\n')
   const exportQuote = () => {
     const url = URL.createObjectURL(
       new Blob(['\uFEFF' + inquiryText()], { type: 'text/plain;charset=utf-8' })
     )
     const link = document.createElement('a')
     link.href = url
-    link.download = '荧耀站外-询价单.txt'
+    link.download = t('荧耀站外-询价单.txt')
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     showToast('询价单已导出，可补充产品需求后发送给顾问')
@@ -793,40 +764,37 @@ function App() {
 
   return (
     <div className="app-shell">
-      <a href="#catalog" className="skip-link">
-        跳转到渠道报价
-      </a>
+      <a href={languageHref("#catalog")} className="skip-link">{t("跳转到渠道报价")}</a>
       <header className="topbar">
         <div className="topbar-inner">
           <SiteBrand className="brand-link" />
-          <nav className="main-nav" aria-label="主导航">
-            <a href="/">首页</a>
-            <a href="/#services">服务</a>
-            <a href="#catalog" aria-current="page">
-              价格表
-            </a>
-            <a href="/#about">品牌故事</a>
-            <a href="/#cooperation">如何合作</a>
+          <nav className="main-nav" aria-label={t("主导航")}>
+            <a href={languageHref("/")}>{t("首页")}</a>
+            <a href={languageHref("/#services")}>{t("服务")}</a>
+            <a href={languageHref("#catalog")} aria-current="page">{t("价格表")}</a>
+            <a href={languageHref("/#about")}>{t("品牌故事")}</a>
+            <a href={languageHref("/#cooperation")}>{t("如何合作")}</a>
           </nav>
           <div className="top-actions">
+            <LanguageSwitch />
             <button
               className="cart-button"
-              aria-label={`询价单 ${cart.length}，打开已选服务`}
+              aria-label={format("询价单 {{0}}，打开已选服务", [cart.length])}
               onClick={() => setCartOpen(true)}
             >
               <ShoppingBag size={17} />
-              <span>询价单</span>
-              <em>{cart.length}</em>
+              <span>{t("询价单")}</span>
+              <em>{t(cart.length)}</em>
             </button>
             <button
               className="icon-btn mobile-menu-button"
-              aria-label="打开分类菜单"
+              aria-label={t("打开分类菜单")}
               aria-haspopup="dialog"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
             >
               <Menu size={18} />
-              <span>分类</span>
+              <span>{t("分类")}</span>
             </button>
           </div>
         </div>
@@ -835,40 +803,33 @@ function App() {
         <section className="catalog-intro container" aria-labelledby="intro-title">
           <div className="intro-copy">
             <span className="eyebrow">
-              <i />
-              荧耀站外 · 全球资源目录
-            </span>
-            <h1 id="intro-title">
-              渠道与服务<span>价格表</span>
+              <i />{t("荧耀站外 · 全球资源目录")}</span>
+          <h1 id="intro-title">{t("渠道与服务")}{' '}<span>{t("价格表")}</span>
             </h1>
-            <p>按分类查找渠道，比较参考价格、发布要求和交付时间。</p>
+            <p>{t("按分类查找渠道，比较参考价格、发布要求和交付时间。")}</p>
           </div>
         </section>
-        <section id="catalog" tabIndex={-1} className="catalog container" aria-label="渠道报价中心">
+        <section id="catalog" tabIndex={-1} className="catalog container" aria-label={t("渠道报价中心")}>
           <div className="catalog-sidebar">
             <Categories active={active} onChange={changeCategory} />
           </div>
           <div className="quote-workspace">
             <div className="catalog-heading">
               <div>
-                <span className="eyebrow">{search.trim() ? '跨分类搜索' : groups.find((group) => group.items.includes(active))?.title || '渠道目录'}</span>
+                <span className="eyebrow">{t(search.trim() ? '跨分类搜索' : groups.find((group) => group.items.includes(active))?.title || '渠道目录')}</span>
                 <h2 aria-live="polite">
-                  {search.trim() ? '搜索结果' : labelOf(active)}
-                  <span>{filtered.length}</span>
+                  {t(search.trim() ? '搜索结果' : labelOf(active))}
+                  <span>{t(filtered.length)}</span>
                 </h2>
               </div>
-              <span className="reference-label">
-                参考报价
-              </span>
+              <span className="reference-label">{t("参考报价")}</span>
               <button
                 className="category-switch"
                 onClick={() => setMenuOpen(true)}
-                aria-label="切换服务分类"
+                aria-label={t("切换服务分类")}
                 aria-haspopup="dialog"
                 aria-expanded={menuOpen}
-              >
-                换分类
-                <ChevronDown size={14} />
+              >{t("换分类")}<ChevronDown size={14} />
               </button>
             </div>
             <div className="toolbar">
@@ -876,13 +837,13 @@ function App() {
                 <Search size={18} />
                 <input
                   ref={searchRef}
-                  aria-label="搜索全部渠道、市场或服务"
+                  aria-label={t("搜索全部渠道、市场或服务")}
                   value={search}
                   onChange={(e) => setSearchValue(e.target.value)}
-                  placeholder={`搜索 ${channels.length} 条报价、渠道或市场…`}
+                  placeholder={format("搜索 {{0}} 条报价、渠道或市场…", [channels.length])}
                 />
                 {search ? (
-                  <button onClick={() => setSearchValue('')} aria-label="清除搜索">
+                  <button onClick={() => setSearchValue('')} aria-label={t("清除搜索")}>
                     <X size={16} />
                   </button>
                 ) : (
@@ -891,22 +852,22 @@ function App() {
               </label>
               <div className="select-wrap">
                 <select
-                  aria-label="报价排序（同币种内比较）"
+                  aria-label={t("报价排序（同币种内比较）")}
                   value={sort}
                   onChange={(e) => {
                     setSort(e.target.value)
                     setPage(1)
                   }}
                 >
-                  <option value="default">默认排序</option>
-                  <option value="low">同币种 · 价格升序</option>
-                  <option value="high">同币种 · 价格降序</option>
+                  <option value="default">{t("默认排序")}</option>
+                  <option value="low">{t("同币种 · 价格升序")}</option>
+                  <option value="high">{t("同币种 · 价格降序")}</option>
                 </select>
                 <ChevronDown size={15} />
               </div>
             </div>
             <div className="filter-bar">
-              <div className="filter-row" aria-label="渠道类型筛选">
+              <div className="filter-row" aria-label={t("渠道类型筛选")}>
                 <button
                   aria-pressed={filter === '全部'}
                   className={filter === '全部' ? 'active' : ''}
@@ -914,9 +875,7 @@ function App() {
                     setFilter('全部')
                     setPage(1)
                   }}
-                >
-                  全部渠道
-                </button>
+                >{t("全部渠道")}</button>
                 {categoryTypes.length > 1 &&
                   categoryTypes.map((type) => (
                     <button
@@ -928,14 +887,14 @@ function App() {
                         setPage(1)
                       }}
                     >
-                      {type}
+                      {t(type)}
                     </button>
                   ))}
               </div>
-              <div className="view-toggle" aria-label="报价显示方式">
+              <div className="view-toggle" aria-label={t("报价显示方式")}>
                 <button
                   className={view === 'list' ? 'active' : ''}
-                  aria-label="紧凑列表"
+                  aria-label={t("紧凑列表")}
                   aria-pressed={view === 'list'}
                   onClick={() => setView('list')}
                 >
@@ -943,7 +902,7 @@ function App() {
                 </button>
                 <button
                   className={view === 'grid' ? 'active' : ''}
-                  aria-label="卡片展示"
+                  aria-label={t("卡片展示")}
                   aria-pressed={view === 'grid'}
                   onClick={() => setView('grid')}
                 >
@@ -953,7 +912,7 @@ function App() {
             </div>
             {currencies.length > 1 && (
               <div className="currency-filter">
-                <span>报价币种</span>
+                <span>{t("报价币种")}</span>
                 {['全部', ...currencies].map((value) => (
                   <button
                     key={value}
@@ -964,17 +923,17 @@ function App() {
                       setPage(1)
                     }}
                   >
-                    {value === '全部' ? '全部币种' : value}
+                    {t(value === '全部' ? '全部币种' : value)}
                   </button>
                 ))}
               </div>
             )}
             <div ref={resultsRef} className={`resource-list view-${view}`}>
               <div className="table-heading" aria-hidden="true">
-                <span>渠道 / 合作要求</span>
-                <span>平台 / 排期</span>
-                <span>服务报价</span>
-                <span>选入询价</span>
+                <span>{t("渠道 / 合作要求")}</span>
+                <span>{t("平台 / 排期")}</span>
+                <span>{t("服务报价")}</span>
+                <span>{t("选入询价")}</span>
               </div>
               {visible.length ? (
                 visible.map((item, index) => (
@@ -990,11 +949,9 @@ function App() {
               ) : (
                 <section className="no-result">
                   <Search size={30} />
-                  <h3>暂时没有匹配的渠道</h3>
-                  <p>试试其他关键词，或清除当前筛选。</p>
-                  <button className="text-button" onClick={resetFilters}>
-                    清除筛选
-                    <ArrowRight size={16} />
+                  <h3>{t("暂时没有匹配的渠道")}</h3>
+                  <p>{t("试试其他关键词，或清除当前筛选。")}</p>
+                  <button className="text-button" onClick={resetFilters}>{t("清除筛选")}<ArrowRight size={16} />
                   </button>
                 </section>
               )}
@@ -1010,38 +967,32 @@ function App() {
               }}
             />
             <p className="catalog-disclaimer">
-              <span>i</span>报价为参考价格，具体合作要求、排期与最终报价请在执行前确认。
-            </p>
+              <span>i</span>{t("报价为参考价格，具体合作要求、排期与最终报价请在执行前确认。")}</p>
           </div>
         </section>
         <CatalogServiceInfo />
         <section className="closing-note container">
           <div>
-            <span className="eyebrow">已找到合适的渠道？</span>
-            <h2>
-              整理询价单，<span>确认费用与排期。</span>
+            <span className="eyebrow">{t("已找到合适的渠道？")}</span>
+            <h2>{t("整理询价单，")}<span>{t("确认费用与排期。")}</span>
             </h2>
           </div>
-          <button className="text-button" onClick={() => setCartOpen(true)}>
-            整理我的询价单
-            <ArrowUpRight size={19} />
+          <button className="text-button" onClick={() => setCartOpen(true)}>{t("整理我的询价单")}<ArrowUpRight size={19} />
           </button>
         </section>
       </main>
       <footer className="page-footer container">
         <SiteBrand />
-        <span>© {new Date().getFullYear()} {company} · 荧耀站外</span>
-        <a href="#" className="back-to-top">
-          回到顶部
-          <ArrowUpRight size={14} />
+        <span>© {t(new Date().getFullYear())} {t(company)}{t(" · 荧耀站外")}</span>
+        <a href={languageHref("#")} className="back-to-top">{t("回到顶部")}<ArrowUpRight size={14} />
         </a>
       </footer>
       {menuOpen && (
         <Overlay variant="menu" onClose={() => setMenuOpen(false)} titleId="menu-title">
           <section className="mobile-menu">
             <header>
-              <h2 id="menu-title">探索服务目录</h2>
-              <button className="icon-btn" aria-label="关闭菜单" onClick={() => setMenuOpen(false)}>
+              <h2 id="menu-title">{t("探索服务目录")}</h2>
+              <button className="icon-btn" aria-label={t("关闭菜单")} onClick={() => setMenuOpen(false)}>
                 <X size={20} />
               </button>
             </header>
@@ -1052,9 +1003,7 @@ function App() {
                 setMenuOpen(false)
                 setCooperationOpen(true)
               }}
-            >
-              了解如何合作
-              <ArrowUpRight size={15} />
+            >{t("了解如何合作")}<ArrowUpRight size={15} />
             </button>
           </section>
         </Overlay>
@@ -1076,7 +1025,7 @@ function App() {
           onAdd={add}
           inCart={cartIds.includes(detail.id)}
         />
-      )}{' '}
+      )}{t(' ')}
       {cooperationOpen && <CooperationModal onClose={() => setCooperationOpen(false)} />}
       <Toast message={toast} overlayKey={`${cartOpen}-${menuOpen}-${cooperationOpen}-${detail?.id || ''}`} />
     </div>

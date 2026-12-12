@@ -1,3 +1,4 @@
+import { t } from '../shared/language.mjs'
 import React, { useEffect, useRef, useState } from 'react'
 import './hero-resources.css'
 
@@ -57,7 +58,7 @@ function ResourceCard({ resource }) {
       )}
       <div className="resource-card-copy">
         <strong>{resource.name}</strong>
-        <span>{resource.label}</span>
+        <span>{t(resource.label)}</span>
       </div>
     </div>
   )
@@ -86,7 +87,7 @@ export default function HeroResources() {
       <div className="resource-art-heading">
         <span className="resource-art-brand">
           <img src="/assets/yingyao-logo-nav.jpg" alt="" width="28" height="28" />
-          <span>荧耀站外 · 渠道资源</span>
+          <span>{t("荧耀站外 · 渠道资源")}</span>
         </span>
       </div>
       <div className="resource-art-viewport" aria-hidden="true">
@@ -103,8 +104,8 @@ export default function HeroResources() {
         </div>
       </div>
       <figcaption className="resource-art-caption">
-        <span><i />群组 · 红人 · Deal 站</span>
-        <span>连接产品与海外市场</span>
+        <span><i />{t("群组 · 红人 · Deal 站")}</span>
+        <span>{t("连接产品与海外市场")}</span>
       </figcaption>
     </figure>
   )
