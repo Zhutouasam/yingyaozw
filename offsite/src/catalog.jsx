@@ -1,3 +1,5 @@
+import VideoPackageComparison from './video-package-comparison.jsx'
+import { catalogEnglish, englishCatalogRecord } from '../shared/catalog-english.mjs'
 import { englishPriceRecord } from '../shared/usd-pricing.mjs'
 import { getLanguage } from '../shared/language.mjs'
 import LanguageSwitch from './language-switch.jsx'
@@ -77,6 +79,7 @@ const safeUrl = (value) => {
 }
 const CatalogContext = createContext(null)
 function catalogModel(source) {
+  const isEnglish = getLanguage() === 'en'
   const metaById = Object.fromEntries(source.categoryMeta.map((item) => [item.id, item]))
   const existingIds = Object.keys(source.categories)
   const categoryOrder = [
@@ -88,11 +91,14 @@ function catalogModel(source) {
     ),
     ...existingIds.filter((id) => !source.categoryMeta.some((item) => item.id === id))
   ]
-  const labelOf = (id) => metaById[id]?.label || id
+  const labelOf = (id) => isEnglish ? catalogEnglish(metaById[id]?.label || id, id) : metaById[id]?.label || id
   const channels = categoryOrder.flatMap((tab) =>
-    (source.categories[tab] || []).map((record, index) => ({
+    (source.categories[tab] || []).map((original, index) => {
+      const record = isEnglish ? englishCatalogRecord(original) : original
+      return ({
       id: `${tab}:${record.id || index}`,
       tab,
+      searchAliases: isEnglish ? `${original.name || ''} ${original.desc || ''}` : '',
       name: clean(record.name) || format("{{0}}服务", [labelOf(tab)]),
       type: clean(record.category) || clean(record.form) || labelOf(tab),
       market: clean(record.platform) || '待确认',
@@ -103,14 +109,12 @@ function catalogModel(source) {
       priceText: normalizePrice(record.price, record.currency),
       priceValue: numericPrice(record.price),
       currency: clean(record.currency) || 'CNY',
-      desc: getLanguage() === 'en'
-        ? String(record.desc ?? '').replace(/[^。\n]*\d[^。\n]*(?:元|rmb|美金|美元|USD|CNY)[^。\n]*[。]?/gi, '').trim()
-        : String(record.desc ?? '').trim(),
+      desc: String(record.desc ?? '').trim(),
       updatedAt: record.quotationUpdatedAt,
       url: safeUrl(clean(record.url)),
       sampleUrl: safeUrl(clean(record.sample_url)),
-      ...(getLanguage() === 'en' ? englishPriceRecord(record) : {})
-    }))
+      ...(isEnglish ? englishPriceRecord(original) : {})
+    })})
   )
   const byId = new Map(channels.map((item) => [item.id, item]))
   const counts = Object.fromEntries(
@@ -118,7 +122,7 @@ function catalogModel(source) {
   )
   const groups = source.groups
     .map((group) => ({
-      title: group.title,
+      title: isEnglish ? catalogEnglish(group.title) : group.title,
       items: categoryOrder.filter((id) => metaById[id]?.group_id === group.id)
     }))
     .filter((group) => group.items.length)
@@ -381,12 +385,12 @@ function DetailModal({ item, onClose, onAdd, inCart }) {
           </div>
           <div>
             <span>{t("月流量")}</span>
-            <strong>{item.traffic || '暂未提供'}</strong>
+            <strong>{t(item.traffic || '暂未提供')}</strong>
           </div>
         </div>
         <section className="requirements">
           <h3>{t("合作要求与服务说明")}</h3>
-          <p>{item.desc || '当前渠道暂未提供详细要求，请在合作前确认适用产品、排期和交付内容。'}</p>
+          <p>{t(item.desc || '当前渠道暂未提供详细要求，请在合作前确认适用产品、排期和交付内容。')}</p>
         </section>
         {(item.url || item.sampleUrl) && (
           <div className="resource-links">
@@ -401,7 +405,7 @@ function DetailModal({ item, onClose, onAdd, inCart }) {
           </div>
         )}
         <p className="reference-note">{t("所列为参考报价；具体排期、合作要求及最终价格，以执行前确认为准。")}{item.updatedAt && (
-            <span className="record-updated">{t("该条更新：")}{t(new Date(item.updatedAt).toLocaleDateString('zh-CN'))}
+            <span className="record-updated">{t("该条更新：")}{t(new Date(item.updatedAt).toLocaleDateString(getLanguage() === 'en' ? 'en-US' : 'zh-CN'))}
             </span>
           )}
         </p>
@@ -653,7 +657,7 @@ function App() {
     const q = search.trim().toLowerCase()
     return q
       ? channels.filter((item) =>
-          `${item.name} ${item.desc} ${item.market} ${item.type} ${item.platform} ${item.priceText} ${labelOf(item.tab)}`
+          `${item.searchAliases} ${item.name} ${item.desc} ${item.market} ${item.type} ${item.platform} ${item.priceText} ${labelOf(item.tab)}`
             .toLowerCase()
             .includes(q)
         )
@@ -708,7 +712,7 @@ function App() {
   const inquiryText = () =>
     [
       '荧耀站外 · 渠道询价单',
-      format("整理日期：{{0}}", [new Date().toLocaleDateString('zh-CN')]),
+      format("整理日期：{{0}}", [new Date().toLocaleDateString(getLanguage() === 'en' ? 'en-US' : 'zh-CN')]),
       format("已选服务：{{0}} 项", [cart.length]),
       '',
       ...cart.flatMap((item, index) => [
@@ -815,6 +819,7 @@ function App() {
           </div>
         </section>
         {getLanguage() === 'en' && <p className="container usd-price-note">Prices are quoted in USD, rounded up to whole dollars. Package totals and per-unit prices are shown together. Final scope and availability require confirmation.</p>}
+        {getLanguage() === 'en' && active === 'influencerVideo' && !search.trim() && <VideoPackageComparison channels={channels} onDetail={setDetail} onAdd={add} />}
         <section id="catalog" tabIndex={-1} className="catalog container" aria-label={t("渠道报价中心")}>
           <div className="catalog-sidebar">
             <Categories active={active} onChange={changeCategory} />

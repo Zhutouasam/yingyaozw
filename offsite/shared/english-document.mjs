@@ -11,7 +11,7 @@ function englishHeader(path) {
 <nav aria-label="Site navigation"><a href="${link('/#services')}">Services</a>
 <a href="${link('/quote')}">Pricing</a><a href="${link('/buyer-qa/')}">Buyer FAQ</a>
 <a href="${link('/#cooperation')}">Contact</a></nav>
-<nav class="language-switch" aria-label="Language / 语言"><a lang="zh-CN" href="${escapeHtml(switchLanguageHref(path, 'zh'))}">中文</a>
+<nav class="language-switch" aria-label="Language"><a lang="zh-CN" href="${escapeHtml(switchLanguageHref(path, 'zh'))}">ZH</a>
 <a lang="en" aria-current="true" href="${escapeHtml(switchLanguageHref(path, 'en'))}">EN</a></nav></header>`
 }
 

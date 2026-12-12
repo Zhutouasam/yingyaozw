@@ -9,7 +9,7 @@ export default {
   "打开分类菜单": "Open category menu",
   "分类": "Categories",
   "荧耀站外 · 全球资源目录": "YINGYAO OFFSITE · GLOBAL DIRECTORY",
-  "渠道与服务": "Channels & services",
+  "渠道与服务": "Channel & Service",
   "按分类查找渠道，比较参考价格、发布要求和交付时间。": "Browse channels by category. Compare reference prices, publication requirements and delivery times.",
   "渠道报价中心": "Channel pricing center",
   "跨分类搜索": "SEARCH ALL CATEGORIES",

@@ -1,17 +1,17 @@
 {
-  "_images-DmA7UrDZ.js": {
-    "file": "assets/images-DmA7UrDZ.js",
+  "_images-C8a32bPp.js": {
+    "file": "assets/images-C8a32bPp.js",
     "name": "images",
     "imports": [
-      "_site-brand-DaTxB6gG.js"
+      "_site-brand-DHQ6qaJS.js"
     ]
   },
   "_jsx-runtime-DFzibgXn.js": {
     "file": "assets/jsx-runtime-DFzibgXn.js",
     "name": "jsx-runtime"
   },
-  "_language-DAf9tAt1.js": {
-    "file": "assets/language-DAf9tAt1.js",
+  "_language-Dmr9Hy1N.js": {
+    "file": "assets/language-Dmr9Hy1N.js",
     "name": "language"
   },
   "_preload-helper-DjzSQ1t3.js": {
@@ -22,19 +22,19 @@
     "file": "assets/public-content-A1A0gxBE.js",
     "name": "public-content"
   },
-  "_search-BSLBu75t.js": {
-    "file": "assets/search-BSLBu75t.js",
+  "_search-CNcL1gHW.js": {
+    "file": "assets/search-CNcL1gHW.js",
     "name": "search",
     "imports": [
-      "_site-brand-DaTxB6gG.js"
+      "_site-brand-DHQ6qaJS.js"
     ]
   },
-  "_site-brand-DaTxB6gG.js": {
-    "file": "assets/site-brand-DaTxB6gG.js",
+  "_site-brand-DHQ6qaJS.js": {
+    "file": "assets/site-brand-DHQ6qaJS.js",
     "name": "site-brand",
     "imports": [
       "_jsx-runtime-DFzibgXn.js",
-      "_language-DAf9tAt1.js"
+      "_language-Dmr9Hy1N.js"
     ],
     "css": [
       "assets/theme-D4F3NQ88.css"
@@ -44,30 +44,30 @@
     "file": "assets/theme-D4F3NQ88.css",
     "src": "_theme-D4F3NQ88.css"
   },
-  "_wechat-dialog-CatHtCdG.js": {
-    "file": "assets/wechat-dialog-CatHtCdG.js",
+  "_wechat-dialog-Cs0Rj2Rz.css": {
+    "file": "assets/wechat-dialog-Cs0Rj2Rz.css",
+    "src": "_wechat-dialog-Cs0Rj2Rz.css"
+  },
+  "_wechat-dialog-DkA9QK2k.js": {
+    "file": "assets/wechat-dialog-DkA9QK2k.js",
     "name": "wechat-dialog",
     "imports": [
       "_jsx-runtime-DFzibgXn.js",
-      "_language-DAf9tAt1.js",
-      "_site-brand-DaTxB6gG.js"
+      "_language-Dmr9Hy1N.js",
+      "_site-brand-DHQ6qaJS.js"
     ],
     "css": [
       "assets/wechat-dialog-Cs0Rj2Rz.css"
     ]
   },
-  "_wechat-dialog-Cs0Rj2Rz.css": {
-    "file": "assets/wechat-dialog-Cs0Rj2Rz.css",
-    "src": "_wechat-dialog-Cs0Rj2Rz.css"
-  },
   "index.html": {
-    "file": "assets/index-CPVJUi1H.js",
+    "file": "assets/index-DQV6AbSj.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_public-content-A1A0gxBE.js",
-      "_language-DAf9tAt1.js",
+      "_language-Dmr9Hy1N.js",
       "_preload-helper-DjzSQ1t3.js"
     ],
     "dynamicImports": [
@@ -81,63 +81,63 @@
     ]
   },
   "src/admin.jsx": {
-    "file": "assets/admin-DJtKs8mt.js",
+    "file": "assets/admin-CC-24Ksa.js",
     "name": "admin",
     "src": "src/admin.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-DFzibgXn.js",
-      "_site-brand-DaTxB6gG.js",
-      "_search-BSLBu75t.js",
-      "_images-DmA7UrDZ.js"
+      "_site-brand-DHQ6qaJS.js",
+      "_search-CNcL1gHW.js",
+      "_images-C8a32bPp.js"
     ],
     "css": [
       "assets/admin-CVJ9E4a7.css"
     ]
   },
   "src/catalog.jsx": {
-    "file": "assets/catalog-CnQ77Yvc.js",
+    "file": "assets/catalog-BeA3TbF_.js",
     "name": "catalog",
     "src": "src/catalog.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-DFzibgXn.js",
       "_public-content-A1A0gxBE.js",
-      "_language-DAf9tAt1.js",
-      "_site-brand-DaTxB6gG.js",
-      "_wechat-dialog-CatHtCdG.js",
-      "_search-BSLBu75t.js"
+      "_language-Dmr9Hy1N.js",
+      "_site-brand-DHQ6qaJS.js",
+      "_wechat-dialog-DkA9QK2k.js",
+      "_search-CNcL1gHW.js"
     ],
     "css": [
-      "assets/catalog-0qMUEuS4.css"
+      "assets/catalog-CEEB-YP7.css"
     ]
   },
   "src/feedback-lightbox.jsx": {
-    "file": "assets/feedback-lightbox-DRVLJ0KG.js",
+    "file": "assets/feedback-lightbox-IPCgsmtC.js",
     "name": "feedback-lightbox",
     "src": "src/feedback-lightbox.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-DFzibgXn.js",
-      "_language-DAf9tAt1.js"
+      "_language-Dmr9Hy1N.js"
     ],
     "css": [
       "assets/feedback-lightbox-BURBiTse.css"
     ]
   },
   "src/home-entry.jsx": {
-    "file": "assets/home-entry-Bj0m-Vgs.js",
+    "file": "assets/home-entry-Jax7h0-I.js",
     "name": "home-entry",
     "src": "src/home-entry.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-DFzibgXn.js",
       "_public-content-A1A0gxBE.js",
-      "_language-DAf9tAt1.js",
+      "_language-Dmr9Hy1N.js",
       "_preload-helper-DjzSQ1t3.js",
-      "_site-brand-DaTxB6gG.js",
-      "_wechat-dialog-CatHtCdG.js",
-      "_images-DmA7UrDZ.js"
+      "_site-brand-DHQ6qaJS.js",
+      "_wechat-dialog-DkA9QK2k.js",
+      "_images-C8a32bPp.js"
     ],
     "dynamicImports": [
       "src/feedback-lightbox.jsx"
