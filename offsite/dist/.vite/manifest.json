@@ -61,7 +61,7 @@
     "src": "_wechat-dialog-Cs0Rj2Rz.css"
   },
   "index.html": {
-    "file": "assets/index-BH4hHS5S.js",
+    "file": "assets/index-CPVJUi1H.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -96,7 +96,7 @@
     ]
   },
   "src/catalog.jsx": {
-    "file": "assets/catalog-CAoKR4KS.js",
+    "file": "assets/catalog-CnQ77Yvc.js",
     "name": "catalog",
     "src": "src/catalog.jsx",
     "isDynamicEntry": true,

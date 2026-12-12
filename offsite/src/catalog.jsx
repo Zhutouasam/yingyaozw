@@ -1,3 +1,5 @@
+import { englishPriceRecord } from '../shared/usd-pricing.mjs'
+import { getLanguage } from '../shared/language.mjs'
 import LanguageSwitch from './language-switch.jsx'
 import { t, format, languageHref } from '../shared/language.mjs'
 import CatalogServiceInfo from './catalog-service-info.jsx'
@@ -61,9 +63,9 @@ const numericPrice = (value) =>
       .replaceAll(',', '')
       .match(/[\d.]+/)?.[0] || 0
   )
-const isNumericPrice = (item) =>
+const isNumericPrice = (item) => item.usdNumeric ?? (
   /^(?:[¥$€]|人民币|RMB|CNY|美元|美金|USD|欧元|EUR)?\s*\d/i.test(item.priceRaw) &&
-  !/折|优惠|券|免费使用/.test(item.priceRaw)
+  !/折|优惠|券|免费使用/.test(item.priceRaw))
 const safeUrl = (value) => {
   if (!value || value === '—') return ''
   try {
@@ -101,10 +103,13 @@ function catalogModel(source) {
       priceText: normalizePrice(record.price, record.currency),
       priceValue: numericPrice(record.price),
       currency: clean(record.currency) || 'CNY',
-      desc: String(record.desc ?? '').trim(),
+      desc: getLanguage() === 'en'
+        ? String(record.desc ?? '').replace(/[^。\n]*\d[^。\n]*(?:元|rmb|美金|美元|USD|CNY)[^。\n]*[。]?/gi, '').trim()
+        : String(record.desc ?? '').trim(),
       updatedAt: record.quotationUpdatedAt,
       url: safeUrl(clean(record.url)),
-      sampleUrl: safeUrl(clean(record.sample_url))
+      sampleUrl: safeUrl(clean(record.sample_url)),
+      ...(getLanguage() === 'en' ? englishPriceRecord(record) : {})
     }))
   )
   const byId = new Map(channels.map((item) => [item.id, item]))
@@ -809,6 +814,7 @@ function App() {
             <p>{t("按分类查找渠道，比较参考价格、发布要求和交付时间。")}</p>
           </div>
         </section>
+        {getLanguage() === 'en' && <p className="container usd-price-note">Prices are quoted in USD, rounded up to whole dollars. Package totals and per-unit prices are shown together. Final scope and availability require confirmation.</p>}
         <section id="catalog" tabIndex={-1} className="catalog container" aria-label={t("渠道报价中心")}>
           <div className="catalog-sidebar">
             <Categories active={active} onChange={changeCategory} />
