@@ -1,0 +1,250 @@
+# 荧耀站外官网：项目说明与 Agent 交接主文档
+
+> 维护日期：2026-12-14（Asia/Shanghai）。本文件是后续对话的首读入口。
+> GitHub：https://github.com/Zhutouasam/yingyaozw · 正式站：https://www.yingyaozw.com
+> 依据：当前仓库源码、既有专项文档、2026-12-14公开HTTP检查。服务器内部配置未在本次登录核实。
+
+## 1. 这是一个什么项目
+
+荧耀站外（YINGYAO OFFSITE）是深圳市荧耀科技有限公司的跨境电商推广服务官网。
+面向 Amazon 及其他平台卖家，展示海外社群/Deal网站、创作者视频、PR新闻稿及相关卖家服务。
+主要转化路径：了解服务 → 浏览渠道报价 → 查看合作要求 → 加入询价单 → 复制/导出 → 微信沟通。
+这不是电商结算系统，不含前台支付流程。在线需求提交入口当前暂停，后端历史需求功能仍保留。
+
+网站同时承担品牌介绍、案例展示、渠道目录、报价查询、后台内容管理及搜索/AI抓取阅读入口。
+不得凭空添加销量保证、平台官方合作资质、客户成果、联系方式或版权授权承诺。
+
+## 2. 已确认现状与事实边界
+
+| 项目 | 2026-12-14公开检查结果 |
+| --- | --- |
+| 中文正式域名 | https://www.yingyaozw.com |
+| 英文首页 | `/?lang=en` 返回英文HTML、英文title及 `lang="en"` |
+| 公开报价 | `/api/catalog` 返回534项、12个公开分类 |
+| 视频公开报价 | ID1098：200起 CNY；ID1109：500 CNY |
+| 客户截图 | `/api/home` 返回10项已发布图片记录 |
+| 微信二维码 | 首页摘要中有二维码地址；需单独读取图片响应验证是否可解码 |
+| 本地/远程基线 | 文档编写前为main提交428b112，已fetch并确认无差异 |
+| 服务器具体release/SHA | 用户确认已部署；本次未登录服务器，不能据GitHub推断运行SHA |
+
+重要差异：仓库种子是612项、15个可见分类；本地历史预览的视频服务有4项。
+生产当前只公开2项视频服务，1099标准20单套餐和1100升级20单套餐未出现在公开API。
+不能仅凭API判断它们是缺失、草稿、归档还是分类/记录被隐藏；须在服务器后台或真实数据库核实。
+历史2026-12-12比对：线上534项的分类+ID均存在于本地612项中，当时不存在生产项目本地遗漏。
+以上数量是快照，不应作为以后强行重置数据库的目标数量。
+
+## 3. 接手前10分钟
+
+1. 阅读本文件、当前会话要求，以及所在仓库的AGENTS规则；以明确任务范围为准。
+2. 执行 `git status --short --branch`、`git remote -v`、`git log -5 --oneline`。
+3. 获授权同步后fetch，对比HEAD与origin/main；有本地改动先保护，禁止reset/clean抹掉用户工作。
+4. 确认改的是活跃的 `offsite/`，不是根目录遗留 `src/`。
+5. 判断问题属于源码、构建产物、数据库内容、浏览器本地存储，还是反向代理/运行服务。
+6. 若涉及线上，先只读检查正式HTML与公开API；定位服务和数据库后再操作。
+7. 最小修改，执行对应验证；明确区分本地完成、GitHub推送、服务器部署与线上验收。
+
+本机常用checkout：`/Users/a1111/Desktop/coding/yingyaozw-upload-20261111`。
+当前聊天工作目录可能是 `/Users/a1111/Documents/ChatGPT/GEO`，它不等于官网仓库。
+不要假设之前的4287预览端口、临时文件或进程仍存在；先检查再使用。
+
+## 4. 系统组成与请求链路
+
+```text
+浏览器 → Nginx/HTTPS入口 → Node网站服务
+                           ├─ dist：预渲染HTML及哈希JS/CSS
+                           └─ /api：内容、报价、认证、图片
+                                    └─ SQLite：真实业务数据
+React源码 → Vite构建 → 首页SSR预渲染 + 服务页/FAQ静态生成 → dist
+```
+
+- Node.js 24+、ES Modules、内置 `node:sqlite`，不需要为本官网另建PostgreSQL。
+- React + React DOM + Vite；Lucide图标；Embla轮播；Yet Another React Lightbox图片查看。
+- 自定义Node HTTP服务器，无Next.js路由；不要套用Next.js i18n/SSR方案。
+- `npm start` 同时提供前台、后台和API，纯静态托管dist无法完整运行。
+- 数据库使用WAL、参数化SQL、版本校验和事务。多实例各用独立SQLite会导致数据分裂。
+- 根目录Docker/Noon/PostgreSQL配置涉及其他服务，官网任务不默认授权改动它们。
+
+## 5. 目录与修改入口
+
+| 路径 | 职责/何时修改 |
+| --- | --- |
+| `offsite/src/entry.jsx` | 浏览器页面分发、加载失败、语言偏好 |
+| `offsite/src/home.jsx`、`home.css` | 活跃首页结构与布局 |
+| `offsite/src/hero-resources.jsx` | 首页资源视觉，不是客户案例证明 |
+| `offsite/src/jengu-case.*` | 画法几何合作方案；计划不写成已达成成果 |
+| `offsite/src/catalog.jsx`、`catalog.css` | 报价目录、筛选、排序、详情、分页、询价单 |
+| `offsite/src/video-package-comparison.*` | 英文视频套餐对比，数据跟随公开目录 |
+| `offsite/src/customer-gallery.jsx`、`feedback-lightbox.jsx` | 客户截图轮播/原图 |
+| `offsite/src/wechat-contact.jsx`、`wechat-dialog.jsx` | 二维码、复制与保存、咨询弹窗 |
+| `offsite/src/admin*.jsx` | 后台报价、首页设置、案例管理 |
+| `offsite/src/theme.css`、`site-brand.jsx` | 全站设计变量与品牌标识 |
+| `offsite/shared/language.mjs`、`translations/` | 中英文固定文案、链接与插值 |
+| `offsite/shared/catalog-english.mjs`、`catalog-en/` | 动态报价目录英文名称、介绍及字段 |
+| `offsite/shared/usd-pricing.mjs` | 唯一美元销售定价规则 |
+| `offsite/shared/public-content.mjs`、`public-document.mjs` | 服务正文、FAQ与结构化数据 |
+| `offsite/scripts/build*.mjs` | Vite、预渲染、双语页面与机器可读内容生成 |
+| `offsite/server/index.mjs` | 正式路由、静态资源、英文HTML选择、缓存/压缩 |
+| `offsite/server/api.mjs`、`store.mjs` | API、认证、持久化、权限及业务模型 |
+| `offsite/public/` | 静态素材和初始化种子，不是生产库镜像 |
+| `offsite/dist/` | 构建产物，不能只手改此目录作为源码修复 |
+| 根目录 `src/`、`nginx/`、`deploy/` | 遗留网站、共享入口配置、部署参考；分清边界 |
+
+## 6. 页面、布局与交互约定
+
+- 首页：粘性导航 → 产品与渠道主视觉 → 四类服务 → 品牌故事 → 案例/Jengu方案与截图 → 合作流程/微信 → FAQ → 报价引导 → 页脚。
+- 报价页：品牌导航、简介、USD说明；英文视频分类有套餐对比；桌面左目录右结果。
+- 结果支持跨分类搜索、渠道类型筛选、排序、列表/卡片、每页10项、详情弹窗、询价单抽屉。
+- 手机：导航和操作区需换行且可访问，目录通过分类入口打开；不要让语言按钮盖住导航。
+- 服务详情与24条买家FAQ是可直接抓取的HTML；不应依赖浏览器执行JS才有业务正文。
+- 后台 `/admin` 无公开导航入口，并设置noindex；不要删除仍被使用的后台接口。
+- 询价单使用 `yingyao-inquiry-v2` 保存当前浏览器选中ID，切换语言不丢选项；不是服务器订单。
+- 截图轮播单行展示，原图按需加载；保留键盘、触摸、Esc关闭和焦点恢复。
+
+## 7. 视觉风格：后续修改须延续
+
+整体是简洁、温暖、专业的B2B服务官网：白底、深灰文字、橙色强调、浅暖灰分隔、大量留白。
+以可扫描的信息层级和明确CTA为主，不默认改成深色科技风、霓虹、重玻璃质感或装饰堆砌。
+
+| 设计token | 当前值 |
+| --- | --- |
+| 主CTA `--yy-orange` | `#c43e14` |
+| 品牌强调 `--yy-brand` | `#ef541f` |
+| 正文 `--yy-ink` | `#302c29` |
+| 次要文字 `--yy-muted` | `#756e67` |
+| 分隔 `--yy-line` | `#eae5e0` |
+| 浅背景 `--yy-paper` / tint | `#faf8f5` / `#fff0e8` |
+| 字体 | 系统无衬线；英文Helvetica Neue；中文PingFang SC等 |
+
+首页容器最大约1200px；卡片轻边框、小圆角，避免阴影喧宾夺主。
+改布局优先复用theme变量和现有组件；全局CSS作用域谨慎，导航规则不得误伤language-switch。
+断点需检查320、390、768、1440宽度，以及长英文标题、长套餐价格、手机弹窗。
+可访问性须保留焦点样式、合理heading、aria标签、真实按钮、减少动画偏好和图片替代文本。
+
+## 8. 数据真相：最容易交接出错的部分
+
+生产报价唯一公开来源是 `/api/catalog`；首页动态内容来自 `/api/home`。
+`public/data/snow123-pricing.js` 只在新库首次初始化导入；改种子或运行sync不会覆盖既有生产数据库。
+公开数量由分组/分类可见性和记录状态决定；缺少项目先查后台草稿、归档、回收站及父分类。
+
+- SQLite保存报价、分组分类、首页设置、截图及二维码、管理员、会话、历史客户需求。
+- 默认本地库：`offsite/server/data/pricing.sqlite`；生产由 `PRICING_DB_PATH` 指定。
+- 图片源文件在public不代表首页已发布；首页需要数据库记录和可见状态。
+- 用 `:memory:` QA库时截图和二维码为空是正常初始化现象，不说明生产素材丢失。
+- 用SQLite backup创建独立预览副本，不能直接覆盖或测试写入生产库。
+- 案例导入脚本：`scripts/import-customer-feedback.mjs`；会备份且按标题/品类匹配，但会替换二维码，已有新二维码不可盲目重导。
+- 调价脚本：`scripts/update-video-prices.mjs <现有库>` 默认预览，`--apply` 仅更新两条指定视频价格。
+- 后台JSON导出不是完整SQLite备份，也没有现成在线JSON恢复流程。
+- 真正备份用SQLite一致性备份；运行中只复制主文件可能遗漏WAL。
+
+## 9. 中英文与本土化
+
+`lang=en` 为英文，中文接受默认路径或 `lang=zh`；URL明确选择优先，偏好键为 `yingyao-language`。
+内部跳转使用languageHref，切换使用switchLanguageHref，保留分类参数和hash。
+首页构建中英文HTML；Node按lang选择对应文件；服务/FAQ静态页也维护语言偏好。
+
+英文目录通过catalogEnglish/englishCatalogRecord转换，中文数据库不修改。
+英文列表、详情、过滤、搜索、询价单与导出必须共用模型；不得只翻译首屏。
+新增中文后台内容应补齐catalog-en词条，并检查catalogTranslationMissing；通用英文回退不是完成翻译。
+不再用正则删含金额句子“解决”中文残留，要保留业务条件并明确额外USD询价。
+英文页面用ZH/EN，不输出中文套餐名、单位、默认提示、详情占位或导出字段。
+
+术语：区分seller feedback与product ratings/reviews；FBA/FBM、ASIN、A+ Content、Lightning Deals、Creator Connections按语境使用。
+“质保N单”是约定条件下的Repost Threshold，不是guaranteed sales。
+“有版权”是需确认范围的usage rights，不代表永久版权转让、无限广告使用或任意剪辑。
+原始流量属于来源报告，不能当作保证曝光/去重触达；PR distribution不能称独立编辑背书。
+外部Tencent Docs不由本站改写；不得声称外链已翻译或可英语阅读。
+
+## 10. 美元销售价：不要误当纯换汇
+
+实现唯一来源：`shared/usd-pricing.mjs`，汇率快照日期2026-12-12。
+1 USD = 6.692041 CNY = 0.926505 EUR；来源 https://open.er-api.com/v6/latest/USD 。
+不是实时汇率；后续更新快照必须同步测试、文档和构建。
+
+- 普通价：`ceil(原价换算USD + max(10, USD基价 × 20%))`。
+- 数量套餐：先除数量得到单价，加上述加价，再减5%套餐优惠；整数单价向上取整后乘数量。
+- 套餐不能比相同数量单买贵；不要把20单中的20换算成金额。
+- 明确美金/USD/欧元文字优先于错误的currency元数据；混合币种和复杂附加费不猜测。
+- 不可解析显示Request a quote；免费和Unavailable保留状态；列表/排序/导出使用同一结果。
+- 200元起→40美元起；500元→90美元；4000元/20单→760美元（38/单）；5000元/20单→900美元（45/单）。
+- 后两项只有生产实际公开相应套餐时才显示，不能硬编码卡片制造不存在的公开服务。
+- 原始服务条款未明确标准/升级差异，不虚构时长、分辨率、修改次数或交付承诺。
+
+## 11. 常见问题与已验证处理方法
+
+| 触发/现象 | 原因或排查路径 | 正确处理与验收 |
+| --- | --- | --- |
+| 本地没有截图/二维码 | 内存新库、错PRICING_DB_PATH、未发布素材 | 查/api/home与图片响应；用已有真实本地库副本预览，不伪造联系方式 |
+| 价格改源码后线上不变 | 种子只导入一次；生产来自持久库 | 确认真实库，用后台/API/store定向更新，检查公开API及浏览器 |
+| 官网/本地套餐数不同 | 生产库与种子不同；分类/记录隐藏 | 按分类+ID比对，再查后台状态；不整库同步、不强行凑数 |
+| 英文说明少了 | 曾使用正则删除含金额句 | 使用catalog-en完整说明；保留数量、折扣、样品及授权要求 |
+| 英文仍有中文 | 动态目录/默认提示未翻译 | 全分类全分页+详情+导出扫描，添加精确词条和覆盖测试 |
+| 语言按钮与导航重叠 | `.home-header nav`全局规则误伤 | 排除language-switch，独立网格定位，手机截图验收 |
+| 页面水合错误/闪烁 | 首次SSR与客户端读取location不一致 | 初始可预测状态，useEffect后更新href；验证控制台和英文预渲染 |
+| 服务页英文404/仍中文 | 只发前端或缺少英文HTML/Node路由 | 完整构建并部署server/shared/dist，直接curl英文HTML |
+| 新资源404 | dist只同步旧跟踪文件或运行目录混用 | 完整新release构建、核验manifest及每个引用，不在current边构建 |
+| API保存返回409 | 后台旧version覆盖新记录 | 重新读取最新版本并合并用户意图，不能强制覆盖 |
+| scripts嵌套事务报错 | saveRecord已有事务，外层又BEGIN | 复用现有store事务边界，不套第二个BEGIN；在独立库验证 |
+| 公网80/443拒绝连接 | 历史曾是Nginx容器停机，根因未确认 | 先查容器/服务状态与日志；不得见此表就直接重启所有服务 |
+| 构建通过但正式页无变化 | Git更新不等于release切换 | 核实current、进程工作目录、资源哈希、实际服务重启及线上响应 |
+
+## 12. 本地开发与验证
+
+在真实官网仓库下执行，Node 24+：
+
+```sh
+cd offsite
+npm ci --ignore-scripts
+npm run dev -- --host 127.0.0.1 --port 4287 --strictPort
+```
+
+开发也使用真实API；先设置独立PRICING_DB_PATH，避免创建/修改错误数据库。
+正式路由、预渲染、静态服务页验收使用生产运行方式：
+
+```sh
+PUBLIC_ORIGIN=https://www.yingyaozw.com npm run build
+npm run test:backend
+HOST=127.0.0.1 PORT=4287 PRICING_DB_PATH=/absolute/path/to/preview.sqlite npm start
+```
+
+2026-12-12最后本地完整回归为29/29；这是历史证据，接手后按实际改动重跑，不照抄结论。
+测试包含认证、CSRF、持久化、素材、公开路由、SEO、双语、美元规则和612项英文覆盖。
+浏览器验证至少包括主要交互、控制台、图片、详情/抽屉、四档宽度；全目录英文改动检查全部分类分页。
+`git diff --check`；确认没有提交数据库、凭证、环境文件、依赖目录或临时QA报告。
+本次2026-12-14仅更新交接文档，未据此宣称再次运行所有业务测试。
+
+## 13. 生产接手、发布与回滚
+
+历史部署参考（必须以 `systemctl cat`、进程和真实环境核实）：
+- 仓库 `/opt/yingyao-static`；current `/opt/yingyao-offsite/current`。
+- 独立数据 `/opt/yingyao-offsite/data/pricing.sqlite`；Node端口4173。
+- 参考服务文件 `deploy/yingyao-offsite.service`，www-data运行；参考HOST为Docker桥172.18.0.1。
+- Nginx容器历史名称 `yingyao-static`；其他项目共用网络时保留compose.admin1101.yaml等现有配置。
+
+发布顺序：确认范围→记录SHA/release/公开ID→备份数据→新release构建→独立副本验收→定向业务更新→切current→重启对应服务→正式域名验收。
+不能只复制dist、只pull或仅restart就声明上线；同步server/shared及完整产物。
+回滚优先切回旧release；数据库变更单独记录和恢复，不能整库覆盖期间新增的需求或账户。
+不可无授权改shared schema、依赖、根配置、CI、持久化结构或无关基础设施。
+
+## 14. 专项文档与后续维护
+
+- [README](README.md)：仓库概览和历史部署背景；其中旧release路径不代表当前运行版本。
+- [BACKEND](offsite/BACKEND.md)：后台功能、API、认证、内容管理和数据说明。
+- [GEO部署](offsite/docs/GEO-DEPLOYMENT.md)：正式路由、构建、SEO验收和回滚。
+- [国际化](offsite/docs/LANGUAGE-SWITCH.md)：语言、词典、预渲染、美元规则。
+- [英文目录](offsite/docs/CATALOG-ENGLISH.md)：本土化原则与目录完整性。
+- [客户素材](offsite/docs/CUSTOMER-FEEDBACK.md)：截图/二维码导入与保留规则。
+- [部署任务提示词](offsite/docs/DEPLOY-PROMPT-20261212.md)：2026-12部署任务的历史执行包，不是重复执行的无条件授权。
+- [买家问答源表](offsite/docs/GEO-BUYER-QA.csv)：已确认P01–P24文案，构建需要24条完整记录。
+
+旧QUALITY_REVIEW、README片段、历史提示词可能落后于当前实现；以现有源码、真实API和运行环境交叉核对。
+重大变更后更新本文件：日期、已验证现状、功能入口、业务约束、已知问题和验证证据。
+不要把临时端口、推测根因、尚未执行的测试或未读取的服务器状态写成确定事实。
+
+## 15. 下次聊天可直接复制
+
+```text
+这是荧耀站外官网项目。请先阅读仓库根目录PROJECT_HANDOFF.md，再读取与本次任务相关的专项文档。
+先核对Git、真实源码、公开API和运行环境，不把种子数据当生产数据，不覆盖客户截图/二维码/报价数据库。
+延续白底橙色的B2B设计，保留中英文、USD销售规则、完整目录和询价单流程。
+目标：[填写本次需求]。请直接推进必要的实现和验证，区分本地、GitHub、部署与线上验收，最终更新交接文档。
+```
