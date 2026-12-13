@@ -47,13 +47,13 @@ export function createWebsiteServer(options = {}) {
       return
     }
     const service = servicePages.find(page => [servicePath(page), servicePath(page).slice(0, -1)].includes(pathname))
-    const canonicalPath = pathname === '/buyer-qa' ? '/buyer-qa/' : pathname === '/quote/' ? '/quote' : service ? servicePath(service) : pathname
+    const canonicalPath = pathname === '/creators/' ? '/creators' : pathname === '/buyer-qa' ? '/buyer-qa/' : pathname === '/quote/' ? '/quote' : service ? servicePath(service) : pathname
     if (canonicalPath !== pathname) {
       res.writeHead(308, { Location: canonicalPath + new URL(req.url, 'http://localhost').search })
       res.end()
       return
     }
-    let file = pathname === '/buyer-qa/' ? resolve(assets, 'buyer-qa/index.html') : service
+    let file = pathname === '/creators' ? resolve(assets, 'creators.html') : pathname === '/buyer-qa/' ? resolve(assets, 'buyer-qa/index.html') : service
       ? resolve(assets, `services/${service.slug}/index.html`)
       : pathname === '/quote' && existsSync(resolve(assets, 'quote.html'))
         ? resolve(assets, 'quote.html')
@@ -64,7 +64,7 @@ export function createWebsiteServer(options = {}) {
           ? resolve(assets, 'index.html')
           : resolve(assets, `.${pathname}`)
     const english = new URL(req.url, 'http://localhost').searchParams.get('lang') === 'en'
-    if (english && (pathname === '/' || pathname === '/quote' || pathname === '/buyer-qa/' || service)) {
+    if (english && (pathname === '/' || pathname === '/quote' || pathname === '/creators' || pathname === '/buyer-qa/' || service)) {
       const localized = file.replace(/\.html$/, '.en.html')
       if (existsSync(localized)) file = localized
     }

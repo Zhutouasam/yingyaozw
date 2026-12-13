@@ -49,7 +49,7 @@ const status = (message, retry = false, notFound = false) => {
   }
   root.replaceChildren(section)
 }
-if (!root.querySelector('.home-shell, .public-page') && !root[Symbol.for('yingyao.react-root')]) status('正在加载…')
+if (!root.querySelector('.home-shell, .public-page, .creator-shell') && !root[Symbol.for('yingyao.react-root')]) status('正在加载…')
 const descriptions = {
   home: homeDescription,
   quote: '荧耀站外全球渠道报价中心，查询推广渠道、参考报价、合作要求与交付时效。',
@@ -61,6 +61,8 @@ if (location.pathname === '/' && location.hash === '#catalog') {
   document.title = '荧耀站外 · 报价管理后台'
   document.querySelector('meta[name="description"]').content = descriptions.admin
   import('./admin.jsx').catch(() => status('管理页面暂时无法加载，请重试。', true))
+} else if (location.pathname === '/creators' || location.pathname === '/creators/') {
+  import('./creator-entry.jsx').catch(() => status(getLanguage() === 'en' ? 'This page could not be loaded. Please retry.' : '页面暂时无法加载，请重试。', true))
 } else if (location.pathname === '/quote' || location.pathname === '/quote/') {
   document.title = t('荧耀站外｜跨境电商推广渠道与报价')
   document.querySelector('meta[name="description"]').content = t(descriptions.quote)
@@ -82,7 +84,7 @@ if (location.pathname === '/' && location.hash === '#catalog') {
   document.title = t(homeTitle)
   document.querySelector('meta[name="description"]').content = t(descriptions.home)
   import('./home-entry.jsx').catch(() => {
-    if (!root.querySelector('.home-shell, .public-page')) status('主页暂时无法加载，请重试。', true)
+    if (!root.querySelector('.home-shell, .public-page, .creator-shell')) status('主页暂时无法加载，请重试。', true)
   })
 } else {
   document.title = t('页面未找到 · 荧耀站外')

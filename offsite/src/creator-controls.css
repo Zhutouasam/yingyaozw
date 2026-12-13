@@ -1,0 +1,49 @@
+.creator-filter-bar { margin-bottom: 20px; }
+.creator-filter-bar > .creator-search { width: 100%; min-height: 48px; background: #fff; }
+.creator-filter-bar .creator-results-summary { min-height: 64px; gap: 10px 16px; padding-top: 12px; }
+.creator-filter-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.creator-filter-controls .creator-sort { display: flex; align-items: center; position: relative; margin: 0; }
+.creator-filter-controls .creator-sort select { appearance: none; -webkit-appearance: none; width: 184px; max-width: none; height: 42px; padding: 0 35px 0 13px; font-size: 12px; line-height: 1.4; }
+.creator-filter-controls .creator-sort > svg { pointer-events: none; position: absolute; right: 12px; color: var(--yy-muted); }
+.creator-results-summary .creator-saved-filter { position: relative; gap: 7px; margin: 0; padding: 0 12px; min-height: 42px; border: 1px solid var(--yy-line); border-radius: 6px; background: white; white-space: nowrap; color: var(--yy-muted); }
+.creator-saved-filter input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.creator-saved-filter:has(input:focus-visible) { outline: 2px solid var(--yy-orange); outline-offset: 3px; }
+.creator-results-summary .creator-saved-filter.is-active { background: var(--yy-tint); color: var(--yy-orange); border-color: #efbca9; }
+.creator-saved-filter b { font-size: 11px; font-weight: 500; border-radius: 4px; background: var(--yy-paper); padding: 1px 5px; }
+.creator-results-summary .creator-filter-reset { padding-inline: 0; }
+.creator-card-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; padding-bottom: 16px; }
+.creator-card-price > span { width: 100%; color: var(--yy-muted); font-size: 10px; font-weight: 400; }
+.creator-card-price > strong { font-size: 23px; font-weight: 600; letter-spacing: -.025em; line-height: 1.4; color: var(--yy-orange); }
+.creator-card-price > small { color: var(--yy-muted); font-size: 10px; font-weight: 400; }
+.creator-dialog .creator-card-price { margin-top: 20px; }
+.creator-card { padding-top: 23px; }
+.creator-category-list button { min-height: 40px; }
+@media (max-width: 850px) {
+  .creator-header > .creator-container { width: calc(100% - 48px); }
+}
+@media (max-width: 700px) {
+  .creator-header > .creator-container { width: calc(100% - 40px); }
+  .creator-results-summary > span { width: 100%; }
+  .creator-filter-controls { width: 100%; gap: 8px; }
+  .creator-filter-controls .creator-sort { flex: 1; min-width: 0; }
+  .creator-filter-controls .creator-sort select { width: 100%; min-width: 0; }
+  .creator-results-summary .creator-saved-filter { flex: 0 0 auto; padding-inline: 10px; }
+  .creator-filter-bar .creator-results-summary { gap: 10px; }
+  .creator-card-price > strong { font-size: 25px; }
+}
+.creator-budget-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.creator-budget-row > label { font-size: 12px; color: var(--yy-muted); }
+.creator-budget-row > select { min-height: 42px; border: 1px solid var(--yy-line); background: white; padding: 0 12px; color: var(--yy-ink); font-size: 12px; }
+.creator-budget-row > button { margin-left: auto; min-height: 42px; padding: 0 12px; background: var(--yy-tint); border: 1px solid #efc9ba; color: var(--yy-orange); font-size: 12px; }
+.creator-workspace { scroll-margin-top: 20px; }
+.creator-inquiry-total { display: grid; gap: 4px; padding: 16px; margin-top: 20px; background: var(--yy-paper); border-radius: 6px; }
+.creator-inquiry-total > span, .creator-inquiry-total > small { font-size: 12px; color: var(--yy-muted); }
+.creator-inquiry-total > strong { font-size: 26px; color: var(--yy-orange); }
+.creator-inquiry-total > p { font-size: 11px; margin: 4px 0 0; }
+.creator-brief-label { display: block; font-size: 13px; margin: 20px 0 8px; }
+.creator-brief-note { font-size: 11px !important; }
+@media (max-width: 520px) {
+  .creator-budget-row > label { width: 100%; }
+  .creator-budget-row > select { flex: 1; min-width: 0; }
+  .creator-budget-row > button { margin-left: 0; }
+}

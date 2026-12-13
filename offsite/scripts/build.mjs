@@ -1,3 +1,4 @@
+import { buildCreatorPages } from './build-creator-pages.mjs'
 import { buildPublicPages } from './build-public-pages.mjs'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -11,7 +12,7 @@ await writeFile(resolve(root, 'dist/language-switch.css'), await readFile(resolv
 const temporary = await mkdtemp(resolve(root, '.home-render-'))
 try {
   await build({ root, configFile: false, plugins: [react()], ssr: { noExternal: true }, build: { ssr: 'src/home-render.jsx', outDir: temporary, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'render.mjs' } } } })
-  const { renderHome } = await import(pathToFileURL(resolve(temporary, 'render.mjs')))
+  const { renderHome, renderCreators } = await import(pathToFileURL(resolve(temporary, 'render.mjs')))
   const manifest = JSON.parse(await readFile(resolve(root, 'dist/.vite/manifest.json'), 'utf8'))
   const keys = new Set(), files = new Set(), styles = new Set()
   const visit = key => {
@@ -30,6 +31,7 @@ try {
   await writeFile(resolve(root, 'dist/home.html'), html)
   await writeFile(resolve(root, 'dist/home.en.html'), html.replace(renderHome(), renderHome('en')))
   console.log('Homepage prerendered: dist/home.html')
+  await buildCreatorPages({ root, manifest, renderCreators })
 } finally { await rm(temporary, { recursive: true, force: true }) }
 
 await buildPublicPages(root)

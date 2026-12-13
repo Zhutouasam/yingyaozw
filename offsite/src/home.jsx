@@ -5,12 +5,14 @@ import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, Plus, Megaphone, Video, Newspaper, Store } from 'lucide-react'
 import CaseWall from './customer-gallery.jsx'
 import JenguCase from './jengu-case.jsx'
+import SiteNavigation from './site-navigation.jsx'
 import SiteBrand from './site-brand.jsx'
 import WechatContact from './wechat-contact.jsx'
 import WechatDialog from './wechat-dialog.jsx'
 import useHomeSummary from './use-home-summary.js'
 import HeroResources from './hero-resources.jsx'
 import './home.css'
+import './home-header.css'
 
 const services = [
   {
@@ -79,6 +81,7 @@ const navLinks = [
   ['top', '首页'],
   ['services', '服务'],
   ['quote', '价格表'],
+  ['creators', '红人库'],
   ['about', '品牌故事'],
   ['cooperation', '如何合作']
 ]
@@ -124,17 +127,7 @@ export default function Home() {
       <header className="home-header">
         <div className="home-container home-header-inner">
           <Brand />
-          <nav aria-label={t("主页导航")}>
-            {navLinks.map(([id, label]) => (
-              <a
-                key={id}
-                href={languageHref(id === 'quote' ? '/quote' : `#${id}`)}
-                aria-current={active === id ? 'location' : undefined}
-              >
-                {t(label)}
-              </a>
-            ))}
-          </nav>
+          <SiteNavigation active={active} />
           <LanguageSwitch />
         </div>
       </header>
@@ -356,6 +349,7 @@ export default function Home() {
             <a href={languageHref("#about")}>{t("品牌故事")}</a>
             <a href={languageHref("#services")}>{t("服务介绍")}</a>
             <a href={languageHref("/quote")}>{t("渠道报价")}</a>
+            <a href={languageHref("/creators")}>{t("红人库")}</a>
             <a href={languageHref("/buyer-qa/")}>{t("买家问答")}</a>
           </nav>
         </div>

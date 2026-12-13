@@ -42,7 +42,7 @@ export async function buildPublicPages(root) {
   }))
   await buildMachineContent(dist, origin, buyerQa)
   await buildEnglishPages(dist, origin, buyerQa)
-  const paths = ['/', '/quote', '/buyer-qa/', ...servicePages.map(servicePath)]
+  const paths = ['/', '/quote', '/creators', '/buyer-qa/', ...servicePages.map(servicePath)]
   const urls = paths.flatMap(path => [path, `${path}?lang=en`]).map(path => `  <url><loc>${escapeHtml(origin + path)}</loc></url>`).join('\n')
   await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   const robots = (await readFile(resolve(dist, 'robots.txt'), 'utf8')).replace(/^Sitemap:.*\n?/gmi, '')

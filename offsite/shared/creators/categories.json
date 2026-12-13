@@ -1,0 +1,107 @@
+[
+  {
+    "id": "home",
+    "zh": "家居生活",
+    "en": "Home & Living"
+  },
+  {
+    "id": "fashion",
+    "zh": "服装鞋包",
+    "en": "Fashion & Accessories"
+  },
+  {
+    "id": "tech",
+    "zh": "电子数码",
+    "en": "Electronics"
+  },
+  {
+    "id": "parenting",
+    "zh": "母婴亲子",
+    "en": "Baby & Parenting"
+  },
+  {
+    "id": "beauty",
+    "zh": "美妆个护",
+    "en": "Beauty & Personal Care"
+  },
+  {
+    "id": "general",
+    "zh": "综合测评",
+    "en": "General Reviews"
+  },
+  {
+    "id": "pets",
+    "zh": "宠物用品",
+    "en": "Pet Supplies"
+  },
+  {
+    "id": "outdoor",
+    "zh": "户外露营",
+    "en": "Outdoors & Camping"
+  },
+  {
+    "id": "tools",
+    "zh": "工具家装",
+    "en": "Tools & Home Improvement"
+  },
+  {
+    "id": "kitchen",
+    "zh": "厨房餐饮",
+    "en": "Kitchen & Dining"
+  },
+  {
+    "id": "fitness",
+    "zh": "运动健身",
+    "en": "Sports & Fitness"
+  },
+  {
+    "id": "health",
+    "zh": "健康护理",
+    "en": "Health & Wellness"
+  },
+  {
+    "id": "travel",
+    "zh": "旅行用品",
+    "en": "Travel Essentials"
+  },
+  {
+    "id": "toys",
+    "zh": "玩具游戏",
+    "en": "Toys & Games"
+  },
+  {
+    "id": "office",
+    "zh": "办公文具",
+    "en": "Office & Stationery"
+  },
+  {
+    "id": "seasonal",
+    "zh": "节庆装饰",
+    "en": "Seasonal & Party"
+  },
+  {
+    "id": "books",
+    "zh": "阅读文教",
+    "en": "Books & Learning"
+  },
+  {
+    "id": "food",
+    "zh": "食品饮料",
+    "en": "Food & Beverages"
+  },
+  {
+    "id": "garden",
+    "zh": "园艺庭院",
+    "en": "Garden & Patio"
+  },
+  {
+    "id": "auto",
+    "zh": "汽车用品",
+    "en": "Automotive"
+  },
+  {
+    "id": "music",
+    "zh": "乐器音乐",
+    "en": "Musical Instruments"
+  }
+]

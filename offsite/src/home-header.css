@@ -1,0 +1,24 @@
+/* 新增红人入口后，窄屏导航与语言区使用独立网格行。 */
+@media (max-width: 1100px) {
+  .home-header .home-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    padding-top: 12px;
+    gap: 6px 12px;
+  }
+  .home-header .home-header-inner > .home-brand { grid-column: 1; grid-row: 1; }
+  .home-header .home-header-inner > .language-switch { grid-column: 2; grid-row: 1; margin-left: auto; }
+  .home-header .home-header-inner > nav:not(.language-switch) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 0;
+    padding-bottom: 5px;
+  }
+  .home-header .home-header-inner > nav:not(.language-switch) a { white-space: nowrap; }
+}
+@media (max-width: 700px) {
+  .home-footer-top nav { flex-wrap: wrap; row-gap: 10px; }
+}

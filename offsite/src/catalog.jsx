@@ -36,9 +36,11 @@ import {
   Trash2,
   X
 } from 'lucide-react'
+import SiteNavigation from './site-navigation.jsx'
 import SiteBrand from './site-brand.jsx'
 import WechatDialog from './wechat-dialog.jsx'
 import './catalog.css'
+import './catalog-header.css'
 
 const clean = (value) =>
   String(value ?? '')
@@ -777,13 +779,7 @@ function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <SiteBrand className="brand-link" />
-          <nav className="main-nav" aria-label={t("主导航")}>
-            <a href={languageHref("/")}>{t("首页")}</a>
-            <a href={languageHref("/#services")}>{t("服务")}</a>
-            <a href={languageHref("#catalog")} aria-current="page">{t("价格表")}</a>
-            <a href={languageHref("/#about")}>{t("品牌故事")}</a>
-            <a href={languageHref("/#cooperation")}>{t("如何合作")}</a>
-          </nav>
+          <SiteNavigation active="quote" className="main-nav" />
           <div className="top-actions">
             <LanguageSwitch />
             <button
