@@ -1,6 +1,6 @@
 # 红人库版本：服务器更新与上线提示词
 
-请将 https://github.com/Zhutouasam/yingyaozw 的 main 更新至包含本文件的最新提交，部署到 https://www.yingyaozw.com 。这是本轮代码发布授权，请直接完成环境核对、备份、新release构建、独立副本验证、切换、正式域名验收和交接更新，遇到真实阻塞再停。不要把git pull成功当作上线完成。
+请将 https://github.com/Zhutouasam/yingyaozw 的 main 更新至包含本文件的最新提交，部署到 https://www.yingyaozw.com 。功能提交为 `d4ba5939a0ec938cfa8c681d7c7335ecfa7b9efc`，部署目标须包含该提交及其后交接更新。这是本轮代码发布授权，请直接完成环境核对、备份、新release构建、独立副本验证、切换、正式域名验收和交接更新，遇到真实阻塞再停。不要把git pull成功当作上线完成。
 
 ## 首读与范围
 

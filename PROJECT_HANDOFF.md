@@ -254,7 +254,7 @@ HOST=127.0.0.1 PORT=4287 PRICING_DB_PATH=/absolute/path/to/preview.sqlite npm st
 - 红人意向使用独立键 `yingyao-creators-v1`，不改变报价询价单；支持搜索、分类、排序、每页12项、详情、意向复制和微信咨询。
 - 已运行正式构建与41项后端回归，0失败；完成双语六档宽度的三页导航与价格兼容检查；此前已完成目录全部36页/422人/422头像、主要交互及异常回退验收，控制台/资源无错误。已手工审查；独立子代理审查因允许模型服务不可用未完成，证据与限制见[红人资源库](offsite/docs/CREATOR-DIRECTORY.md)。
 - 本地原库哈希未变，预览使用一致性备份；生产公开catalog/home两次读取一致，仍为534项报价、10张截图，二维码与截图响应/哈希已核对。本次未写生产数据。
-- 本地开发基线42489c8（main）。用户已明确授权本轮Git提交与推送；发布提交以包含本节和部署提示词的main提交为准，完成后通过ls-remote核对。未登录服务器或部署，新页面不能据GitHub更新宣称上线。
+- 本地开发基线42489c8（main）。用户已明确授权本轮Git提交与推送；发布提交以包含本节和部署提示词的main提交为准，功能提交d4ba5939a0ec938cfa8c681d7c7335ecfa7b9efc已推送origin/main并通过ls-remote核对。未登录服务器或部署，新页面不能据GitHub更新宣称上线。
 
 ## 15. 下次聊天可直接复制
 
@@ -267,6 +267,6 @@ HOST=127.0.0.1 PORT=4287 PRICING_DB_PATH=/absolute/path/to/preview.sqlite npm st
 
 ## 本轮GitHub交付记录
 
-用户已授权将本轮红人库、中英文导航、价格与效率优化代码、完整构建产物、422张头像和交接文档提交到origin/main。部署交接入口：[DEPLOY-CREATORS-20261214.md](offsite/docs/DEPLOY-CREATORS-20261214.md)。本节随发布提交入库，推送结果以本次执行报告及远端完整SHA为准；未声称服务器已上线。
+用户已授权将本轮红人库、中英文导航、价格与效率优化代码、完整构建产物、422张头像和交接文档提交到origin/main。部署交接入口：[DEPLOY-CREATORS-20261214.md](offsite/docs/DEPLOY-CREATORS-20261214.md)。功能发布提交 `d4ba5939a0ec938cfa8c681d7c7335ecfa7b9efc` 已成功推送 `origin/main`，ls-remote确认远端完整SHA与本地一致；随后仅更新本节发布凭据。服务器未部署，线上新功能尚未验收。
 
 发布前重新执行正式构建、41项后端测试及git diff --check，独立子代理审查服务503限制仍保留。原数据库、环境配置、源XLSX、凭证、node_modules和临时QA报告不入Git；红人公开参考价按用户授权保留。dist新增文件虽被ignore，发布时须显式包含完整新产物，避免仅提交旧跟踪文件造成404。
