@@ -1,12 +1,14 @@
 # 红人库版本：服务器更新与上线提示词
 
-请将 https://github.com/Zhutouasam/yingyaozw 的 main 更新至包含本文件的最新提交，部署到 https://www.yingyaozw.com 。功能提交为 `d4ba5939a0ec938cfa8c681d7c7335ecfa7b9efc`，部署目标须包含该提交及其后交接更新。这是本轮代码发布授权，请直接完成环境核对、备份、新release构建、独立副本验证、切换、正式域名验收和交接更新，遇到真实阻塞再停。不要把git pull成功当作上线完成。
+请将 https://github.com/Zhutouasam/yingyaozw 的 main 更新至包含本文件的最新提交，部署到 https://www.yingyaozw.com 。功能提交为 `46617b9284bcd35b19e7b86f012cae10965d241e`，部署目标须包含该提交及其后交接更新。这是本轮代码发布授权，请直接完成环境核对、备份、新release构建、独立副本验证、切换、正式域名验收和交接更新，遇到真实阻塞再停。不要把git pull成功当作上线完成。
 
 ## 首读与范围
 
 先读 PROJECT_HANDOFF.md，再读 offsite/docs/CREATOR-DIRECTORY.md、CREATOR-EFFICIENCY.md、GEO-DEPLOYMENT.md、LANGUAGE-SWITCH.md、CUSTOMER-FEEDBACK.md 及服务器AGENTS规则。
 
-本轮上线：独立中英文红人库 /creators 和 /creators?lang=en；422人、422张头像、21类；中文300/400/500/600元参考价对应英文$55/$72/$90/$108，另5人价格待确认。三个活跃页面导航统一；关键词/分类/单人预算/价格排序/分页、详情、50人意向上限、本页批量加入、参考小计、浏览器本地合作需求、TXT导出、复制并查看微信。中英文预渲染、Markdown和sitemap一并发布。仅待确认项目不显示零元。
+本轮上线：独立中英文红人库 /creators 和 /creators?lang=en；1401条红人资料、22个类目；原422条YY资料保留原参考价（300/400/500/600元，对应$55/$72/$90/$108），其中5条价格待确认；新增979条SI资料统一350元起/From $80。头像为422张原目录头像及335张新增可核实头像，新增644条无头像时使用首字母回退。三个活跃页面导航统一；关键词/分类/单人预算/价格排序/分页、详情、50人意向上限、本页批量加入、参考小计、浏览器本地合作需求、TXT导出、复制并查看微信。中英文预渲染、Markdown和sitemap一并发布。仅待确认项目不显示零元。
+
+最新客户体验：不区分资料来源，移除来源筛选、卡片标签及对比来源信息；旧source参数忽略并从URL清除。预算改为常驻“单人预算 / Budget per creator”，支持逐项移除筛选标签、直接跳页和最多3人对比，再转入50人意向清单。内部来源信息仅供审计与价格规则，不得删除。
 
 这是源码与静态红人资料更新，不需要数据库迁移、业务数据导入或调价。不要执行旧 DEPLOY-PROMPT-20261212.md 的视频调价/新增套餐步骤，不运行update-video-prices或import-customer-feedback，不导入种子。不得把本地612项覆盖生产约534项；不得为凑数新增、恢复或发布隐藏记录。
 
@@ -34,15 +36,15 @@ PUBLIC_ORIGIN=https://www.yingyaozw.com npm run build
 npm run test:backend
 ```
 
-本地最新41项通过，仅供基线；服务器必须按实际输出报告。没有依赖或根配置变更，不临时升级工具链。无需运行Python导入器，422人JSON和头像已经入库源码。
+功能提交本地48项通过，仅供基线；服务器必须按实际输出报告。没有依赖或根配置变更，不临时升级工具链。无需运行Python导入器，1401条公开安全JSON及757张头像已经入库源码。
 
-Git中dist包含构建产物，但仍在服务器完整重建；核对manifest所有imports/dynamicImports/CSS/JS资源、creators.html/creators.en.html、creators.md/creators.en.md、422张头像及中英文home/quote存在，检查权限可读。不能用旧文件清单只同步跟踪过的几个产物。
+Git中dist包含构建产物，但仍在服务器完整重建；核对manifest所有imports/dynamicImports/CSS/JS资源、creators.html/creators.en.html、creators.md/creators.en.md、757张头像及中英文home/quote存在，检查权限可读。不能用旧文件清单只同步跟踪过的几个产物。
 
 ## 4. 发布前隔离验证
 
 从生产库一致性备份生成独立预览副本，在回环临时端口启动新release，明确指定其PRICING_DB_PATH为副本；不要让QA写真实库，也不创建新管理员。API报价与素材与发布前基线核对。
 
-验证：首页/报价页/红人页中英文导航一致、首屏正文不依赖JS、红人价格/待确认正确；预算300档中文208人且英文$55档同一集合；姓名/编号/中英多关键词、分类、价格升降与待确认置后、URL刷新/语言保持、12条分页与最后一页、详情/Esc/焦点、批量去重与50人上限、参考小计、需求复制/TXT、真实微信二维码。
+验证：首页/报价页/红人页中英文导航一致、首屏正文不依赖JS、红人价格/待确认正确；总数1401、22类且客户页面无来源控件/标签；旧source=community与source=curated链接均恢复全量且保留品类/预算/关键词；预算300档与英文$55档同一集合；SI起价350元/$80保持；姓名/编号/中英多关键词、分类、价格升降与待确认置后、URL刷新/语言保持、12条分页与最后一页、详情/Esc/焦点、批量去重与50人上限、参考小计、需求复制/TXT、真实微信二维码；最多3人对比/移除/转意向、容量不足提示、逐项移除筛选标签与跳页刷新恢复。
 
 需求仅浏览器本地保存，不应自动POST或发送。英文参考小计是每位整数美元销售价相加，不能对人民币总和重新加价。仅价格待确认项目须显示询价而非零元。
 
@@ -59,7 +61,7 @@ Git中dist包含构建产物，但仍在服务器完整重建；核对manifest�
 - /creators/?lang=en 必须308到/creators?lang=en
 - /creators.md、/creators.en.md、/sitemap.xml
 - 四个现有服务页、/buyer-qa/、/admin的noindex
-- 新HTML引用的所有静态资源及422头像，无404；lang/title/canonical/hreflang/JSON-LD正确。
+- 新HTML引用的所有静态资源及757张头像，无404；lang/title/canonical/hreflang/JSON-LD正确。
 
 执行真实浏览器主要交互或明确限制。对发布前公开报价ID/原价及客户截图、二维码记录和图像哈希复核；合法并发业务更新单独解释，不强行回写基线。本轮不应修改报价或素材。检查错误日志和服务健康；不能以GitHub同步成功代替线上验收。
 
