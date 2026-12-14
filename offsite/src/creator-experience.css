@@ -7,8 +7,6 @@
 .creator-hero-stat small { max-width: 190px; }
 .creator-workspace { padding-top: 25px; }
 .creator-filter-bar { border: 1px solid var(--yy-line); border-radius: 10px; background: #fff; padding: 16px; }
-.creator-source-filter { gap: 10px; }
-.creator-source-filter > small { flex-basis: 100%; color: var(--yy-muted); line-height: 1.6; }
 .creator-filter-bar .creator-results-summary { min-height: 52px; }
 .creator-active-filters { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 8px; }
 .creator-active-filters button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; max-width: 100%; border: 1px solid #eec8b8; background: var(--yy-tint); padding: 6px 10px; color: #9e3212; font-size: 12px; }
@@ -21,7 +19,6 @@
 .creator-card-heading { gap: 12px; }
 .creator-card .creator-avatar { width: 54px; height: 54px; flex-basis: 54px; }
 .creator-card h3 button { font-size: 15px; line-height: 1.4; text-align: left; }
-.creator-card .creator-source-label { display: inline-flex; align-self: flex-start; padding: 3px 7px; border-radius: 4px; background: var(--yy-paper); font-size: 10px; margin-block: 12px 4px; }
 .creator-card .creator-tags { margin-block: 8px 10px; min-height: 24px; }
 .creator-card .creator-description { font-size: 12px; min-height: 58px; line-height: 1.65; margin-bottom: 10px; }
 .creator-card .creator-methods { font-size: 10px; min-height: 16px; margin: 0 0 12px; }
@@ -45,7 +42,7 @@
 .creator-compare-grid article { min-width: 0; border: 1px solid var(--yy-line); border-radius: 8px; padding: 16px; background: var(--yy-paper); }
 .creator-compare-heading { display: flex; align-items: center; justify-content: space-between; }
 .creator-compare-grid h3 { margin-block: 8px; overflow-wrap: anywhere; }
-.creator-compare-grid article > small, .creator-compare-source { display: block; color: var(--yy-muted); font-size: 11px; }
+.creator-compare-grid article > small { display: block; color: var(--yy-muted); font-size: 11px; }
 .creator-compare-price { display: block; color: var(--yy-orange); font-size: 23px; margin-bottom: 6px; }
 .creator-compare-grid .creator-save { width: 100%; background: white; }
 .creator-shell { padding-bottom: 90px; }
@@ -78,13 +75,20 @@
   .creator-hero > div > .creator-consult { display: none; }
   .creator-hero-stat { border-top: 0; padding: 6px 0 0; }
   .creator-hero-stat > strong { font-size: 24px; }
-  .creator-source-note { font-size: 10px; }
   .creator-workspace { padding-top: 18px; gap: 14px; }
   .creator-categories .creator-mobile-category { gap: 5px; }
 }
-.creator-mobile-filter-toggle { display: none; }
-@media (max-width: 760px) {
-  .creator-mobile-filter-toggle { display: flex; align-items: center; gap: 8px; border: 0; background: var(--yy-paper); min-height: 40px; width: 100%; padding: 8px 10px; margin-top: 9px; font-size: 12px; }
-  .creator-mobile-filter-toggle svg:last-child { margin-left: auto; }
-  .creator-advanced-filters:not(.is-open) { display: none; }
+/* 预算常驻展示，单次操作即可筛选；原生下拉保留键盘和移动端支持。 */
+.creator-budget-row { gap: 12px; align-items: flex-end; margin-block: 14px 4px; }
+.creator-budget-field { display: grid; gap: 6px; width: 224px; max-width: 100%; }
+.creator-budget-field > label { font-size: 11px; font-weight: 500; color: var(--yy-muted); }
+.creator-budget-select { position: relative; }
+.creator-budget-select select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 44px; padding: 10px 38px 10px 12px; border: 1px solid var(--yy-line); border-radius: 6px; background: #fff; color: var(--yy-ink); font: inherit; font-size: 13px; cursor: pointer; }
+.creator-budget-select svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--yy-muted); }
+.creator-budget-select select:hover { border-color: #d9b7a8; }
+.creator-budget-select select:focus-visible { outline: 2px solid var(--yy-orange); outline-offset: 2px; }
+.creator-budget-row > button { border-radius: 6px; min-height: 44px; }
+@media (max-width: 520px) {
+  .creator-budget-field { flex: 1 1 100%; width: 100%; }
+  .creator-budget-row > button { width: 100%; }
 }

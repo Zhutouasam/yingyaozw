@@ -2,7 +2,7 @@
 
 Browse 1,401 creator profiles across 22 content categories. Search names, IDs and product topics, build a shortlist and discuss a collaboration.
 
-Profiles include the existing directory and public Amazon discovery data. Cross-source names are not identity-verified; discovery profiles do not imply a partnership. Confirm scope, samples, rights and availability.
+Explore creators by content focus and indicative starting price. A listing does not guarantee a booking. Confirm product fit, final fees, samples, usage rights and availability before proceeding.
 
 ## YY001 · Mike Smith
 

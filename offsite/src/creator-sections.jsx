@@ -1,6 +1,6 @@
 import { sourceFacets } from '../shared/creators/experience.mjs'
 import CreatorFilterChips, { CreatorPageJump } from './creator-filter-chips.jsx'
-import React, { useState } from 'react'
+import React from 'react'
 import { ArrowUpRight, Bookmark, ChevronDown, Search, SlidersHorizontal } from 'lucide-react'
 import { creators, creatorCategories, PAGE_SIZE, MAX_SHORTLIST, budgetOptions } from '../shared/creators/model.mjs'
 import { CreatorCard } from './creator-widgets.jsx'
@@ -15,7 +15,7 @@ export function CreatorHero({ copy, consult }) {
 }
 export function CreatorCategories({ language, copy, state, change }) {
   const choose = category => change({ category })
-  const { total, categories } = sourceFacets(state.source)
+  const { total, categories } = sourceFacets('')
   return <aside className="creator-categories"><h2><SlidersHorizontal size={15} aria-hidden="true" />{copy.category}</h2>
     <div className="creator-mobile-category"><label htmlFor="creator-category">{copy.category}</label>
       <select id="creator-category" value={state.category} onChange={event => choose(event.target.value)}>
@@ -29,24 +29,15 @@ export function CreatorCategories({ language, copy, state, change }) {
     </nav><p>{copy.multi}</p></aside>
 }
 export function CreatorToolbar({ copy, language, state, change, reset, selected, result, addMany }) {
-  const [expanded, setExpanded] = useState(false)
   return <div className="creator-filter-bar"><label className="creator-search"><Search size={18} aria-hidden="true" />
     <span className="creator-sr-only">{copy.searchLabel}</span><input type="search" placeholder={copy.search} maxLength={120}
       value={state.query} onChange={event => change({ query: event.target.value })} /></label>
-    <button type="button" className="creator-mobile-filter-toggle" aria-expanded={expanded} aria-controls="creator-advanced-filters" onClick={() => setExpanded(value => !value)}>
-      <SlidersHorizontal size={15} />{language === 'en' ? 'Source & budget' : '来源与预算'}<ChevronDown size={14} /></button>
-    <div id="creator-advanced-filters" className={`creator-advanced-filters ${expanded ? 'is-open' : ''}`}><div className="creator-source-filter"><label htmlFor="creator-source">{language === 'en' ? 'Directory source' : '资料来源'}</label>
-      <select id="creator-source" value={state.source} onChange={event => change({ source: event.target.value })}>
-        <option value="">{language === 'en' ? 'All sources' : '全部来源'}</option>
-        <option value="curated">{language === 'en' ? 'Existing creator directory' : '原有合作资源'}</option>
-        <option value="community">{language === 'en' ? 'Amazon public profiles' : 'Amazon 大众红人'}</option>
-      </select><small className="creator-source-note">{language === 'en' ? 'Public profiles are discovery leads, not verified partners. Budget filters use starting prices; final fees and availability require confirmation.' : '公开资料仅供选人发现，不代表已建立合作；预算按起价筛选，最终费用与排期需确认。'}</small></div>
-    <div className="creator-budget-row"><label htmlFor="creator-budget">{copy.budget}</label>
-      <select id="creator-budget" value={state.budget} onChange={event => change({ budget: event.target.value })}>
+    <div className="creator-budget-row"><div className="creator-budget-field"><label htmlFor="creator-budget">{copy.budget}</label>
+      <div className="creator-budget-select"><select id="creator-budget" value={state.budget} onChange={event => change({ budget: event.target.value })}>
         <option value="">{copy.anyBudget}</option>{budgetOptions(language).map(option =>
-          <option key={option.value} value={option.value}>{option.text} {copy.upTo}</option>)}</select>
+          <option key={option.value} value={option.value}>{option.text} {copy.upTo}</option>)}</select><ChevronDown size={15} aria-hidden="true" /></div></div>
       <button type="button" onClick={() => addMany(result.records.map(record => record.id))}
-        disabled={!result.records.some(record => !selected.includes(record.id)) || selected.length >= MAX_SHORTLIST}>{copy.batch}</button></div></div>
+        disabled={!result.records.some(record => !selected.includes(record.id)) || selected.length >= MAX_SHORTLIST}>{copy.batch}</button></div>
     <div className="creator-results-summary"><span role="status"><strong>{result.total}</strong> {copy.results}</span>
       <div className="creator-filter-controls"><label className="creator-sort"><span className="creator-sr-only">{copy.sort}</span>
         <select value={state.sort} onChange={event => change({ sort: event.target.value })} aria-label={copy.sort}>
@@ -57,7 +48,7 @@ export function CreatorToolbar({ copy, language, state, change, reset, selected,
           <input type="checkbox" checked={state.selectedOnly} onChange={event => change({ selectedOnly: event.target.checked })} />
           <Bookmark size={14} aria-hidden="true" /><span>{copy.saved}</span><b>{selected.length}</b></label>
       </div>
-      {(state.query || state.source || state.category || state.budget || state.selectedOnly || state.sort !== 'source') && <button className="creator-filter-reset" type="button" onClick={reset}>{copy.reset}</button>}
+      {(state.query || state.category || state.budget || state.selectedOnly || state.sort !== 'source') && <button className="creator-filter-reset" type="button" onClick={reset}>{copy.reset}</button>}
     </div><CreatorFilterChips {...{ state, language, change, reset }} /></div>
 }
 export function CreatorResults({ result, language, copy, selected, toggle, onDetail, change, reset, compared, compare }) {

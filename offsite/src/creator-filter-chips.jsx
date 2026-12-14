@@ -7,7 +7,6 @@ export default function CreatorFilterChips({ state, language, change, reset }) {
   const chips = [
     state.query && ['query', `${en ? 'Search' : '搜索'}: ${state.query}`, ''],
     state.category && ['category', categoryLabel(state.category, language), ''],
-    state.source && ['source', state.source === 'community' ? (en ? 'Amazon public profiles' : 'Amazon 大众红人') : (en ? 'Existing directory' : '原有合作资源'), ''],
     budget && ['budget', `${en ? 'Up to' : '参考价不超过'} ${budget.text}`, ''],
     state.selectedOnly && ['selectedOnly', en ? 'Selected only' : '只看已选', false]
   ].filter(Boolean)
