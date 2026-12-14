@@ -15,4 +15,3 @@ export function CreatorActionBar({ ids, selected, language, onCompare, onList, c
     </div>
   </aside>
 }
-
