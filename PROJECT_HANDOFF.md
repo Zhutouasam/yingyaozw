@@ -43,7 +43,7 @@
 6. 若涉及线上，先只读检查正式HTML与公开API；定位服务和数据库后再操作。
 7. 最小修改，执行对应验证；明确区分本地完成、GitHub推送、服务器部署与线上验收。
 
-本机常用checkout：`/Users/a1111/Desktop/coding/yingyaozw-upload-20261111`。
+本机常用checkout：`/Users/a1111/Desktop/coding/yingyaozw`。
 当前聊天工作目录可能是 `/Users/a1111/Documents/ChatGPT/GEO`，它不等于官网仓库。
 不要假设之前的4287预览端口、临时文件或进程仍存在；先检查再使用。
 
@@ -233,6 +233,7 @@ HOST=127.0.0.1 PORT=4287 PRICING_DB_PATH=/absolute/path/to/preview.sqlite npm st
 - [国际化](offsite/docs/LANGUAGE-SWITCH.md)：语言、词典、预渲染、美元规则。
 - [英文目录](offsite/docs/CATALOG-ENGLISH.md)：本土化原则与目录完整性。
 - [红人库效率](offsite/docs/CREATOR-EFFICIENCY.md)：客户预算/批量选择/询价流程、索引缓存、性能基准与验收。
+- [Amazon公开发现资料](offsite/docs/AMAZON-PUBLIC-CREATORS.md)：新增979条去联系人资料、来源筛选、类别映射、真实头像获取与回退。
 - [红人资源库](offsite/docs/CREATOR-DIRECTORY.md)：独立目录设计、422人公开数据、21类分类、授权参考价、构建及验收。
 - [客户素材](offsite/docs/CUSTOMER-FEEDBACK.md)：截图/二维码导入与保留规则。
 - [本轮红人库上线提示词](offsite/docs/DEPLOY-CREATORS-20261214.md)：代码发布、隔离验证、原数据保留、正式验收和回滚；本轮不调价、不导入旧套餐/素材。
@@ -270,3 +271,12 @@ HOST=127.0.0.1 PORT=4287 PRICING_DB_PATH=/absolute/path/to/preview.sqlite npm st
 用户已授权将本轮红人库、中英文导航、价格与效率优化代码、完整构建产物、422张头像和交接文档提交到origin/main。部署交接入口：[DEPLOY-CREATORS-20261214.md](offsite/docs/DEPLOY-CREATORS-20261214.md)。功能发布提交 `d4ba5939a0ec938cfa8c681d7c7335ecfa7b9efc` 已成功推送 `origin/main`，ls-remote确认远端完整SHA与本地一致；随后仅更新本节发布凭据。服务器未部署，线上新功能尚未验收。
 
 发布前重新执行正式构建、41项后端测试及git diff --check，独立子代理审查服务503限制仍保留。原数据库、环境配置、源XLSX、凭证、node_modules和临时QA报告不入Git；红人公开参考价按用户授权保留。dist新增文件虽被ignore，发布时须显式包含完整新产物，避免仅提交旧跟踪文件造成404。
+
+## 2026-12-14 Amazon大众红人发现目录扩充
+
+- 读取用户引用任务01a2749e-a07a-7362-9079-62ca4c9237ff，使用其981行公开数据快照；两组重复店铺合并为979条SI编号资料，与原422条YY目录共1401条资料，跨来源身份未验证。
+- 在现有/creators内增加source=community/curated筛选；原18类商品方向映射现有类目并新增crafts，总22类。保留多类目、推广方式和去联系人简介，来源筛选计数与URL状态一致。
+- 邮箱、电话、店铺地址、联系字段与原始JSON/CSV/XLSX不进入网站或Git；公开发现名单按用户授权统一350元起，英文From $80；不宣称这是来源报价或已建立合作。原有422人价格和SQLite不变。
+- 头像仅取对应公开Amazon店铺profile-image，使用本地缩略图；无法取得时首字母回退，不用商品图、同名照片或生成脸。实际图片数以community-provenance.json为准。
+- 中文摘要按原类别生成，原始英文简介在详情中保留（去联系方式）；没有来源简介时明确缺失。不能把类目摘要称作完整传记翻译。
+- 详见AMAZON-PUBLIC-CREATORS.md；部署需完整shared/dist和新图片目录，不执行旧调价或素材导入。939个标准店铺图片入口完成尝试，取得335张可公开头像，644条首字母回退；图片文字检查发现1张含联系入口，已排除。981个原名单邮箱未进入公开资料或构建文本。正式构建、45项测试与双语来源/品类/搜索/起价预算/意向验证通过，生产未部署。

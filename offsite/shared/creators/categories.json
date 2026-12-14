@@ -103,5 +103,10 @@
     "id": "music",
     "zh": "乐器音乐",
     "en": "Musical Instruments"
+  },
+  {
+    "id": "crafts",
+    "zh": "手工创作",
+    "en": "Arts, Crafts & Sewing"
   }
 ]

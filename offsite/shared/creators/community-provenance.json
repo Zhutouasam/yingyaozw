@@ -1,0 +1,30 @@
+{
+  "snapshotDate": "2026-12-14",
+  "sourcePage": "https://stackinfluence.com/free-tools/free-amazon-influencer-finder-database",
+  "sourceSha256": "7d1062bc5aabcb1c636acb3f071c97932f9c45fa485befa0bc5ed81977a0aecc",
+  "originalRecords": 981,
+  "publicProfiles": 979,
+  "mergedDuplicateRecords": 2,
+  "standardProfilePhotoCandidates": 939,
+  "contactsIncluded": false,
+  "notes": "Public discovery snapshot; not verified partners. CNY350 starting price set by site owner; audience metrics and availability not supplied.",
+  "verifiedProfileImages": 335,
+  "initialsFallback": 644,
+  "photoAttempts": 939,
+  "verificationRequired": false,
+  "withheldContactImages": 1,
+  "avatarTextAudit": {
+    "finalImagesChecked": 335,
+    "finalContactLikeImages": 0,
+    "previousContactImageWithheld": 1,
+    "ocrFailures": 0
+  },
+  "pricePolicy": {
+    "ownerAuthorized": true,
+    "currency": "CNY",
+    "startingPrice": 350,
+    "sourceProvided": false,
+    "usdStartingPrice": 80,
+    "usdPolicy": "Owner-authorized fixed starting price; not FX conversion"
+  }
+}

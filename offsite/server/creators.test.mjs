@@ -4,16 +4,17 @@ import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { once } from 'node:events'
 import { createWebsiteServer } from './index.mjs'
+import curatedRecords from '../shared/creators/records.json' with { type: 'json' }
 import { creatorPrice } from '../shared/creators/pricing.mjs'
 import { creators, creatorCategories, categoryLabel, directoryState, directoryResults,
   cleanSelection, shortlistText, PAGE_SIZE, MAX_SHORTLIST } from '../shared/creators/model.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 test('红人资料与授权参考价格完整，双语介绍和422张头像一一对应', () => {
-  assert.equal(creators.length, 422)
-  assert.equal(new Set(creators.map(record => record.id)).size, 422)
-  assert.equal(creatorCategories.length, 21)
-  for (const record of creators) {
+  assert.equal(curatedRecords.length, 422)
+  assert.equal(new Set(curatedRecords.map(record => record.id)).size, 422)
+  assert.equal(creatorCategories.length, 22)
+  for (const record of curatedRecords) {
     assert.deepEqual(Object.keys(record).sort(), ['avatar', 'categories', 'description', 'id', 'name', 'price'])
     assert.match(record.id, /^YY\d{3}$/)
     assert.ok(record.description.zh && record.description.en && record.name)
@@ -23,10 +24,10 @@ test('红人资料与授权参考价格完整，双语介绍和422张头像一�
     for (const category of record.categories) assert.ok(categoryLabel(category, 'en'))
   }
   assert.equal(categoryLabel('home'), '家居生活')
-  assert.equal(creatorCategories.find(category => category.id === 'home').count, 194)
+  assert.equal(curatedRecords.filter(record => record.categories.includes('home')).length, 194)
 })
 test('分类、关键词和意向交叉筛选按人去重，分页边界与无结果正常', () => {
-  const lookup = values => directoryResults({ state: { ...directoryState(), ...values } })
+  const lookup = values => directoryResults({ state: { ...directoryState(), source: 'curated', ...values } })
   assert.equal(lookup({}).records.length, PAGE_SIZE)
   assert.equal(lookup({ query: 'yy001' }).records[0].name, 'Mike Smith')
   assert.equal(lookup({ category: 'home' }).total, 194)
@@ -96,6 +97,6 @@ test('红人授权价格复用USD规则，待确认保留状态且两向排序�
     const first = directoryResults({ state, language }).records[0]
     assert.equal(first.price, sort === 'price-asc' ? '300' : '600')
     const last = directoryResults({ state: { ...state, page: 9999 }, language }).records
-    assert.ok(last.every(record => creatorPrice(record, language).value === null))
+    assert.ok(last.slice(-5).every(record => creatorPrice(record, language).value === null))
   }
 })

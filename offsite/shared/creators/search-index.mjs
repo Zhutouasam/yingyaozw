@@ -1,6 +1,9 @@
-import records from './records.json' with { type: 'json' }
+import curatedRecords from './records.json' with { type: 'json' }
+import communityRecords from './community.json' with { type: 'json' }
 import categoryData from './categories.json' with { type: 'json' }
-import { creatorPrice } from './pricing.mjs'
+import { creatorPrice, creatorBasePrice } from './pricing.mjs'
+
+const records = [...curatedRecords, ...communityRecords]
 
 export const creators = records
 export const recordById = new Map(records.map(record => [record.id, record]))
@@ -11,8 +14,9 @@ export const creatorCategories = categoryData.map(category => ({ ...category, co
 export const categoryLabel = (id, language = 'zh') => categoryMap.get(id)?.[language] || ''
 export const normalizeSearch = value => String(value).normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase()
 const searchRows = records.map(record => ({ record,
-  budget: /^\d+(?:\.\d+)?$/.test(record.price) ? Number(record.price) : null,
+  budget: creatorBasePrice(record),
   text: normalizeSearch([record.id, record.name, record.description.zh, record.description.en,
+    ...(record.methods || []).flatMap(method => [method.zh, method.en]),
     ...record.categories.flatMap(id => [categoryLabel(id), categoryLabel(id, 'en')])].join(' ')) }))
 const indexes = new Map()
 function priceOrder(a, b, language, direction) {
@@ -34,7 +38,11 @@ const budgetCache = new Map()
 export function budgetOptions(language = 'zh') {
   if (budgetCache.has(language)) return budgetCache.get(language)
   const options = [...new Set(searchRows.filter(row => row.budget !== null).map(row => row.budget))]
-    .sort((a, b) => a - b).map(value => ({ value: String(value), text: creatorPrice({ price: value }, language).text }))
+    .map(value => {
+      const record = { price: value, ...(value === 350 ? { source: 'community' } : {}) }
+      const price = creatorPrice(record, language)
+      return { value: String(value), text: price.text.replace(/^From /, '').replace(/ 起$/, ''), amount: price.value }
+    }).sort((a, b) => a.amount - b.amount)
   budgetCache.set(language, options)
   return options
 }

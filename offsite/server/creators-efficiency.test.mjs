@@ -21,8 +21,8 @@ test('搜索支持多个关键词与中英文品类，不要求客户知道红�
 })
 test('预算菜单来自真实价格，中文和USD显示共用现有定价结果', () => {
   assert.equal(typeof model.budgetOptions, 'function')
-  assert.deepEqual(model.budgetOptions('zh').map(item => item.text), ['¥300', '¥400', '¥500', '¥600'])
-  assert.deepEqual(model.budgetOptions('en').map(item => item.text), ['$55', '$72', '$90', '$108'])
+  assert.deepEqual(model.budgetOptions('zh').map(item => item.text), ['¥300', '¥350', '¥400', '¥500', '¥600'])
+  assert.deepEqual(model.budgetOptions('en').map(item => item.text), ['$55', '$72', '$80', '$90', '$108'])
 })
 test('本页批量加入去重且保留已选，50人上限不被绕过', () => {
   assert.equal(typeof model.addSelection, 'function')

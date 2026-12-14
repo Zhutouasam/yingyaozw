@@ -47,3 +47,7 @@
   .creator-budget-row > select { flex: 1; min-width: 0; }
   .creator-budget-row > button { margin-left: 0; }
 }
+
+.creator-source-filter { display: flex; align-items: center; gap: 12px; margin-block: 12px; flex-wrap: wrap; }
+.creator-source-filter select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--yy-line); background: white; color: var(--yy-ink); max-width: 100%; }
+.creator-source-label, .creator-methods { color: var(--yy-muted); font-size: 11px; line-height: 1.6; margin-block: 8px; }

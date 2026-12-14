@@ -26,7 +26,7 @@ export default function CreatorShortlist({ selected, toggle, clear, language, co
   const text = shortlistText({ selected, language, brief })
   return <CreatorDialog title={`${copy.shortlist} (${selected.length})`} {...{ close, copy }}>
     <p>{copy.shortlistNote}</p>{selected.length ? <>
-      <div className="creator-inquiry-total"><span>{copy.subtotal}</span><strong>{summary.text}</strong>
+      <div className="creator-inquiry-total"><span>{summary.starting ? (language === 'en' ? 'Starting-price reference subtotal' : '参考起价小计') : copy.subtotal}</span><strong>{summary.text}</strong>
         {summary.pending > 0 && <small>{summary.pending} {copy.pending}</small>}<p>{copy.summaryNote}</p></div>
       <ul className="creator-shortlist">{creators.filter(record => selected.includes(record.id)).map(record =>
         <li key={record.id}><div><strong>{record.id} · {record.name}</strong>

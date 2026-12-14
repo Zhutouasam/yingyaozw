@@ -20,8 +20,8 @@
       "_x-69Kwj6H1.js"
     ]
   },
-  "_creator-widgets-BI1s9StB.js": {
-    "file": "assets/creator-widgets-BI1s9StB.js",
+  "_creator-widgets-DCXCH6xT.js": {
+    "file": "assets/creator-widgets-DCXCH6xT.js",
     "name": "creator-widgets",
     "imports": [
       "_jsx-runtime-Dk72oS4N.js",
@@ -120,7 +120,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-DvXOfmDE.js",
+    "file": "assets/index-B0e3OGZe.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -183,7 +183,7 @@
     ]
   },
   "src/creator-entry.jsx": {
-    "file": "assets/creator-entry-GvOmLdVG.js",
+    "file": "assets/creator-entry-1XS7rnMZ.js",
     "name": "creator-entry",
     "src": "src/creator-entry.jsx",
     "isDynamicEntry": true,
@@ -193,7 +193,7 @@
       "_preload-helper-DjzSQ1t3.js",
       "_site-brand-Ut8XpeWA.js",
       "_x-69Kwj6H1.js",
-      "_creator-widgets-BI1s9StB.js",
+      "_creator-widgets-DCXCH6xT.js",
       "_chevron-down-DAz5jyol.js",
       "_wechat-dialog-DFk1IoNB.js",
       "_search-Fema_G2G.js"
@@ -202,18 +202,18 @@
       "src/creator-shortlist.jsx"
     ],
     "css": [
-      "assets/creator-entry-D-jSfrjb.css"
+      "assets/creator-entry-C-0ht3yu.css"
     ]
   },
   "src/creator-shortlist.jsx": {
-    "file": "assets/creator-shortlist-DbWRvZ3M.js",
+    "file": "assets/creator-shortlist-BY8nEOMK.js",
     "name": "creator-shortlist",
     "src": "src/creator-shortlist.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-Dk72oS4N.js",
       "_x-69Kwj6H1.js",
-      "_creator-widgets-BI1s9StB.js"
+      "_creator-widgets-DCXCH6xT.js"
     ]
   },
   "src/feedback-lightbox.jsx": {
