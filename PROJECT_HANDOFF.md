@@ -1,5 +1,14 @@
 # 荧耀站外官网：项目说明与 Agent 交接主文档
 
+## 2026-12-26 当前主分支基线（优先于下方历史记录）
+
+- 已在官网服务器核实当前运行 release，并将其官网工程补齐到 GitHub main；同步起点为原 main `c31db6a787d7a72c74d4c8ef38480e2713c0d663`，保留既有历史。
+- 当前事实与本地开发入口：[CURRENT-PRODUCTION.md](offsite/docs/CURRENT-PRODUCTION.md)；另一台设备提示词：[DEVELOP-ON-ANOTHER-DEVICE.md](offsite/docs/DEVELOP-ON-ANOTHER-DEVICE.md)。
+- 本轮只同步官网代码与开发交接，不重新部署，不新增后台改动，不写生产业务数据。共享服务逻辑保留运行版本；后续部署须保留官网独立公开内容库配置。
+- 线上文件校验记录：[production-baseline-20261226.json](offsite/docs/production-baseline-20261226.json)。账号、会话、客户需求、SQLite、证书和环境密钥不进入 Git。
+- 下方“服务器尚未执行发布”“维护日期2026-12-14”等均为历史记录；本地第一次运行的种子数据不等于官网真实内容，不能为数量对齐覆盖生产数据。
+
+
 ## 2026-12-14 最新交付入口（优先于下方历史记录）
 
 - 本轮功能提交：`46617b9284bcd35b19e7b86f012cae10965d241e`，已推送GitHub main并核对远端；统一1401条红人展示、去除客户来源区分、优化双语预算控件。

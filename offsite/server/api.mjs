@@ -1,3 +1,5 @@
+import { resolve } from 'node:path'
+import { existsSync, realpathSync } from 'node:fs'
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto'
 import { promisify } from 'node:util'
 import { gzipSync } from 'node:zlib'
@@ -54,7 +56,17 @@ function sendImage(res, image) {
 }
 
 export function createApi(options = {}) {
+  const publicDbPath = options.publicDbPath ?? process.env.PUBLIC_CONTENT_DB_PATH
   const store = openStore(options), { db } = store
+  let publicStore = store
+  try {
+    if (publicDbPath) {
+      if (existsSync(publicDbPath) && realpathSync(publicDbPath) === realpathSync(db.location())) throw new Error('官网内容库必须与后台数据库使用不同文件')
+      publicStore = openStore({ ...options, dbPath: publicDbPath, readOnly: true })
+    }
+  } catch (error) { store.close(); throw error }
+  const isolated = publicStore !== store
+  const adminImage = item => isolated ? { ...item, image: item.image.replace('/api/case-images/', '/api/admin/case-images/') } : item
   const publicOrigin = options.publicOrigin ?? process.env.PUBLIC_ORIGIN
   const bootstrapToken = options.bootstrapToken ?? process.env.BOOTSTRAP_TOKEN
   const trustLocalProxy = options.trustLocalProxy ?? process.env.TRUST_LOCAL_PROXY === '1'
@@ -101,16 +113,16 @@ export function createApi(options = {}) {
     try {
       if (!['GET', 'POST', 'PATCH'].includes(req.method)) throw new HttpError(405, '该操作不支持此请求方法')
       if (req.method !== 'GET') requireSameOrigin(req)
-      if (path === '/api/catalog' && req.method === 'GET') return json(res, 200, store.publicCatalog())
-      if (path === '/api/home' && req.method === 'GET') return json(res, 200, store.publicSummary())
+      if (path === '/api/catalog' && req.method === 'GET') return json(res, 200, publicStore.publicCatalog())
+      if (path === '/api/home' && req.method === 'GET') return json(res, 200, publicStore.publicSummary())
       if (path === '/api/wechat-qr' && req.method === 'GET') {
-        const image = store.siteSettings().wechatQr
+        const image = publicStore.siteSettings().wechatQr
         if (!image) throw new HttpError(404, '微信二维码暂未设置')
         return sendImage(res, image)
       }
       const caseImageMatch = path.match(/^\/api\/case-images\/([a-f0-9-]+)$/)
-      if (caseImageMatch && req.method === 'GET') return sendImage(res, store.caseImage(caseImageMatch[1], Boolean(currentSession(req))))
-      if (path === '/api/inquiries' && req.method === 'POST') return json(res, 201, store.createInquiry(await readBody(req), hashToken(clientAddress(req))))
+      if (caseImageMatch && req.method === 'GET') return sendImage(res, publicStore.caseImage(caseImageMatch[1], !isolated && Boolean(currentSession(req))))
+      if (path === '/api/inquiries' && req.method === 'POST') return json(res, 201, store.createInquiry(await readBody(req), hashToken(clientAddress(req)), publicStore.publicCatalog))
       if (path === '/api/auth/session' && req.method === 'GET') {
         const session = currentSession(req)
         return json(res, 200, { setupRequired: setupRequired(), user: session ? { username: session.username, csrfToken: session.csrf_token } : null })
@@ -158,13 +170,15 @@ export function createApi(options = {}) {
         store.transaction(() => { db.prepare('UPDATE admins SET password_hash = ? WHERE username = ?').run(hash, session.username); db.prepare('DELETE FROM sessions WHERE username = ?').run(session.username) })
         return json(res, 200, { user: sessionCreate(session.username, res) })
       }
+      const adminCaseImageMatch = path.match(/^\/api\/admin\/case-images\/([a-f0-9-]+)$/)
+      if (adminCaseImageMatch && req.method === 'GET') return sendImage(res, store.caseImage(adminCaseImageMatch[1], true))
       if (path === '/api/admin/catalog' && req.method === 'GET') return json(res, 200, store.adminCatalog())
       if (path === '/api/admin/site' && req.method === 'GET') return json(res, 200, store.siteSettings())
       if (path === '/api/admin/site' && req.method === 'PATCH') return json(res, 200, store.saveSiteSettings(await readBody(req, 768 * 1024)))
-      if (path === '/api/admin/cases' && req.method === 'GET') return json(res, 200, { items: store.listCaseImages() })
-      if (path === '/api/admin/cases' && req.method === 'POST') return json(res, 201, { item: store.saveCaseImage(null, await readBody(req, 1536 * 1024)) })
+      if (path === '/api/admin/cases' && req.method === 'GET') return json(res, 200, { items: store.listCaseImages().map(adminImage) })
+      if (path === '/api/admin/cases' && req.method === 'POST') return json(res, 201, { item: adminImage(store.saveCaseImage(null, await readBody(req, 1536 * 1024))) })
       const caseMatch = path.match(/^\/api\/admin\/cases\/([a-f0-9-]+)$/)
-      if (caseMatch && req.method === 'PATCH') return json(res, 200, { item: store.saveCaseImage(caseMatch[1], await readBody(req, 1536 * 1024)) })
+      if (caseMatch && req.method === 'PATCH') return json(res, 200, { item: adminImage(store.saveCaseImage(caseMatch[1], await readBody(req, 1536 * 1024))) })
       if (path === '/api/admin/inquiries' && req.method === 'GET') return json(res, 200, { items: store.listInquiries() })
       const inquiryMatch = path.match(/^\/api\/admin\/inquiries\/([a-f0-9-]+)$/)
       if (inquiryMatch && req.method === 'PATCH') return json(res, 200, { item: store.saveInquiry(inquiryMatch[1], await readBody(req)) })
@@ -186,5 +200,5 @@ export function createApi(options = {}) {
       if (!res.headersSent) json(res, error.status || 500, { error: error.status ? error.message : '保存服务暂时不可用，请稍后重试' })
     }
   }
-  return { handler, store, close: store.close }
+  return { handler, store, close: () => { if (isolated) publicStore.close(); store.close() } }
 }

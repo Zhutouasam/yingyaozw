@@ -53,12 +53,12 @@ if (!root.querySelector('.home-shell, .public-page, .creator-shell') && !root[Sy
 const descriptions = {
   home: homeDescription,
   quote: '荧耀站外全球渠道报价中心，查询推广渠道、参考报价、合作要求与交付时效。',
-  admin: '荧耀站外报价内容管理后台。'
+  admin: '荧耀站外运营工作台。'
 }
 if (location.pathname === '/' && location.hash === '#catalog') {
   location.replace(`/quote${location.hash}`)
 } else if (location.pathname === '/admin' || location.pathname === '/admin/') {
-  document.title = '荧耀站外 · 报价管理后台'
+  document.title = '荧耀站外 · 运营工作台'
   document.querySelector('meta[name="description"]').content = descriptions.admin
   import('./admin.jsx').catch(() => status('管理页面暂时无法加载，请重试。', true))
 } else if (location.pathname === '/creators' || location.pathname === '/creators/') {

@@ -109,12 +109,8 @@
     "file": "assets/usd-pricing-Eq2eiYZg.js",
     "name": "usd-pricing"
   },
-  "_wechat-dialog-Br1eA7sr.css": {
-    "file": "assets/wechat-dialog-Br1eA7sr.css",
-    "src": "_wechat-dialog-Br1eA7sr.css"
-  },
-  "_wechat-dialog-DFk1IoNB.js": {
-    "file": "assets/wechat-dialog-DFk1IoNB.js",
+  "_wechat-dialog-BUuPmQ27.js": {
+    "file": "assets/wechat-dialog-BUuPmQ27.js",
     "name": "wechat-dialog",
     "imports": [
       "_jsx-runtime-Dk72oS4N.js",
@@ -123,8 +119,12 @@
       "_x-69Kwj6H1.js"
     ],
     "css": [
-      "assets/wechat-dialog-Br1eA7sr.css"
+      "assets/wechat-dialog-Dn9xRPQu.css"
     ]
+  },
+  "_wechat-dialog-Dn9xRPQu.css": {
+    "file": "assets/wechat-dialog-Dn9xRPQu.css",
+    "src": "_wechat-dialog-Dn9xRPQu.css"
   },
   "_x-69Kwj6H1.js": {
     "file": "assets/x-69Kwj6H1.js",
@@ -134,7 +134,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-C5DojQ6I.js",
+    "file": "assets/index-CbB2y6iE.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -155,7 +155,7 @@
     ]
   },
   "src/admin.jsx": {
-    "file": "assets/admin-Bfau0KsE.js",
+    "file": "assets/admin-VGOlEN9M.js",
     "name": "admin",
     "src": "src/admin.jsx",
     "isDynamicEntry": true,
@@ -173,7 +173,7 @@
     ]
   },
   "src/catalog.jsx": {
-    "file": "assets/catalog-DbXf4a4X.js",
+    "file": "assets/catalog-5fnoc9w_.js",
     "name": "catalog",
     "src": "src/catalog.jsx",
     "isDynamicEntry": true,
@@ -188,7 +188,7 @@
       "_arrow-right-Bgge4Bye.js",
       "_check-wFteBdhq.js",
       "_chevron-down-DAz5jyol.js",
-      "_wechat-dialog-DFk1IoNB.js",
+      "_wechat-dialog-BUuPmQ27.js",
       "_plus-DsQjzQhm.js",
       "_search-Fema_G2G.js",
       "_usd-pricing-Eq2eiYZg.js"
@@ -211,7 +211,7 @@
     ]
   },
   "src/creator-entry.jsx": {
-    "file": "assets/creator-entry-D9LlKM3W.js",
+    "file": "assets/creator-entry-dwYtkaT0.js",
     "name": "creator-entry",
     "src": "src/creator-entry.jsx",
     "isDynamicEntry": true,
@@ -224,7 +224,7 @@
       "_arrow-right-Bgge4Bye.js",
       "_creator-widgets-Bbc9J3tQ.js",
       "_chevron-down-DAz5jyol.js",
-      "_wechat-dialog-DFk1IoNB.js",
+      "_wechat-dialog-BUuPmQ27.js",
       "_search-Fema_G2G.js",
       "_experience-DjFcaENY.js"
     ],
@@ -262,7 +262,7 @@
     ]
   },
   "src/home-entry.jsx": {
-    "file": "assets/home-entry-44a_qRH6.js",
+    "file": "assets/home-entry-CvuuX9Z4.js",
     "name": "home-entry",
     "src": "src/home-entry.jsx",
     "isDynamicEntry": true,
@@ -275,7 +275,7 @@
       "_x-69Kwj6H1.js",
       "_arrow-left-DlNu_SCK.js",
       "_arrow-right-Bgge4Bye.js",
-      "_wechat-dialog-DFk1IoNB.js",
+      "_wechat-dialog-BUuPmQ27.js",
       "_images-CCrUO20m.js",
       "_plus-DsQjzQhm.js"
     ],

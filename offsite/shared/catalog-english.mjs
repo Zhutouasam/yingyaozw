@@ -10,7 +10,16 @@ const normalizedMap = input => Object.fromEntries(Object.entries(input).map(([ke
 const translations = normalizedMap({ ...names, ...fields, ...descriptionsOne, ...descriptionsTwo, ...descriptionsThree,
   AMZ: 'Amazon', TK: 'TikTok', INS: 'Instagram', 'AMZ/TK': 'Amazon / TikTok',
   'AMZ/Walmart': 'Amazon / Walmart', 'FB': 'Facebook', 'TG': 'Telegram',
-  'Deal站': 'Deal sites', 'PR媒体': 'PR & media'
+  'Deal站': 'Deal sites', 'PR媒体': 'PR & media',
+  'FB群组（一次性帖）': 'Facebook Group — One-time Post',
+  'FB群组（质保40单）': 'Facebook Group — 40-order Repost Threshold',
+  'Slickdeals 红人帖 L9-L10': 'Slickdeals Influencer Post — L9–L10',
+  'L9-L10等级红人帖，要求店铺lifetime feedback FBA店铺>50 FBM店铺>250': 'Post by an L9–L10 Slickdeals influencer. The store must have more than 50 lifetime seller feedback entries for FBA, or more than 250 for FBM.',
+  'Slickdeals 红人帖 L2-L4': 'Slickdeals Influencer Post — L2–L4',
+  '红人等级L2-L4，随机红人发帖，不可指定 要求：店铺feedback需要50+': 'Post by a randomly assigned L2–L4 influencer; a specific influencer cannot be selected. The store requires at least 50 seller feedback entries.',
+  'Slickdeals 红人帖 L5-L8': 'Slickdeals Influencer Post — L5–L8',
+  '红人等级L5-L8，随机红人发帖，不可指定': 'Post by a randomly assigned L5–L8 influencer; a specific influencer cannot be selected.',
+  'Slickdeals高级红人贴L11': 'Slickdeals Senior Influencer Post — L11'
 })
 const containsChinese = value => /[\u3400-\u9fff]/.test(value)
 

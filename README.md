@@ -1,5 +1,11 @@
 # Yingyao Media
 
+## Current website baseline — 2026-12-26
+
+The active website is **`offsite/`**. Main has been synchronized from the running production website while preserving Git history. Start with [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md), [current production notes](offsite/docs/CURRENT-PRODUCTION.md), and the [new-device Agent prompt](offsite/docs/DEVELOP-ON-ANOTHER-DEVICE.md).
+
+Use Node.js 24+, then run `npm ci --ignore-scripts`, `npm run build`, `npm run test:backend`, and `npm start` inside `offsite/`. Local preview: `http://127.0.0.1:4173`. Production databases, credentials and environment files are deliberately excluded, so a fresh local database uses seed content. The root `src/` and older deployment descriptions below are historical references.
+
 > **Agent 接手入口：[PROJECT_HANDOFF.md](PROJECT_HANDOFF.md)**。维护官网前先读该文档，了解活跃的 `offsite/` 系统、设计风格、双语与美元报价、生产数据边界、故障处理及部署流程。下文保留历史部署背景，具体运行状态须以服务器核实为准。
 
 Static website and Nginx deployment configuration for the Yingyao Media

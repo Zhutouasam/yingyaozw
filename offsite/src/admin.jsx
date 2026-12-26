@@ -25,12 +25,12 @@ import SiteBrand from './site-brand.jsx'
 import useUnsavedChanges, { confirmNavigation } from './use-unsaved-changes.js'
 import './admin.css'
 
-const statuses = { published: '已上架', draft: '草稿', archived: '已下架', deleted: '回收站' }
+const statuses = { published: '已启用', draft: '草稿', archived: '已停用', deleted: '回收站' }
 const recordActions = {
-  published: { label: '上架', description: '上架后，所属分类公开时会显示在价格表中。' },
-  archived: { label: '下架', description: '下架后将不再显示在前台，后台仍可编辑或重新上架。' },
-  deleted: { label: '删除', description: '报价将移入回收站，前台不再显示。资料保留，可在回收站恢复。' },
-  draft: { label: '恢复', description: '恢复后先保存为草稿，确认内容后可手动上架。' }
+  published: { label: '启用', description: '启用后纳入后台有效资源，便于内部查询与整理。' },
+  archived: { label: '停用', description: '停用后保留资源资料，可继续编辑或重新启用。' },
+  deleted: { label: '删除', description: '资源将移入回收站，资料保留，可随时恢复。' },
+  draft: { label: '恢复', description: '恢复后先保存为草稿，确认内容后可手动启用。' }
 }
 const recordFields = [
   'name',
@@ -47,7 +47,7 @@ const recordFields = [
 ]
 const announceUpdate = () => {
   try {
-    localStorage.setItem('yingyao-catalog-updated', String(Date.now()))
+    localStorage.setItem('yingyao-admin-updated', String(Date.now()))
   } catch {
     /* Other tabs also refresh on focus. */
   }
@@ -75,7 +75,7 @@ const orderCatalog = (data) => {
   return { ...data, groups, categoryMeta, records }
 }
 function Brand() {
-  return <SiteBrand className="admin-brand" subtitle="报价管理后台" />
+  return <SiteBrand className="admin-brand" subtitle="运营工作台" />
 }
 function Notice({ children, error = false }) {
   return children ? (
@@ -115,7 +115,7 @@ function EditorDialog({ title, subtitle, onClose, children }) {
       dialog.close()
       document.body.style.overflow = overflow
       if (opener?.isConnected) opener.focus({ preventScroll: true })
-      else document.querySelector('[aria-label="搜索报价信息"]')?.focus({ preventScroll: true })
+      else document.querySelector('[aria-label="搜索资源信息"]')?.focus({ preventScroll: true })
     }
   }, [])
   const trap = (event) => {
@@ -199,7 +199,7 @@ function RecordEditor({ item, data, onSave, onClose }) {
     }
   }
   return (
-    <EditorDialog title={item.entryId ? '编辑报价' : '新增报价'} subtitle="渠道与服务信息" onClose={close}>
+    <EditorDialog title={item.entryId ? '编辑资源' : '新增资源'} subtitle="渠道与服务信息" onClose={close}>
       <form onSubmit={submit}>
         <div className="editor-fields">
           <Field label="渠道 / 服务名称 *" wide>
@@ -211,12 +211,12 @@ function RecordEditor({ item, data, onSave, onClose }) {
               autoComplete="off"
             />
           </Field>
-          <Field label="所属分类 *">
+          <Field label="所属目录 *">
             <select {...field('category_id')} required>
               {data.categoryMeta.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.label}
-                  {!category.is_visible ? '（分类已隐藏）' : ''}
+                  {!category.is_visible ? '（目录已停用）' : ''}
                 </option>
               ))}
             </select>
@@ -277,7 +277,7 @@ function RecordEditor({ item, data, onSave, onClose }) {
               ))}
             </select>
           </Field>
-          <Field label="分类内排序" help="数字越小越靠前。">
+          <Field label="目录内排序" help="数字越小越靠前。">
             <input
               type="number"
               min={0}
@@ -295,13 +295,13 @@ function RecordEditor({ item, data, onSave, onClose }) {
           <Notice error>{error}</Notice>
         </div>
         <footer className="editor-footer">
-          <span>上架后将在前台展示；草稿和下架可保留信息。</span>
+          <span>保存到内部工作台，可继续整理或调整状态。</span>
           <div>
             <button type="button" className="admin-button" disabled={saving} onClick={close}>
               取消
             </button>
             <button className="admin-button primary" disabled={saving}>
-              {saving ? '正在保存…' : '保存报价'}
+              {saving ? '正在保存…' : '保存资源'}
             </button>
           </div>
         </footer>
@@ -312,7 +312,7 @@ function RecordEditor({ item, data, onSave, onClose }) {
 
 function TaxonomyEditor({ item, kind, data, onSave, onClose }) {
   const isCategory = kind === 'categories',
-    noun = isCategory ? '分类' : '业务分组'
+    noun = isCategory ? '服务目录' : '业务板块'
   const [form, setForm] = useState(item),
     [saving, setSaving] = useState(false),
     [error, setError] = useState('')
@@ -348,7 +348,7 @@ function TaxonomyEditor({ item, kind, data, onSave, onClose }) {
           </Field>
           {isCategory && (
             <>
-              <Field label="所属业务分组 *">
+              <Field label="所属业务板块 *">
                 <select {...field('group_id')}>
                   {data.groups.map((group) => (
                     <option key={group.id} value={group.id}>
@@ -358,12 +358,12 @@ function TaxonomyEditor({ item, kind, data, onSave, onClose }) {
                   ))}
                 </select>
               </Field>
-              <Field label="分类图标" help="可留空或填写一个表情符号。">
+              <Field label="目录图标" help="可留空或填写一个表情符号。">
                 <input {...field('icon')} maxLength={20} />
               </Field>
             </>
           )}
-          <Field label="展示顺序" help="同一分组中，数字越小越靠前。">
+          <Field label="展示顺序" help="同一板块中，数字越小越靠前。">
             <input
               type="number"
               min={0}
@@ -389,7 +389,7 @@ function TaxonomyEditor({ item, kind, data, onSave, onClose }) {
               }
             />
             <span>
-              在前台显示<small>隐藏{noun}时，所属报价也会一起隐藏；已保存的信息仍然保留。</small>
+              启用此项<small>停用{noun}后，所属资源资料仍然保留。</small>
             </span>
           </label>
         </div>
@@ -397,7 +397,7 @@ function TaxonomyEditor({ item, kind, data, onSave, onClose }) {
           <Notice error>{error}</Notice>
         </div>
         <footer className="editor-footer">
-          <span>保存后同步更新前台目录。</span>
+          <span>保存到内部工作台。</span>
           <div>
             <button type="button" className="admin-button" disabled={saving} onClick={close}>
               取消
@@ -446,8 +446,8 @@ function AuthPage({ setup, request, onUser, initialError }) {
           <LockKeyhole size={25} />
         </span>
         <span className="admin-eyebrow">荧耀站外 / 管理员入口</span>
-        <h1>{setup ? '设置你的管理账号' : '登录报价管理后台'}</h1>
-        <p>{setup ? '首次使用，设置账号和密码后即可管理全部报价。' : '管理渠道、服务报价与前台展示内容。'}</p>
+        <h1>{setup ? '设置你的管理账号' : '登录运营工作台'}</h1>
+        <p>{setup ? '首次使用，设置账号和密码后即可维护运营资料。' : '集中维护渠道资源、服务目录与合作资料。'}</p>
         <form onSubmit={submit}>
           <Field label="管理员账号">
             <input
@@ -643,7 +643,7 @@ function AdminApp() {
     [user]
   )
   useEffect(() => {
-    document.title = '荧耀站外 · 报价管理后台'
+    document.title = '荧耀站外 · 运营工作台'
     let live = true
     request('/api/auth/session')
       .then((result) => {
@@ -737,7 +737,7 @@ function AdminApp() {
       }))
       announceUpdate()
       setRecordAction(null)
-      setNotice(nextStatus === 'deleted' ? '已移入回收站，可在回收站恢复。' : nextStatus === 'draft' ? '已恢复为草稿，确认内容后可上架。' : `已${recordActions[nextStatus].label}，前台报价同步更新。`)
+      setNotice(nextStatus === 'deleted' ? '已移入回收站，可在回收站恢复。' : nextStatus === 'draft' ? '已恢复为草稿，确认内容后可启用。' : `已${recordActions[nextStatus].label}，资源状态已保存。`)
     } catch (e) {
       setActionError(e.message)
     } finally {
@@ -777,7 +777,7 @@ function AdminApp() {
     )
     announceUpdate()
     setEditor(null)
-    setNotice('已保存，前台报价同步更新。')
+    setNotice('资源资料已保存。')
   }
   const add = () => {
     if (view === 'records') {
@@ -786,7 +786,7 @@ function AdminApp() {
           ? category
           : data.categoryMeta.find((item) => item.is_visible)?.id || data.categoryMeta[0]?.id
       if (!categoryId) {
-        setError('请先创建一个服务分类')
+        setError('请先创建一个服务目录')
         return
       }
       setEditor({
@@ -805,7 +805,7 @@ function AdminApp() {
       })
     } else if (view === 'categories') {
       if (!data.groups.length) {
-        setError('请先创建一个业务分组')
+        setError('请先创建一个业务板块')
         return
       }
       setEditor({
@@ -831,10 +831,10 @@ function AdminApp() {
         url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }))
       const link = document.createElement('a')
       link.href = url
-      link.download = `荧耀站外-报价备份-${new Date().toISOString().slice(0, 10)}.json`
+      link.download = `荧耀站外-资源备份-${new Date().toISOString().slice(0, 10)}.json`
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
-      setNotice('完整报价数据已导出，包含草稿、下架及回收站内容。')
+      setNotice('完整资源数据已导出，包含草稿、停用及回收站内容。')
     } catch (e) {
       setError(e.message)
     }
@@ -877,18 +877,18 @@ function AdminApp() {
       />
     )
   const headings = {
-    records: ['报价管理', '维护每一项渠道、价格和合作要求。'],
-    categories: ['分类管理', '调整前台服务目录、分组和显示顺序。'],
-    groups: ['业务分组', '管理站外推广、红人视频等业务方向。'],
+    records: ['资源台账', '维护每一项渠道、价格和合作要求。'],
+    categories: ['服务目录', '整理服务目录、所属板块和排列顺序。'],
+    groups: ['业务板块', '管理站外推广、红人视频等业务方向。'],
     inquiries: ['客户需求', '查看已接收的产品需求与意向渠道，跟进合作沟通。'],
-    site: ['首页设置', '管理首页案例、微信号与合作咨询二维码。'],
+    site: ['品牌资料', '维护案例素材、顾问联系方式与合作咨询二维码。'],
     account: ['账户设置', '管理你的后台登录密码。']
   }
   const menus = [
-    ['records', Layers, '报价管理'],
-    ['categories', Folder, '分类管理'],
-    ['groups', Settings2, '业务分组'],
-    ['site', House, '首页设置'],
+    ['records', Layers, '资源台账'],
+    ['categories', Folder, '服务目录'],
+    ['groups', Settings2, '业务板块'],
+    ['site', House, '品牌资料'],
     ['inquiries', Inbox, '客户需求'],
     ['account', LockKeyhole, '账户设置']
   ]
@@ -899,7 +899,7 @@ function AdminApp() {
         <div>
           <a className="admin-site-link" href="/quote" target="_blank" rel="noreferrer">
             <Eye size={15} />
-            查看前台
+            访问官网
             <ArrowUpRight size={13} />
           </a>
           <span className="admin-user">{user.username}</span>
@@ -929,22 +929,22 @@ function AdminApp() {
             ))}
           </nav>
           <p>
-            内容保存到数据库
+            运营资料独立保存
             <br />
-            <span>草稿与下架内容可继续编辑</span>
+            <span>草稿与停用内容可继续编辑</span>
           </p>
         </aside>
         <main className="admin-main">
           <div className="admin-heading">
             <div>
-              <span className="admin-eyebrow">荧耀站外 / 内容管理</span>
+              <span className="admin-eyebrow">荧耀站外 / 运营中心</span>
               <h1>{headings[view][0]}</h1>
               <p>{headings[view][1]}</p>
             </div>
             {['records', 'categories', 'groups'].includes(view) && (
               <button className="admin-button primary" disabled={!loaded} onClick={add}>
                 <Plus size={17} />
-                {view === 'records' ? '新增报价' : view === 'categories' ? '新增分类' : '新增分组'}
+                {view === 'records' ? '新增资源' : view === 'categories' ? '新增目录' : '新增板块'}
               </button>
             )}
           </div>
@@ -960,21 +960,21 @@ function AdminApp() {
             <>
               <div className="admin-stats">
                 <div>
-                  <span>全部报价</span>
+                  <span>全部资源</span>
                   <strong>
                     {activeRecords.length}
                     <small>项</small>
                   </strong>
                 </div>
                 <div>
-                  <span>前台展示</span>
+                  <span>有效资源</span>
                   <strong>
                     {publishedCount}
                     <small>项</small>
                   </strong>
                 </div>
                 <div>
-                  <span>服务分类</span>
+                  <span>服务目录</span>
                   <strong>
                     {data.categoryMeta.filter(isPublicCategory).length}
                     <small>个显示中</small>
@@ -991,7 +991,7 @@ function AdminApp() {
                     <label className="admin-search">
                       <Search size={17} />
                       <input
-                        aria-label="搜索报价信息"
+                        aria-label="搜索资源信息"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="搜索渠道、价格或服务说明…"
@@ -1003,11 +1003,11 @@ function AdminApp() {
                       )}
                     </label>
                     <select
-                      aria-label="筛选所属分类"
+                      aria-label="筛选所属目录"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
                     >
-                      <option value="all">全部分类</option>
+                      <option value="all">全部目录</option>
                       {data.categoryMeta.map((item) => (
                         <option key={item.id} value={item.id}>
                           {item.label}
@@ -1044,14 +1044,14 @@ function AdminApp() {
                     </select>
                   </>
                 ) : (
-                  <p>隐藏目录后，其报价会同时从前台隐藏。</p>
+                  <p>停用目录后，所属资源仍保留在台账中。</p>
                 )}
                 <div className="admin-tool-actions">
                   {view === 'records' && <button
                     className={`admin-button ${status === 'deleted' ? 'primary' : ''}`}
                     aria-pressed={status === 'deleted'}
                     onClick={() => { setStatus(status === 'deleted' ? 'all' : 'deleted'); setCategory('all'); setQuery(''); setCompleteness('all') }}
-                  >{status === 'deleted' ? '返回报价' : `回收站（${deletedCount}）`}</button>}
+                  >{status === 'deleted' ? '返回台账' : `回收站（${deletedCount}）`}</button>}
                   <button className="admin-button" onClick={refresh} disabled={refreshing}>
                     <RefreshCw size={14} className={refreshing ? 'spinning' : ''} />
                     <span>{refreshing ? '加载中' : '刷新'}</span>
@@ -1064,11 +1064,11 @@ function AdminApp() {
               </div>
               {!loaded ? (
                 <p className="admin-loading">
-                  {refreshing ? '正在读取报价数据…' : '数据尚未加载，请点击刷新重试。'}
+                  {refreshing ? '正在读取资源数据…' : '数据尚未加载，请点击刷新重试。'}
                 </p>
               ) : view === 'records' ? (
                 <>
-                  <section className="admin-record-list" aria-label="报价列表">
+                  <section className="admin-record-list" aria-label="资源列表">
                     <div className="admin-record-head" aria-hidden="true">
                       <span>渠道 / 服务</span>
                       <span>市场 / 平台</span>
@@ -1109,9 +1109,9 @@ function AdminApp() {
                         >
                           编辑
                         </button>
-                        <button className="admin-edit-link" aria-label={`${record.status === 'published' ? '下架' : '上架'} ${record.name}`}
+                        <button className="admin-edit-link" aria-label={`${record.status === 'published' ? '停用' : '启用'} ${record.name}`}
                           onClick={() => openRecordAction(record, record.status === 'published' ? 'archived' : 'published')}>
-                          {record.status === 'published' ? '下架' : '上架'}
+                          {record.status === 'published' ? '停用' : '启用'}
                         </button>
                         <button className="admin-edit-link admin-delete-link" aria-label={`删除 ${record.name}`}
                           onClick={() => openRecordAction(record, 'deleted')}>删除</button>
@@ -1122,8 +1122,8 @@ function AdminApp() {
                     {!visible.length && (
                       <div className="admin-empty">
                         <Search size={25} />
-                        <h2>{status === 'deleted' ? '回收站暂无匹配报价' : '暂无匹配报价'}</h2>
-                        <p>{status === 'deleted' ? '删除的报价会保留在这里，可随时恢复为草稿。' : '调整筛选条件，或新增一条报价。'}</p>
+                        <h2>{status === 'deleted' ? '回收站暂无匹配资源' : '暂无匹配资源'}</h2>
+                        <p>{status === 'deleted' ? '删除的资源会保留在这里，可随时恢复为草稿。' : '调整筛选条件，或新增一条资源。'}</p>
                       </div>
                     )}
                   </section>
@@ -1154,7 +1154,7 @@ function AdminApp() {
               ) : (
                 <section
                   className="taxonomy-list"
-                  aria-label={view === 'categories' ? '分类列表' : '分组列表'}
+                  aria-label={view === 'categories' ? '目录列表' : '板块列表'}
                 >
                   {(view === 'categories' ? data.categoryMeta : data.groups).map((item) => {
                     const hidden = view === 'categories' ? !isPublicCategory(item) : item.is_deleted
@@ -1170,8 +1170,8 @@ function AdminApp() {
                         <div>
                           <h2>{item.label || item.title}</h2>
                           <p>
-                            {view === 'categories' ? groupById[item.group_id]?.title : '业务分组'} · {count}{' '}
-                            {view === 'categories' ? '项报价' : '个分类'} · 排序 {item.sort_order}
+                            {view === 'categories' ? groupById[item.group_id]?.title : '业务板块'} · {count}{' '}
+                            {view === 'categories' ? '项资源' : '个目录'} · 排序 {item.sort_order}
                           </p>
                         </div>
                         <span className={`status-pill ${hidden ? 'archived' : 'published'}`}>
@@ -1189,14 +1189,14 @@ function AdminApp() {
                   })}
                 </section>
               )}
-              <p className="admin-footnote">更改保存后即生效。删除的报价保留在回收站；前台在切回页面或最多 30 秒后读取最新数据。</p>
+              <p className="admin-footnote">当前为独立工作空间，修改仅在后台保存。删除的资源保留在回收站，可随时恢复。</p>
             </>
           )}
         </main>
       </div>
       {recordAction && <EditorDialog
-        title={`${recordActions[recordAction.nextStatus].label}报价？`}
-        subtitle="报价管理"
+        title={`${recordActions[recordAction.nextStatus].label}资源？`}
+        subtitle="资源台账"
         onClose={() => { if (!actionPending.current) setRecordAction(null) }}
       >
         <div className="admin-action-confirm">

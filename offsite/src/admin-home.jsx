@@ -74,7 +74,7 @@ export function InquiriesPanel({ request }) {
           {visible.length === 0 ? (
             <div className="admin-empty">
               <h2>暂无{filter === 'all' ? '' : statusLabels[filter]}需求</h2>
-              <p>前台定制需求入口已暂停，已接收的需求会保留在这里。</p>
+              <p>官网定制需求入口已暂停，已接收的需求会保留在这里。</p>
             </div>
           ) : (
             visible.map((item) => (
@@ -193,9 +193,9 @@ export function SitePanel({ request }) {
       setSettings(next)
       setBaseline(JSON.stringify(next))
       try {
-        localStorage.setItem('yingyao-catalog-updated', String(Date.now()))
+        localStorage.setItem('yingyao-admin-updated', String(Date.now()))
       } catch {}
-      setNotice('首页设置已保存。重新打开首页或切回首页即可更新。')
+      setNotice('品牌资料已保存到后台工作空间。')
     } catch (e) {
       setError(e.message)
     } finally {
@@ -261,7 +261,7 @@ export function SitePanel({ request }) {
         )}
         {!settings ? (
           <>
-            <p>{busy ? '正在读取首页设置…' : '首页设置未能加载，请重新读取。'}</p>
+            <p>{busy ? '正在读取品牌资料…' : '品牌资料未能加载，请重新读取。'}</p>
             <button className="admin-button" disabled={busy} onClick={load}>
               重新读取
             </button>
@@ -270,8 +270,8 @@ export function SitePanel({ request }) {
           <form onSubmit={save}>
             <fieldset className="site-editor-fields" disabled={busy || uploading}>
               <fieldset className="site-settings-group">
-                <legend>首页增长案例</legend>
-                <p className="site-settings-help">补齐真实数据与说明后再发布。未发布的案例不会出现在首页。</p>
+                <legend>增长案例档案</legend>
+                <p className="site-settings-help">补齐真实数据与说明后启用，便于内部查阅与沟通。</p>
                 <div className="editor-fields">
                   {renderFields(caseFields)}
                   <div className="admin-field wide">
@@ -296,13 +296,13 @@ export function SitePanel({ request }) {
                       setSettings((current) => ({ ...current, casePublished: event.target.checked }))
                     }
                   />
-                  在首页展示增长案例（须补齐指标、周期、品类与说明）
+                  启用增长案例（须补齐指标、周期、品类与说明）
                 </label>
               </fieldset>
               <fieldset className="site-settings-group">
                 <legend>微信合作咨询</legend>
                 <p className="site-settings-help">
-                  二维码与微信号展示在首页“如何合作”区域。邮箱仅保留在设置中，定制需求表单继续暂停。
+                  维护顾问微信号、二维码与邮箱，供团队内部合作沟通使用。
                 </p>
                 <div className="editor-fields">
                   {renderFields(contactFields)}
@@ -318,7 +318,7 @@ export function SitePanel({ request }) {
                     <small>
                       {uploading
                         ? '正在读取图片…'
-                        : 'PNG、JPG 或 WebP，不超过 512 KB。保留完整二维码及四周白边；上传或移除后，点击“保存首页设置”生效。'}
+                        : 'PNG、JPG 或 WebP，不超过 512 KB。保留完整二维码及四周白边；上传或移除后，点击“保存品牌资料”生效。'}
                     </small>
                     {settings.wechatQr && (
                       <div className="site-qr-preview">
@@ -329,7 +329,7 @@ export function SitePanel({ request }) {
                           disabled={busy || uploading}
                           onClick={() => {
                             setSettings((current) => ({ ...current, wechatQr: '' }))
-                            setNotice('二维码已从待保存设置中移除，保存后首页生效。')
+                            setNotice('二维码已从待保存设置中移除，保存后更新后台资料。')
                           }}
                         >
                           移除二维码
@@ -343,7 +343,7 @@ export function SitePanel({ request }) {
             <div className="site-actions">
               <button className="admin-button primary" disabled={busy || uploading}>
                 <Save size={16} />
-                {busy ? '保存中…' : '保存首页设置'}
+                {busy ? '保存中…' : '保存品牌资料'}
               </button>
               <button
                 type="button"
@@ -357,7 +357,7 @@ export function SitePanel({ request }) {
               </button>
               {dirty && (
                 <span className="admin-dirty" role="status">
-                  有未保存的首页修改
+                  有未保存的品牌资料修改
                 </span>
               )}
             </div>

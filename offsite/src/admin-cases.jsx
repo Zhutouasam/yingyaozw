@@ -112,9 +112,9 @@ export default function CaseImagesPanel({ request }) {
         )
       }
       try {
-        localStorage.setItem('yingyao-catalog-updated', String(Date.now()))
+        localStorage.setItem('yingyao-admin-updated', String(Date.now()))
       } catch {}
-      setNotice('案例图片已保存，已勾选的图片会出现在首页循环相册中。')
+      setNotice('案例素材已保存到后台工作空间。')
     } catch (e) {
       setError(e.message)
     } finally {
@@ -125,7 +125,7 @@ export default function CaseImagesPanel({ request }) {
     <section className="admin-site-panel admin-case-panel" aria-labelledby="admin-cases-title">
       <h2 id="admin-cases-title">
         <Images size={18} aria-hidden="true" />
-        首页案例图片
+        案例素材库
       </h2>
       <p className="site-settings-help">
         支持多张上传、上下排序、更换和隐藏。展示前填写产品品类与合作内容，并遮挡客户姓名、头像、微信号等私密信息。隐藏图片保留在后台。
@@ -211,7 +211,7 @@ export default function CaseImagesPanel({ request }) {
                         checked={item.is_visible}
                         onChange={(event) => update(item.id, { is_visible: event.target.checked })}
                       />
-                      在首页展示
+                      启用此素材
                     </label>
                     <button
                       type="button"

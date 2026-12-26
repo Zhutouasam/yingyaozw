@@ -28,10 +28,10 @@ const linkOf = (value, label) => {
   return result
 }
 
-export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(projectRoot, 'server/data/pricing.sqlite'), seedPath = resolve(projectRoot, 'public/data/snow123-pricing.js') } = {}) {
-  if (dbPath !== ':memory:') mkdirSync(dirname(resolve(dbPath)), { recursive: true, mode: 0o700 })
-  const db = new DatabaseSync(dbPath)
-  db.exec(`
+export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(projectRoot, 'server/data/pricing.sqlite'), seedPath = resolve(projectRoot, 'public/data/snow123-pricing.js'), readOnly = false } = {}) {
+  if (!readOnly && dbPath !== ':memory:') mkdirSync(dirname(resolve(dbPath)), { recursive: true, mode: 0o700 })
+  const db = new DatabaseSync(dbPath, { readOnly })
+  if (!readOnly) db.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
     PRAGMA busy_timeout = 5000;
@@ -53,6 +53,7 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
     db.exec('BEGIN IMMEDIATE')
     try { const result = callback(); db.exec('COMMIT'); return result } catch (error) { db.exec('ROLLBACK'); throw error }
   }
+  if (readOnly && !meta('initialized')) { db.close(); throw new Error('官网内容库尚未初始化，请先生成内容快照') }
   // Import once. Subsequent starts never overwrite administrator changes with the static snapshot.
   if (!meta('initialized')) {
     const input = readFileSync(seedPath, 'utf8')
@@ -66,7 +67,7 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
       setMeta('initialized', '1'); setMeta('revision', '1'); setMeta('updatedAt', seed.syncedAt); setMeta('source', seed.source)
     })
   }
-  if (!meta('pricingUpdatedAt')) setMeta('pricingUpdatedAt', db.prepare('SELECT MAX(updated_at) AS latest FROM records').get().latest || meta('updatedAt'))
+  if (!readOnly && !meta('pricingUpdatedAt')) setMeta('pricingUpdatedAt', db.prepare('SELECT MAX(updated_at) AS latest FROM records').get().latest || meta('updatedAt'))
   const markChanged = (pricing = true) => {
     const now = new Date().toISOString()
     setMeta('revision', Number(meta('revision') || 0) + 1); setMeta('updatedAt', now)
@@ -136,7 +137,7 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
     return listCaseImages().find(item => item.id === entryId)
   })
   const listInquiries = () => db.prepare('SELECT * FROM inquiries ORDER BY created_at DESC, id DESC LIMIT 500').all().map(({ request_key, payload, ...row }) => ({ ...row, ...JSON.parse(payload) }))
-  const createInquiry = (input, ipHash) => transaction(() => {
+  const createInquiry = (input, ipHash, selectionCatalog = publicCatalog) => transaction(() => {
     const key = text(input.requestKey, '提交凭证', 80, true)
     if (!/^[a-zA-Z0-9-]{16,80}$/.test(key)) fail('提交凭证不正确，请刷新后重试')
     const payload = {}
@@ -155,7 +156,7 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
       return { id: previous.id }
     }
     // Resolve selections on the server; do not accept client-provided pricing as a final quote.
-    const publicData = input.selectionIds?.length ? publicCatalog() : null
+    const publicData = input.selectionIds?.length ? selectionCatalog() : null
     const selectionMap = new Map(Object.entries(publicData?.categories || {}).flatMap(([categoryId, rows]) => rows.map((row, index) => [`${categoryId}:${row.id || index}`, { ...row, categoryId }])))
     payload.selections = payload.selectionIds.flatMap(id => {
       const record = selectionMap.get(id)
@@ -185,8 +186,8 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
     const row = entryId ? db.prepare('SELECT * FROM records WHERE id = ?').get(entryId) : null
     if (entryId) checkVersion(row, input)
     if (row?.status === 'deleted') fail('请先从回收站恢复该报价，再编辑')
-    const categoryId = text(input.category_id, '所属分类', 120, true)
-    if (!db.prepare('SELECT id FROM categories WHERE id = ?').get(categoryId)) fail('请选择有效的所属分类')
+    const categoryId = text(input.category_id, '所属目录', 120, true)
+    if (!db.prepare('SELECT id FROM categories WHERE id = ?').get(categoryId)) fail('请选择有效的所属目录')
     if (!['published', 'draft', 'archived'].includes(input.status)) fail('请选择有效的展示状态')
     const payload = row ? JSON.parse(row.payload) : { id: randomUUID() }
     for (const [key, label, limit, required] of [['name', '渠道 / 服务名称', 200, true], ['category', '渠道类型', 200], ['price', '参考报价', 500], ['form', '发布形式', 300], ['platform', '市场 / 平台', 300], ['time', '交付时效', 300], ['traffic', '月流量', 300], ['desc', '合作要求与服务说明', 20000]]) payload[key] = text(input[key] ?? '', label, limit, required)
@@ -211,11 +212,11 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
   const saveCategory = (id, input) => transaction(() => {
     const row = id ? db.prepare('SELECT * FROM categories WHERE id = ?').get(id) : null
     if (id) checkVersion(row, input)
-    const groupId = text(input.group_id, '业务分组', 120, true)
-    if (!db.prepare('SELECT id FROM groups WHERE id = ?').get(groupId)) fail('请选择有效的业务分组')
-    if (typeof input.is_visible !== 'boolean') fail('分类展示状态不正确')
+    const groupId = text(input.group_id, '业务板块', 120, true)
+    if (!db.prepare('SELECT id FROM groups WHERE id = ?').get(groupId)) fail('请选择有效的业务板块')
+    if (typeof input.is_visible !== 'boolean') fail('目录启用状态不正确')
     const categoryId = id || `category-${randomUUID()}`
-    const payload = { ...(row ? JSON.parse(row.payload) : {}), id: categoryId, label: text(input.label, '分类名称', 80, true), group_id: groupId, icon: text(input.icon ?? '', '分类图标', 20), sort_order: orderOf(input.sort_order), is_visible: input.is_visible, is_deleted: false }
+    const payload = { ...(row ? JSON.parse(row.payload) : {}), id: categoryId, label: text(input.label, '目录名称', 80, true), group_id: groupId, icon: text(input.icon ?? '', '目录图标', 20), sort_order: orderOf(input.sort_order), is_visible: input.is_visible, is_deleted: false }
     if (row) db.prepare('UPDATE categories SET group_id = ?, payload = ?, version = version + 1 WHERE id = ?').run(groupId, JSON.stringify(payload), id)
     else db.prepare('INSERT INTO categories(id, group_id, payload) VALUES (?, ?, ?)').run(categoryId, groupId, JSON.stringify(payload))
     markChanged(); return categories().find(category => category.id === categoryId)
@@ -223,9 +224,9 @@ export function openStore({ dbPath = process.env.PRICING_DB_PATH || resolve(proj
   const saveGroup = (id, input) => transaction(() => {
     const row = id ? db.prepare('SELECT * FROM groups WHERE id = ?').get(id) : null
     if (id) checkVersion(row, input)
-    if (typeof input.is_deleted !== 'boolean') fail('分组展示状态不正确')
+    if (typeof input.is_deleted !== 'boolean') fail('板块启用状态不正确')
     const groupId = id || `group-${randomUUID()}`
-    const payload = { ...(row ? JSON.parse(row.payload) : {}), id: groupId, title: text(input.title, '业务分组名称', 80, true), sort_order: orderOf(input.sort_order), is_deleted: input.is_deleted }
+    const payload = { ...(row ? JSON.parse(row.payload) : {}), id: groupId, title: text(input.title, '业务板块名称', 80, true), sort_order: orderOf(input.sort_order), is_deleted: input.is_deleted }
     if (row) db.prepare('UPDATE groups SET payload = ?, version = version + 1 WHERE id = ?').run(JSON.stringify(payload), id)
     else db.prepare('INSERT INTO groups(id, payload) VALUES (?, ?)').run(groupId, JSON.stringify(payload))
     markChanged(); return groups().find(group => group.id === groupId)
