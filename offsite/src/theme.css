@@ -112,3 +112,7 @@ button {
     font-size: 10px;
   }
 }
+
+.site-entity-footer{width:100%;font-size:13px;line-height:1.8;padding-top:18px}.site-entity-footer nav{display:flex;flex-wrap:wrap;gap:6px 12px}.site-entity-footer p{margin:8px 0}.site-entity-footer a{text-underline-offset:3px}
+
+.quote-faq{padding-block:28px}.quote-faq h2{font-size:22px}.quote-faq p{max-width:72ch;line-height:1.9}

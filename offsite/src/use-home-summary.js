@@ -1,3 +1,4 @@
+import { identity } from '../shared/site-identity.mjs'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export default function useHomeSummary() {
@@ -17,7 +18,7 @@ export default function useHomeSummary() {
       if (!response.ok) throw new Error()
       const result = await response.json()
       if (mounted.current && active.current === controller) {
-        setData(result)
+        setData({ ...result, contact: { ...result.contact, email: identity.email, wechat: identity.wechat } })
         setError('')
       }
     } catch {

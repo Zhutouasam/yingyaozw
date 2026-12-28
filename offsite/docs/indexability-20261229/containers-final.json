@@ -1,0 +1,32 @@
+[
+  {
+    "name": "yingyao-admin-v2-release-533d4257",
+    "image": "yingyao-admin-v2-app:533d425715db",
+    "status": "Up 36 minutes (healthy)"
+  },
+  {
+    "name": "yingyao-admin-v2-nginx-1",
+    "image": "nginx:1.25.4-alpine",
+    "status": "Up 3 days"
+  },
+  {
+    "name": "yingyao-admin-v2-db-1",
+    "image": "postgres:18-alpine",
+    "status": "Up 3 days (healthy)"
+  },
+  {
+    "name": "yingyao-static",
+    "image": "nginx:1.25.4-alpine",
+    "status": "Up 3 days (healthy)"
+  },
+  {
+    "name": "yingyao-noon-app",
+    "image": "yingyao-static-app",
+    "status": "Up 3 days"
+  },
+  {
+    "name": "yingyao-noon-db",
+    "image": "postgres:16-alpine",
+    "status": "Up 3 days (healthy)"
+  }
+]

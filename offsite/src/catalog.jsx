@@ -1,3 +1,5 @@
+import QuoteFaq from './quote-faq.jsx'
+import SiteFooterContent from './site-footer.jsx'
 import VideoPackageComparison from './video-package-comparison.jsx'
 import { catalogEnglish, englishCatalogRecord } from '../shared/catalog-english.mjs'
 import { englishPriceRecord } from '../shared/usd-pricing.mjs'
@@ -781,7 +783,7 @@ function App() {
           <SiteBrand className="brand-link" />
           <SiteNavigation active="quote" className="main-nav" />
           <div className="top-actions">
-            <LanguageSwitch />
+            <LanguageSwitch path="/quote/" />
             <button
               className="cart-button"
               aria-label={format("询价单 {{0}}，打开已选服务", [cart.length])}
@@ -809,8 +811,7 @@ function App() {
           <div className="intro-copy">
             <span className="eyebrow">
               <i />{t("荧耀站外 · 全球资源目录")}</span>
-          <h1 id="intro-title">{t("渠道与服务")}{' '}<span>{t("价格表")}</span>
-            </h1>
+          <h1 id="intro-title">{t("渠道报价与合作要求")}</h1>
             <p>{t("按分类查找渠道，比较参考价格、发布要求和交付时间。")}</p>
           </div>
         </section>
@@ -978,6 +979,7 @@ function App() {
           </div>
         </section>
         <CatalogServiceInfo />
+        <QuoteFaq />
         <section className="closing-note container">
           <div>
             <span className="eyebrow">{t("已找到合适的渠道？")}</span>
@@ -993,7 +995,7 @@ function App() {
         <span>© {t(new Date().getFullYear())} {t(company)}{t(" · 荧耀站外")}</span>
         <a href={languageHref("#")} className="back-to-top">{t("回到顶部")}<ArrowUpRight size={14} />
         </a>
-      </footer>
+      <SiteFooterContent /></footer>
       {menuOpen && (
         <Overlay variant="menu" onClose={() => setMenuOpen(false)} titleId="menu-title">
           <section className="mobile-menu">

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-28T17:58:26.704930+00:00",
+  "noon": [
+    {
+      "url": "https://sport.yingyaozw.com/",
+      "status": 200,
+      "finalUrl": "https://sport.yingyaozw.com/",
+      "passed": true
+    },
+    {
+      "url": "https://toy.yingyaozw.com/",
+      "status": 200,
+      "finalUrl": "https://toy.yingyaozw.com/",
+      "passed": true
+    },
+    {
+      "url": "https://case.yingyaozw.com/",
+      "status": 200,
+      "finalUrl": "https://case.yingyaozw.com/",
+      "passed": true
+    },
+    {
+      "url": "https://pet.yingyaozw.com/",
+      "status": 200,
+      "finalUrl": "https://pet.yingyaozw.com/",
+      "passed": true
+    },
+    {
+      "url": "https://grocery.yingyaozw.com/",
+      "status": 200,
+      "finalUrl": "https://grocery.yingyaozw.com/",
+      "passed": true
+    }
+  ],
+  "verificationFiles": [
+    {
+      "file": "dcafb0b911fd1607ac7b655e6057e72d.txt",
+      "status": 200,
+      "sourceUnchanged": true,
+      "liveUnchanged": true
+    },
+    {
+      "file": "6fb2008417903a43fcac6a385305485d.txt",
+      "status": 200,
+      "sourceUnchanged": true,
+      "liveUnchanged": true
+    }
+  ]
+}

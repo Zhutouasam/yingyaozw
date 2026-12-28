@@ -1,0 +1,66 @@
+{
+  "/": {
+    "digest": "a82baeee1978801907fe6dd88fe02955a410b449beb41e690ac2e745e9881070",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/?lang=en": {
+    "digest": "a70623a081b49f8c47591bd3c1a28b3dd0c15a890a5529484448465330db4c6b",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/quote/": {
+    "digest": "ec218666d7f60cbd8ce4616017bc09fb564dce1514f6859d905a42bee498f03b",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/quote/?lang=en": {
+    "digest": "364ab677c72197f71616172a0c4eafdd5f97ecb62253ff4d984e39bf4e010bcb",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/creators/": {
+    "digest": "be40d03419a171ac14e1a241aafe7f592c4a9a1de807d6165b1d9b6a377c9381",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/creators/?lang=en": {
+    "digest": "e02949eee08b764b56a45c0a53527f41df132c35fa2f420f1949cb5a3150dd01",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/buyer-qa/": {
+    "digest": "6bf321b6a6c45fde1423e1ac3d77ad08d0fc3af09ea7d0fc8db7b76a67bbd822",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/buyer-qa/?lang=en": {
+    "digest": "e0465e1ab014bf7efbf73e8c96d4e8d1f90f53549c4cbe39c95ba6f58744ad1a",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/amazon-offsite/": {
+    "digest": "89c7684194b9a5507fad12e64bce5847e4f40c36193ca6386c7cd3ba98e552c0",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/amazon-offsite/?lang=en": {
+    "digest": "41e661a10e1150cc4c4b008ccc467fea00c4731479a9d70d2ec680bca0aae3b7",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/facebook-groups/": {
+    "digest": "d5d869932c6688d224d0b8d7ad5cb35fe2326cda3913c2edf6b16d016b81ce3f",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/facebook-groups/?lang=en": {
+    "digest": "6b881dd767e6b0881312ca9b7b14069eef16b053950b833387e6fbc6132c8eb6",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/influencer-video/": {
+    "digest": "4f47bcd9918621fb83b591733c2082666b1fd08407d5f1584f89f37b622920f5",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/influencer-video/?lang=en": {
+    "digest": "6a98ad9954a01035ae6a2e151a03b86c1a89c81d055787b703bed4dfa0dc93bb",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/pr-media/": {
+    "digest": "efd23c7c37e6f07fb6e20681982c0d9e8aac1732f187b4f2fae142ba0abcc3f3",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  },
+  "/services/pr-media/?lang=en": {
+    "digest": "c21272da280e13dd2151e5702b7be4314ed0c58f30a436da5cd95ea669382a34",
+    "lastmod": "2026-12-28T17:15:20.795Z"
+  }
+}

@@ -12,8 +12,8 @@ test('双语文案：保留未知内容、价格与非字符串，插值不执�
 })
 
 test('语言链接：保留分类、额外参数与锚点，外链及 API 不加语言参数', () => {
-  assert.equal(languageHref('/quote?category=us#catalog', 'en'), '/quote?category=us&lang=en#catalog')
-  assert.equal(switchLanguageHref('https://www.yingyaozw.com/quote?category=eu&lang=en#catalog', 'zh'), '/quote?category=eu&lang=zh#catalog')
+  assert.equal(languageHref('/quote/?category=us#catalog', 'en'), '/quote/?category=us&lang=en#catalog')
+  assert.equal(switchLanguageHref('https://www.yingyaozw.com/quote/?category=eu&lang=en#catalog', 'zh'), '/quote/?category=eu#catalog')
   for (const href of ['#about', 'https://example.com/', '//example.com/', 'mailto:a@example.com', '/api/home', '/assets/logo.jpg']) assert.equal(languageHref(href, 'en'), href)
 })
 
@@ -23,7 +23,7 @@ test('生产双语路由：无需 JavaScript 即可读英文正文、元信息�
   await once(server, 'listening')
   const base = `http://127.0.0.1:${server.address().port}`
   try {
-    const paths = ['/', '/quote', '/buyer-qa/', '/services/amazon-offsite/', '/services/facebook-groups/', '/services/influencer-video/', '/services/pr-media/']
+    const paths = ['/', '/quote/', '/buyer-qa/', '/services/amazon-offsite/', '/services/facebook-groups/', '/services/influencer-video/', '/services/pr-media/']
     for (const path of paths) {
       const response = await fetch(base + path + '?lang=en')
       assert.equal(response.status, 200, path)
@@ -42,7 +42,7 @@ test('生产双语路由：无需 JavaScript 即可读英文正文、元信息�
     const faq = await (await fetch(base + '/buyer-qa/?lang=en')).text()
     assert.equal((faq.match(/<article id="P\d+">/g) || []).length, 24)
     const redirect = await fetch(base + '/services/pr-media?lang=en', { redirect: 'manual' })
-    assert.equal(redirect.status, 308)
+    assert.equal(redirect.status, 301)
     assert.equal(redirect.headers.get('location'), '/services/pr-media/?lang=en')
     assert.match(await (await fetch(base + '/?lang=invalid')).text(), /<html lang="zh-CN">/)
   } finally {

@@ -6,7 +6,7 @@ export default function SiteBrand({ className = '', subtitle = 'YINGYAO OFFSITE'
   return (
     <a className={`site-brand ${className}`} href={languageHref("/")} aria-label={t("荧耀站外 · 返回首页")}>
       <span className="site-brand-mark">
-        <img src="/assets/yingyao-logo-nav.jpg" alt="" width="59" height="42" />
+        <img src="/assets/yingyao-logo-nav.webp" alt="" width="59" height="42" />
       </span>
       <span className="site-brand-type">
         <strong>{t("荧耀站外")}</strong>

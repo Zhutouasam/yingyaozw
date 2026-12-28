@@ -1,10 +1,11 @@
+import { publicRoutes, canonicalHref } from '../shared/site-routes.mjs'
 import { servicePages, servicePath } from '../shared/public-content.mjs'
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { resolve, extname, sep } from 'node:path'
 import { createApi } from './api.mjs'
 import { projectRoot } from './store.mjs'
-import { createGzip } from 'node:zlib'
+import { constants as zlibConstants, createBrotliCompress, createGzip } from 'node:zlib'
 import { pipeline } from 'node:stream'
 
 export function createWebsiteServer(options = {}) {
@@ -18,6 +19,7 @@ export function createWebsiteServer(options = {}) {
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.png': 'image/png',
+    '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
     '.xml': 'application/xml; charset=utf-8',
     '.md': 'text/markdown; charset=utf-8',
@@ -46,64 +48,52 @@ export function createWebsiteServer(options = {}) {
       res.end('Not found')
       return
     }
-    const service = servicePages.find(page => [servicePath(page), servicePath(page).slice(0, -1)].includes(pathname))
-    const canonicalPath = pathname === '/creators/' ? '/creators' : pathname === '/buyer-qa' ? '/buyer-qa/' : pathname === '/quote/' ? '/quote' : service ? servicePath(service) : pathname
-    if (canonicalPath !== pathname) {
-      res.writeHead(308, { Location: canonicalPath + new URL(req.url, 'http://localhost').search })
-      res.end()
-      return
+    const requestUrl = new URL(req.url, 'http://localhost')
+    const canonical = canonicalHref(pathname + requestUrl.search)
+    if (canonical !== requestUrl.pathname + requestUrl.search) {
+      res.writeHead(301, { Location: canonical }); res.end(); return
     }
-    let file = pathname === '/creators' ? resolve(assets, 'creators.html') : pathname === '/buyer-qa/' ? resolve(assets, 'buyer-qa/index.html') : service
-      ? resolve(assets, `services/${service.slug}/index.html`)
-      : pathname === '/quote' && existsSync(resolve(assets, 'quote.html'))
-        ? resolve(assets, 'quote.html')
-        :
-      pathname === '/' && existsSync(resolve(assets, 'home.html'))
-        ? resolve(assets, 'home.html')
-        : ['/', '/quote', '/quote/', '/admin', '/admin/'].includes(pathname)
-          ? resolve(assets, 'index.html')
-          : resolve(assets, `.${pathname}`)
-    const english = new URL(req.url, 'http://localhost').searchParams.get('lang') === 'en'
-    if (english && (pathname === '/' || pathname === '/quote' || pathname === '/creators' || pathname === '/buyer-qa/' || service)) {
-      const localized = file.replace(/\.html$/, '.en.html')
-      if (existsSync(localized)) file = localized
+    const route = publicRoutes().find(route => route.path === pathname)
+    const english = requestUrl.searchParams.get('lang') === 'en'
+    const service = servicePages.find(page => servicePath(page) === pathname)
+    if (pathname.endsWith('.html') || pathname.startsWith('/.vite/') || pathname === '/public-routes.json') {
+      res.writeHead(404, { 'X-Robots-Tag': 'noindex' }); res.end('Not found'); return
     }
+    let file = route ? resolve(assets, route.file.replace(/\.html$/, english ? '.en.html' : '.html'))
+      : ['/admin', '/admin/'].includes(pathname) ? resolve(assets, 'index.html') : resolve(assets, `.${pathname}`)
+    const webp = file.replace(/\.(jpe?g|png)$/i, '.webp')
+    const negotiatedWebp = webp !== file && req.headers.accept?.includes('image/webp') && existsSync(webp)
+    if (negotiatedWebp) file = webp
     if (!file.startsWith(assets + sep) || !existsSync(file) || !statSync(file).isFile()) {
-      if (
-        !extname(pathname) &&
-        req.headers.accept?.includes('text/html') &&
-        existsSync(resolve(assets, 'index.html'))
-      ) {
-        file = resolve(assets, 'index.html')
-        res.statusCode = 404
-      } else {
-        res.writeHead(404)
-        res.end('Not found')
-        return
-      }
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' })
+      res.end('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>页面未找到｜荧耀站外</title><main><h1>页面未找到</h1><p>该网址不存在。</p><a href="/">返回荧耀站外首页</a></main></html>')
+      return
     }
     res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream')
     res.setHeader(
       'Cache-Control',
       /\/assets\/[^/]+-[a-zA-Z0-9_-]{8,}\.(js|css)$/.test(file)
         ? 'public, max-age=31536000, immutable'
-        : 'no-cache'
+        : /\.(webp|jpe?g|png|svg)$/.test(file) ? 'public, max-age=86400' : 'no-cache'
     )
     res.setHeader(
       'Content-Security-Policy',
       "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
     )
     if (pathname.startsWith('/admin')) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
-    const gzip =
-      ['.html', '.js', '.css', '.json', '.svg'].includes(extname(file)) &&
-      req.headers['accept-encoding']
-        ?.split(',')
-        .some((value) => /^gzip(?:\s*;\s*q=(?!0(?:\.0*)?$)[\d.]+)?\s*$/.test(value.trim()))
-    res.setHeader('Vary', 'Accept-Encoding')
-    if (gzip) res.setHeader('Content-Encoding', 'gzip')
+    const accepted = new Map((req.headers['accept-encoding'] || '').split(',').map(value => {
+      const [coding, ...params] = value.trim().split(';')
+      const q = params.find(part => part.trim().startsWith('q='))
+      return [coding, q ? Number(q.trim().slice(2)) : 1]
+    }))
+    const compressible = ['.html', '.js', '.css', '.json', '.svg', '.xml', '.txt', '.md'].includes(extname(file))
+    const brQuality = accepted.get('br') ?? 0, gzipQuality = accepted.get('gzip') ?? 0
+    const encoding = compressible && brQuality > 0 && brQuality >= gzipQuality ? 'br' : compressible && gzipQuality > 0 ? 'gzip' : null
+    res.setHeader('Vary', /\.(webp|jpe?g|png)$/.test(file) ? 'Accept, Accept-Encoding' : 'Accept-Encoding')
+    if (encoding) res.setHeader('Content-Encoding', encoding)
     if (req.method === 'HEAD') res.end()
     else {
-      const streams = [createReadStream(file), ...(gzip ? [createGzip()] : []), res]
+      const streams = [createReadStream(file), ...(encoding === 'br' ? [createBrotliCompress({ params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } })] : encoding === 'gzip' ? [createGzip()] : []), res]
       pipeline(...streams, (error) => {
         if (error && !res.destroyed) res.destroy()
       })

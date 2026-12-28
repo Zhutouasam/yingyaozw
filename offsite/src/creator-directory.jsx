@@ -1,5 +1,6 @@
 import { toggleComparison } from '../shared/creators/experience.mjs'
 import { CreatorActionBar } from './creator-action-bar.jsx'
+import SiteFooterContent from './site-footer.jsx'
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Bookmark, ArrowUpRight } from 'lucide-react'
 import { getLanguage, languageHref } from '../shared/language.mjs'
@@ -22,7 +23,7 @@ const CreatorShortlist = lazy(() => import('./creator-shortlist.jsx'))
 function CreatorHeader({ copy, selected, openList }) {
   return <header className="creator-header"><div className="creator-container"><SiteBrand />
     <SiteNavigation active="creators" className="creator-site-nav" />
-    <div className="creator-header-actions"><LanguageSwitch /><button type="button" className="creator-shortlist-button" onClick={openList}
+    <div className="creator-header-actions"><LanguageSwitch path="/creators/" /><button type="button" className="creator-shortlist-button" onClick={openList}
       aria-label={`${copy.list} (${selected.length})`}><Bookmark size={16} aria-hidden="true" /><span>{copy.shortlist}</span><b>{selected.length}</b></button></div>
   </div></header>
 }
@@ -48,7 +49,7 @@ export default function CreatorDirectory() {
           <p className="creator-directory-note">{copy.disclaimer}</p></section></div>
       <section className="creator-bottom-cta"><div><h2>{copy.shortlist}</h2><p>{copy.note}</p></div>
         <button type="button" className="creator-primary" onClick={() => setList(true)}>{copy.list} ({selected.length})<ArrowUpRight size={16} /></button></section>
-    </main><footer className="creator-footer creator-container"><SiteBrand /><p>{copy.footer}</p><a href={languageHref('/quote')}>{copy.pricing}<ArrowUpRight size={14} /></a></footer>
+    </main><footer className="creator-footer creator-container"><SiteBrand /><p>{copy.footer}</p><a href={languageHref('/quote')}>{copy.pricing}<ArrowUpRight size={14} /></a><SiteFooterContent /></footer>
     <CreatorActionBar ids={compared} {...{ selected, language }} onCompare={() => setCompareOpen(true)} onList={() => setList(true)} clear={() => setCompared([])} />
     {detail && <CreatorDetail record={detail} {...{ language, copy, selected, toggle, consult }} close={() => setDetail(null)} />}
     {list && <Suspense fallback={null}><CreatorShortlist {...{ selected, toggle, clear, language, copy, consult }} close={() => setList(false)} /></Suspense>}

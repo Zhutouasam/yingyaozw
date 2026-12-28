@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/home.html",
+    "status": 200,
+    "final": "/"
+  },
+  {
+    "path": "/home.en.html",
+    "status": 200,
+    "final": "/?lang=en"
+  },
+  {
+    "path": "/quote.html",
+    "status": 200,
+    "final": "/quote/"
+  },
+  {
+    "path": "/quote.en.html",
+    "status": 200,
+    "final": "/quote/?lang=en"
+  },
+  {
+    "path": "/creators.html",
+    "status": 200,
+    "final": "/creators/"
+  },
+  {
+    "path": "/creators.en.html",
+    "status": 200,
+    "final": "/creators/?lang=en"
+  },
+  {
+    "path": "/buyer-qa/index.html",
+    "status": 200,
+    "final": "/buyer-qa/"
+  },
+  {
+    "path": "/buyer-qa/index.en.html",
+    "status": 200,
+    "final": "/buyer-qa/?lang=en"
+  },
+  {
+    "path": "/services/amazon-offsite/index.html",
+    "status": 200,
+    "final": "/services/amazon-offsite/"
+  },
+  {
+    "path": "/services/amazon-offsite/index.en.html",
+    "status": 200,
+    "final": "/services/amazon-offsite/?lang=en"
+  },
+  {
+    "path": "/services/facebook-groups/index.html",
+    "status": 200,
+    "final": "/services/facebook-groups/"
+  },
+  {
+    "path": "/services/facebook-groups/index.en.html",
+    "status": 200,
+    "final": "/services/facebook-groups/?lang=en"
+  },
+  {
+    "path": "/services/influencer-video/index.html",
+    "status": 200,
+    "final": "/services/influencer-video/"
+  },
+  {
+    "path": "/services/influencer-video/index.en.html",
+    "status": 200,
+    "final": "/services/influencer-video/?lang=en"
+  },
+  {
+    "path": "/services/pr-media/index.html",
+    "status": 200,
+    "final": "/services/pr-media/"
+  },
+  {
+    "path": "/services/pr-media/index.en.html",
+    "status": 200,
+    "final": "/services/pr-media/?lang=en"
+  }
+]

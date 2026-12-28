@@ -1,6 +1,6 @@
 # 荧耀站外
 
-> 荧耀站外由深圳市荧耀科技有限公司运营，提供跨境电商站外推广、海外群组与Deal网站渠道匹配、红人视频及PR媒体服务，根据品类、市场和预算确认方案与排期。
+> 深圳市荧耀科技有限公司旗下荧耀站外，专注全电商平台站外推广。按产品品类、目标市场与预算，沟通亚马逊站外推广、Facebook 群组、红人视频及 PR 新闻稿的渠道、费用和排期。
 
 公司主体：深圳市荧耀科技有限公司
 
@@ -8,7 +8,7 @@
 
 - [首页](https://www.yingyaozw.com/)
 - [买家问答](https://www.yingyaozw.com/buyer-qa/)
-- [渠道与参考报价](https://www.yingyaozw.com/quote)
+- [渠道与参考报价](https://www.yingyaozw.com/quote/)
 - [亚马逊站外推广服务](https://www.yingyaozw.com/services/amazon-offsite/): 根据产品品类、目标市场和预算，匹配海外社群、Deal网站及博主推广渠道，合作前确认发布要求、费用及排期。
 - [Facebook群组与Deal网站推广](https://www.yingyaozw.com/services/facebook-groups/): 面向跨境电商卖家，结合国家、产品品类和优惠条件沟通Facebook群组与Deal网站推广。
 - [红人视频与产品开箱合作](https://www.yingyaozw.com/services/influencer-video/): 提供产品开箱、体验和使用演示等影响者视频合作，执行前确认寄样、视频形式与素材使用范围。
@@ -27,3 +27,16 @@
 ## 信息说明
 
 服务范围以对应网页为准；费用、渠道和排期需执行前确认。Markdown 与网页共享内容来源。
+
+## 品牌实体与联系方式
+
+公司全称：深圳市荧耀科技有限公司
+品牌：荧耀站外（YINGYAO OFFSITE）
+统一介绍：深圳市荧耀科技有限公司旗下荧耀站外，专注全电商平台站外推广
+官网：https://www.yingyaozw.com/
+业务范围：全电商平台站外推广；具体服务、目标市场、交付及排期以对应页面和双方确认为准。
+红人资源库：https://www.yingyaozw.com/creators/
+公开邮箱：milo@yingyaozw.com
+微信：zane_air666
+合作咨询与微信二维码：https://www.yingyaozw.com/#cooperation 。
+英文版：核心页面在规范路径后添加 ?lang=en 。

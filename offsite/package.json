@@ -22,5 +22,8 @@
     "react-dom": "latest",
     "vite": "latest",
     "yet-another-react-lightbox": "3.33.1"
+  },
+  "devDependencies": {
+    "sharp": "0.34.5"
   }
 }

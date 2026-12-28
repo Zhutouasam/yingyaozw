@@ -17,7 +17,7 @@ export async function buildPublicPages(root) {
   const quote = base.replace('<div id="root"></div>', `<div id="root">${publicPageBody()}</div>`)
     .replace('</head>', '<link rel="stylesheet" href="/service-pages.css">\n</head>')
   await writeFile(resolve(dist, 'quote.html'), decorateDocument(quote, {
-    origin, path: '/quote', title: '荧耀站外｜跨境电商推广渠道与报价',
+    origin, path: '/quote', title: '渠道报价与合作要求｜荧耀站外',
     description: '了解海外群组、Deal网站、红人视频与PR媒体的渠道分类、报价影响因素及合作要求，具体价格与排期以执行前确认为准。'
   }))
   for (const page of servicePages) {
@@ -42,9 +42,6 @@ export async function buildPublicPages(root) {
   }))
   await buildMachineContent(dist, origin, buyerQa)
   await buildEnglishPages(dist, origin, buyerQa)
-  const paths = ['/', '/quote', '/creators', '/buyer-qa/', ...servicePages.map(servicePath)]
-  const urls = paths.flatMap(path => [path, `${path}?lang=en`]).map(path => `  <url><loc>${escapeHtml(origin + path)}</loc></url>`).join('\n')
-  await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   const robots = (await readFile(resolve(dist, 'robots.txt'), 'utf8')).replace(/^Sitemap:.*\n?/gmi, '')
   await writeFile(resolve(dist, 'robots.txt'), `${robots.trim()}\nSitemap: ${origin}/sitemap.xml\n`)
   console.log('Public pages generated: homepage, quote, four services and sitemap')

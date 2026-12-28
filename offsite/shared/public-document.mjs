@@ -1,4 +1,4 @@
-import { brand, company, servicePages, servicePath, procurementFaqs } from './public-content.mjs'
+import { brand, company, servicePages, servicePath, procurementFaqs, quoteFaqs } from './public-content.mjs'
 
 export function resolveOrigin(value = 'https://www.yingyaozw.com') {
   const url = new URL(value)
@@ -64,12 +64,15 @@ ${sections.map(([heading, text]) => `<section><h2>${escapeHtml(heading)}</h2><p>
 export function publicSections(page) {
   return page ? [
     ['适合谁', page.audience], ['服务内容与交付', page.delivery],
+    ['服务流程', '先确认产品链接、目标市场、预算与上线时间，再核对渠道和内容要求，双方确认费用、交付范围及排期后执行，完成后按约定的发布链接或素材记录验收。'],
     ['询价前需要准备什么', page.preparation], ['合作前确认费用与排期', '费用受渠道、市场、内容形式、排期及合作条件影响。确认产品与受众匹配后，再逐项确认费用、交付范围和排期。'],
     [page.question, page.answer], ['服务边界', page.limitation]
   ] : [
     ['站外推广', '根据产品品类和市场比较海外群组、Deal网站及博主渠道，核对折扣、发布门槛和排期。'],
     ['红人视频、PR媒体与亚马逊周边', '查看影响者视频、新闻稿、周边服务与运营工具的适用条件及交付说明。'],
-    ['费用如何确认', '询价时提供产品链接、品类、市场、预算和上线时间。寄样、产品折扣及素材使用等费用须逐项确认，不能默认包含。']
+    ['费用如何确认', '询价时提供产品链接、品类、市场、预算和上线时间。寄样、产品折扣及素材使用等费用须逐项确认，不能默认包含。'],
+    ['从询价到合作的流程', '先按市场、品类和内容形式比较渠道，将意向渠道整理成询价单；沟通产品适配、寄样、优惠及素材需求；确认最终费用、上线时间和交付范围后，再安排执行并核对交付记录。'],
+    ...quoteFaqs
   ]
 }
 

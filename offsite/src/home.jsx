@@ -1,6 +1,7 @@
 import LanguageSwitch from './language-switch.jsx'
 import { t, format, languageHref } from '../shared/language.mjs'
 import { homeDescription, procurementFaqs, servicePages, servicePath } from '../shared/public-content.mjs'
+import SiteFooterContent from './site-footer.jsx'
 import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, Plus, Megaphone, Video, Newspaper, Store } from 'lucide-react'
 import CaseWall from './customer-gallery.jsx'
@@ -136,8 +137,8 @@ export default function Home() {
           <div className="hero-copy">
             <span className="home-kicker">
               <i />{t("美国本土 · 品类匹配 · 定制推广")}</span>
-            <h1 id="home-title">{t("让好产品，")}<br />
-              <span>{t("被更多人看见。")}</span>
+            <h1 id="home-title">{t("站外推广服务商")}<br />
+              <span>{t("荧耀站外")}</span>
             </h1>
             <p>
               <strong>{t("为你的品类，找到适合的群组与红人。")}</strong>
@@ -357,7 +358,7 @@ export default function Home() {
           <span>© {t(new Date().getFullYear())}{t(" 深圳市荧耀科技有限公司 · 荧耀站外")}</span>
           <span>{t("参考报价与合作条件，以执行前确认为准。")}</span>
         </div>
-      </footer>
+      <SiteFooterContent /></footer>
       {wechatOpen && <WechatDialog contact={catalog?.contact} onClose={() => setWechatOpen(false)} />}
     </div>
   )

@@ -12,7 +12,7 @@ const paths = [
 ]
 
 async function checkPublicPages(base) {
-  for (const path of ['/', '/quote', ...paths]) {
+  for (const path of ['/', '/quote/', ...paths]) {
       const response = await fetch(base + path)
       assert.equal(response.status, 200, path)
       const html = await response.text()
@@ -57,14 +57,14 @@ test('GEO 生产路由：原始正文、规范网址、引用数据和私有页�
       assert.equal(markdown.status, 200)
       assert.match(await markdown.text(), /深圳市荧耀科技有限公司/)
     }
-    const quote = await (await fetch(base + '/quote')).text()
+    const quote = await (await fetch(base + '/quote/')).text()
     assert.match(quote, /费用|报价/)
     assert.match(quote, /src="\/assets\/index-/)
-    const slash = await fetch(base + '/quote/', { redirect: 'manual' })
-    assert.equal(slash.status, 308)
-    assert.equal(slash.headers.get('location'), '/quote')
+    const slash = await fetch(base + '/quote', { redirect: 'manual' })
+    assert.equal(slash.status, 301)
+    assert.equal(slash.headers.get('location'), '/quote/')
     const service = await fetch(base + paths[0].slice(0, -1) + '?from=test', { redirect: 'manual' })
-    assert.equal(service.status, 308)
+    assert.equal(service.status, 301)
     assert.equal(service.headers.get('location'), paths[0] + '?from=test')
     const sitemap = await (await fetch(base + '/sitemap.xml')).text()
     for (const path of paths) assert.ok(sitemap.includes(`https://www.yingyaozw.com${path}`))
@@ -133,7 +133,7 @@ test('买家问答：24 条确认文案在 HTML、结构化数据与 Markdown �
     assert.ok((await (await fetch(base + '/')).text()).includes('href="/buyer-qa/"'))
     for (const path of ['/sitemap.xml', '/llms.txt']) assert.ok((await (await fetch(base + path)).text()).includes('https://www.yingyaozw.com/buyer-qa/'))
     const redirect = await fetch(base + '/buyer-qa?from=test', { redirect: 'manual' })
-    assert.equal(redirect.status, 308)
+    assert.equal(redirect.status, 301)
     assert.equal(redirect.headers.get('location'), '/buyer-qa/?from=test')
     assert.equal((await fetch(base + '/buyer-qa/', { method: 'HEAD' })).status, 200)
   } finally {

@@ -10,7 +10,7 @@ import { escapeHtml } from '../shared/public-document.mjs'
 export async function buildEnglishPages(dist, origin, buyerQa) {
   const pages = [
     { file: 'home.html', path: '/', title: t(homeTitle, 'en'), description: t(homeDescription, 'en') },
-    { file: 'quote.html', path: '/quote', title: 'Yingyao Offsite | Ecommerce Channels & Pricing',
+    { file: 'quote.html', path: '/quote', title: 'Promotion Channels and Pricing | Yingyao Offsite',
       description: 'Compare global promotion channels, reference prices, requirements and delivery times.', body: englishPublicBody() },
     { file: 'buyer-qa/index.html', path: '/buyer-qa/', title: 'Offsite Promotion: Buyer FAQ | Yingyao Offsite',
       description: '24 questions on offsite channel selection, costs, preparation and delivery.', body: englishBuyerBody(englishBuyerEntries(buyerQa)), entries: buyerQa },

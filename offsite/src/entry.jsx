@@ -8,10 +8,7 @@ if (!location.pathname.startsWith('/admin')) {
   const requested = new URLSearchParams(location.search).get('lang')
   try {
     if (requested === 'zh' || requested === 'en') localStorage.setItem('yingyao-language', requested)
-    else if (localStorage.getItem('yingyao-language') === 'en') {
-      location.replace(switchLanguageHref(location.href, 'en'))
-      await new Promise(() => {})
-    }
+
   } catch { /* URL 在隐私模式下也保持可用。 */ }
   document.documentElement.lang = getLanguage() === 'en' ? 'en' : 'zh-CN'
 }
@@ -64,7 +61,7 @@ if (location.pathname === '/' && location.hash === '#catalog') {
 } else if (location.pathname === '/creators' || location.pathname === '/creators/') {
   import('./creator-entry.jsx').catch(() => status(getLanguage() === 'en' ? 'This page could not be loaded. Please retry.' : '页面暂时无法加载，请重试。', true))
 } else if (location.pathname === '/quote' || location.pathname === '/quote/') {
-  document.title = t('荧耀站外｜跨境电商推广渠道与报价')
+  document.title = t('渠道报价与合作要求｜荧耀站外')
   document.querySelector('meta[name="description"]').content = t(descriptions.quote)
   fetch('/api/catalog', { cache: 'no-store' })
     .then(async (response) => {

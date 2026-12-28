@@ -62,24 +62,24 @@ test('红人页正式路由、双语正文、规范网址、资源、站点地�
   const base = `http://127.0.0.1:${website.server.address().port}`
   try {
     for (const language of ['zh', 'en']) {
-      const path = '/creators' + (language === 'en' ? '?lang=en' : '')
+      const path = '/creators/' + (language === 'en' ? '?lang=en' : '')
       const response = await fetch(base + path), html = await response.text()
       assert.equal(response.status, 200)
       assert.match(html, /Mike Smith/)
       assert.match(html, /creator-card/)
       assert.ok(html.includes(`rel="canonical" href="https://www.yingyaozw.com${path}"`))
       assert.doesNotMatch(html, /佣金|creatorsindex\.md/)
-      if (language === 'en') assert.doesNotMatch(html.replace(/<head>[\s\S]*?<\/head>/, ''), /\p{Script=Han}/u)
+      if (language === 'en') assert.doesNotMatch(html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<p lang="zh-CN">[\s\S]*?<\/p>/g, ''), /\p{Script=Han}/u)
       for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?]+)"/g)) assert.equal((await fetch(base + match[1])).status, 200, match[1])
     }
-    const redirect = await fetch(base + '/creators/?lang=en', { redirect: 'manual' })
-    assert.equal(redirect.status, 308); assert.equal(redirect.headers.get('location'), '/creators?lang=en')
-    assert.equal((await fetch(base + '/creators', { method: 'HEAD' })).status, 200)
+    const redirect = await fetch(base + '/creators?lang=en', { redirect: 'manual' })
+    assert.equal(redirect.status, 301); assert.equal(redirect.headers.get('location'), '/creators/?lang=en')
+    assert.equal((await fetch(base + '/creators/', { method: 'HEAD' })).status, 200)
     assert.equal((await fetch(base + '/荧耀红人列表(1).xlsx')).status, 404)
     for (const path of ['/creators.md', '/creators.en.md']) assert.equal((await fetch(base + path)).status, 200)
     const sitemap = await (await fetch(base + '/sitemap.xml')).text()
-    assert.match(sitemap, /https:\/\/www.yingyaozw.com\/creators\?lang=en/)
-    assert.match(readFileSync(resolve(root, 'dist/home.en.html'), 'utf8'), /href="\/creators\?lang=en"/)
+    assert.match(sitemap, /https:\/\/www.yingyaozw.com\/creators\/\?lang=en/)
+    assert.match(readFileSync(resolve(root, 'dist/home.en.html'), 'utf8'), /href="\/creators\/\?lang=en"/)
   } finally { const closed = once(website.server, 'close'); website.server.close(); await closed }
 })
 

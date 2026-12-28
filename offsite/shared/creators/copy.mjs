@@ -1,6 +1,6 @@
 export const creatorCopy = {
   zh: {
-    nav: '红人库', title: '为你的产品，找到合适的红人。', kicker: 'CREATOR DIRECTORY / 红人资源库',
+    nav: '红人库', title: '红人资源库，按品类筛选合作。', kicker: 'CREATOR DIRECTORY / 红人资源库',
     intro: '从产品品类出发，了解创作者的内容方向。先选出感兴趣的红人，再一起确认合作方式。',
     budget: '单人预算', anyBudget: '不限预算', upTo: '及以下', batch: '本页批量加入',
     subtotal: '已知价格参考小计', pending: '位价格待确认，另行询价', summaryNote: '参考小计不代表最终总费用，寄样、授权及排期需另行确认。',
@@ -24,7 +24,7 @@ export const creatorCopy = {
     titleTag: '红人资源库｜荧耀站外', description: '按22个内容类目浏览1401条红人资料，搜索姓名、编号与产品方向，整理意向清单并咨询合作。'
   },
   en: {
-    nav: 'Creators', title: 'Find the right creator for your product.', kicker: 'CREATOR DIRECTORY / YINGYAO OFFSITE',
+    nav: 'Creators', title: 'Creator directory: find a suitable product match.', kicker: 'CREATOR DIRECTORY / YINGYAO OFFSITE',
     intro: 'Start with your product category and explore each creator’s content. Build a shortlist, then discuss the collaboration.',
     budget: 'Budget per creator', anyBudget: 'Any budget', upTo: 'or less', batch: 'Shortlist this page',
     subtotal: 'Known-price reference subtotal', pending: 'creator(s) require a separate quote', summaryNote: 'This subtotal is not a final total. Confirm samples, usage rights and availability separately.',

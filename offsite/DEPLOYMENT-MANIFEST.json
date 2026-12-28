@@ -1,0 +1,214 @@
+{
+  "task": "官网索引与品牌识别优化",
+  "candidate": "/opt/yingyao-offsite/releases/20261229-indexability",
+  "previousRelease": "/opt/yingyao-offsite/releases/20261225-200033-admin-isolated",
+  "productionActivated": true,
+  "tests": {
+    "backend": {
+      "passed": 54,
+      "failed": 0
+    },
+    "http": {
+      "passed": 351,
+      "failed": 0
+    },
+    "browserErrors": []
+  },
+  "email": "milo@yingyaozw.com",
+  "wechat": "zane_air666",
+  "urlMap": "/opt/yingyao-audit/URL-REDIRECT-MAP.md",
+  "changedFiles": [
+    {
+      "path": "package-lock.json",
+      "status": "修改",
+      "sha256": "38de2f9acee6e50164de524938511eb77e0a4a6b1d3c6a479a98288a60ed4c3f"
+    },
+    {
+      "path": "index.html",
+      "status": "修改",
+      "sha256": "f109e3607c3e188fe8c68a184e8c125b31e0370b04df493a554c8486df0dc3f7"
+    },
+    {
+      "path": "image-optimization.json",
+      "status": "新增",
+      "sha256": "76be4d6d3a4638c5a8d0ed2efc4211ee79cc62837165684a17bd71b280cb5e16"
+    },
+    {
+      "path": "package.json",
+      "status": "修改",
+      "sha256": "8beaef5ac831abac78ab0e4680e1d20a18f2639c15a2f355138678f3251a77cd"
+    },
+    {
+      "path": "src/site-footer.jsx",
+      "status": "新增",
+      "sha256": "4469b2d4cf2ff0badea8ff5160a88e56398145e601a345b74c7f492bf0fbda7b"
+    },
+    {
+      "path": "src/home.jsx",
+      "status": "修改",
+      "sha256": "9319f08d48cbff244857453a6b245189eb718322783d13b5fb0a9f04753fbcd9"
+    },
+    {
+      "path": "src/theme.css",
+      "status": "修改",
+      "sha256": "585aad712ca7e2dfc1a5960649ef85fe8ace7834f645748eecdc64a4ed537eb0"
+    },
+    {
+      "path": "src/creator-directory.jsx",
+      "status": "修改",
+      "sha256": "70c37727660c9ada5f367fc5fbac3cc2fa0a4de63cd5486c192b50defaa468a8"
+    },
+    {
+      "path": "src/language-switch.jsx",
+      "status": "修改",
+      "sha256": "d58651441d43520f8fa0716c51058758cb89c9cc44df56dc76b125fbf441f714"
+    },
+    {
+      "path": "src/site-brand.jsx",
+      "status": "修改",
+      "sha256": "7361240cf19b8966f68254c32696caf34459768be158fd19d4426cea741cbb12"
+    },
+    {
+      "path": "src/hero-resources.jsx",
+      "status": "修改",
+      "sha256": "22a3eb5f598761e22c0b08a6b62a997d5e6143c9551b425981f8b1cb7e850bd1"
+    },
+    {
+      "path": "src/quote-faq.jsx",
+      "status": "新增",
+      "sha256": "9c473b15e9422d82230a12df9a54afd231bcf9bc9b990529d5928dc00029dba7"
+    },
+    {
+      "path": "src/catalog.jsx",
+      "status": "修改",
+      "sha256": "e9d3cf570320597838481b5aa16e673b6528988dc32364e07a08c5d56cddac71"
+    },
+    {
+      "path": "src/entry.jsx",
+      "status": "修改",
+      "sha256": "cc6b3498894e9c14289d31ff68dea7eb3d815081e5a0edacf02ad8998cd34a94"
+    },
+    {
+      "path": "src/use-home-summary.js",
+      "status": "修改",
+      "sha256": "c3143e8b180624bc8801287f5fcc488e488f1c9950f6c77c99139e3260fcc9b3"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "status": "修改",
+      "sha256": "3ca2190309838ec5b84f4c8e4bf9853bc22bd298f8f563da77ccbfdf7d4f1e0d"
+    },
+    {
+      "path": "scripts/build-english-pages.mjs",
+      "status": "修改",
+      "sha256": "c9ada2bd01ac34098051b8ff4739eee89c173bd6284eec22bfbaef748a6e80eb"
+    },
+    {
+      "path": "scripts/finalize-public.mjs",
+      "status": "新增",
+      "sha256": "4f39a8bb5aa0a75fd5c93da3267829c6080827259eca7643f1cee7d906d5e7a8"
+    },
+    {
+      "path": "scripts/build-public-pages.mjs",
+      "status": "修改",
+      "sha256": "a737c869830b0a234eed6a12ca949a6a03a7c6ab00d96b7ae2d1e783c8c58307"
+    },
+    {
+      "path": "scripts/build-images.mjs",
+      "status": "新增",
+      "sha256": "9d479fb9d2b6e5f8fbcefa282b201f24c6cecf75994ea7d86357fc3d67862e13"
+    },
+    {
+      "path": "public/language-preference.js",
+      "status": "修改",
+      "sha256": "10504145dc308f28b53a51025199e174f75b370bb9a4a6582f3b0cf7210ade05"
+    },
+    {
+      "path": "public/service-pages.css",
+      "status": "修改",
+      "sha256": "246af50a32e9d2cf70355778428a8c5542760265a475daf7d6a13ade871d2901"
+    },
+    {
+      "path": "shared/page-history.json",
+      "status": "新增",
+      "sha256": "94ab57ee46a9e5e14b83874685a2de59b253c58d5a5367ee77a93f3f5b59df15"
+    },
+    {
+      "path": "shared/public-content.mjs",
+      "status": "修改",
+      "sha256": "4a4bdbec8305521abc979a589bfcc3d145c3ea719bcc2d639875bc8ec540a6b0"
+    },
+    {
+      "path": "shared/public-document.mjs",
+      "status": "修改",
+      "sha256": "eb06e9b308e8fec2243f4c0cf2605798838821df9fbe860422041e288d9e3b19"
+    },
+    {
+      "path": "shared/language.mjs",
+      "status": "修改",
+      "sha256": "294dcd929a278cc5eaf583121ac7a43c3d1c7a1d19bdbd58ba53410066ea60d5"
+    },
+    {
+      "path": "shared/site-routes.mjs",
+      "status": "新增",
+      "sha256": "536d06ffb0c3ec54b88e3a1f8c0ca2e5bb0e6c87e29c65d1b42ee37e994cef3a"
+    },
+    {
+      "path": "shared/site-identity.mjs",
+      "status": "新增",
+      "sha256": "310875ef41cf8f96dd3acda3ab893baada8f6d34f3f32efa9e889bcfd2ab4686"
+    },
+    {
+      "path": "shared/creators/copy.mjs",
+      "status": "修改",
+      "sha256": "047d81ef854e6ce5401ddd6346262a246de94992f1674e0ba9f89dda004ede08"
+    },
+    {
+      "path": "shared/translations/site-en.mjs",
+      "status": "新增",
+      "sha256": "9ee16aa666903f2dc6dbce8136c104328e6665e2f067571bc79643370560c0f7"
+    },
+    {
+      "path": "server/creators.test.mjs",
+      "status": "修改",
+      "sha256": "1814b908a33a57619203291e444b87cfed46420877d69854da2050247c878997"
+    },
+    {
+      "path": "server/seo.test.mjs",
+      "status": "修改",
+      "sha256": "962723923352828fbb9e947238ed2f143a49930e155a682d4297b4309bd7322d"
+    },
+    {
+      "path": "server/language.test.mjs",
+      "status": "修改",
+      "sha256": "fd36effb5a9ae5fbcbeb96620230fefbabdec52238fde7156e6b77340525d9fa"
+    },
+    {
+      "path": "server/index.mjs",
+      "status": "修改",
+      "sha256": "dce9cc07ad0a8ac91f45f588d36d8ec6d944ba40bc4e5824d56198f2ffedbf04"
+    }
+  ],
+  "adminImage": "yingyao-admin-v2-app:533d425715db",
+  "deployedAt": "2026-12-28T17:30:10.893993+00:00",
+  "confirmedUrlMap": true,
+  "rollbackBackup": "/opt/yingyao-backups/indexability-20261229-013007",
+  "liveTests": {
+    "http": {
+      "passed": 350,
+      "failed": 0
+    },
+    "redirects": {
+      "passed": 72,
+      "failed": 0
+    },
+    "browserErrors": [],
+    "noonSubsitesPassed": 5
+  },
+  "externalVerification": {
+    "pageSpeed": "incomplete: API 429 quota=0; web Unable to resolve",
+    "richResults": "incomplete: Something went wrong / Log in and try again",
+    "scoresAvailable": false,
+    "officialRichResultsPassed": false
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "passed": 72,
+  "failed": 0,
+  "checks": [
+    {
+      "request": "/index.html",
+      "expected": "/",
+      "location": "https://www.yingyaozw.com/",
+      "pass": true
+    },
+    {
+      "request": "/index.html?lang=en",
+      "expected": "/?lang=en",
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/index.html?lang=zh",
+      "expected": "/",
+      "location": "https://www.yingyaozw.com/",
+      "pass": true
+    },
+    {
+      "request": "/quote",
+      "expected": "/quote/",
+      "location": "https://www.yingyaozw.com/quote/",
+      "pass": true
+    },
+    {
+      "request": "/quote?lang=en",
+      "expected": "/quote/?lang=en",
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/quote?lang=zh",
+      "expected": "/quote/",
+      "location": "https://www.yingyaozw.com/quote/",
+      "pass": true
+    },
+    {
+      "request": "/creators",
+      "expected": "/creators/",
+      "location": "https://www.yingyaozw.com/creators/",
+      "pass": true
+    },
+    {
+      "request": "/creators?lang=en",
+      "expected": "/creators/?lang=en",
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/creators?lang=zh",
+      "expected": "/creators/",
+      "location": "https://www.yingyaozw.com/creators/",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa",
+      "expected": "/buyer-qa/",
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa?lang=en",
+      "expected": "/buyer-qa/?lang=en",
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa?lang=zh",
+      "expected": "/buyer-qa/",
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite",
+      "expected": "/services/amazon-offsite/",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite?lang=en",
+      "expected": "/services/amazon-offsite/?lang=en",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite?lang=zh",
+      "expected": "/services/amazon-offsite/",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups",
+      "expected": "/services/facebook-groups/",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups?lang=en",
+      "expected": "/services/facebook-groups/?lang=en",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups?lang=zh",
+      "expected": "/services/facebook-groups/",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video",
+      "expected": "/services/influencer-video/",
+      "location": "https://www.yingyaozw.com/services/influencer-video/",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video?lang=en",
+      "expected": "/services/influencer-video/?lang=en",
+      "location": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video?lang=zh",
+      "expected": "/services/influencer-video/",
+      "location": "https://www.yingyaozw.com/services/influencer-video/",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media",
+      "expected": "/services/pr-media/",
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media?lang=en",
+      "expected": "/services/pr-media/?lang=en",
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media?lang=zh",
+      "expected": "/services/pr-media/",
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "pass": true
+    },
+    {
+      "request": "/home.html",
+      "expected": "/",
+      "location": "https://www.yingyaozw.com/",
+      "pass": true
+    },
+    {
+      "request": "/home.html?lang=en",
+      "expected": "/?lang=en",
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/home.html?lang=zh",
+      "expected": "/",
+      "location": "https://www.yingyaozw.com/",
+      "pass": true
+    },
+    {
+      "request": "/home.en.html",
+      "expected": "/?lang=en",
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/home.en.html?lang=en",
+      "expected": "/?lang=en",
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/home.en.html?lang=zh",
+      "expected": "/?lang=en",
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/quote.html",
+      "expected": "/quote/",
+      "location": "https://www.yingyaozw.com/quote/",
+      "pass": true
+    },
+    {
+      "request": "/quote.html?lang=en",
+      "expected": "/quote/?lang=en",
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/quote.html?lang=zh",
+      "expected": "/quote/",
+      "location": "https://www.yingyaozw.com/quote/",
+      "pass": true
+    },
+    {
+      "request": "/quote.en.html",
+      "expected": "/quote/?lang=en",
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/quote.en.html?lang=en",
+      "expected": "/quote/?lang=en",
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/quote.en.html?lang=zh",
+      "expected": "/quote/?lang=en",
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/creators.html",
+      "expected": "/creators/",
+      "location": "https://www.yingyaozw.com/creators/",
+      "pass": true
+    },
+    {
+      "request": "/creators.html?lang=en",
+      "expected": "/creators/?lang=en",
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/creators.html?lang=zh",
+      "expected": "/creators/",
+      "location": "https://www.yingyaozw.com/creators/",
+      "pass": true
+    },
+    {
+      "request": "/creators.en.html",
+      "expected": "/creators/?lang=en",
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/creators.en.html?lang=en",
+      "expected": "/creators/?lang=en",
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/creators.en.html?lang=zh",
+      "expected": "/creators/?lang=en",
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa/index.html",
+      "expected": "/buyer-qa/",
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa/index.html?lang=en",
+      "expected": "/buyer-qa/?lang=en",
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa/index.html?lang=zh",
+      "expected": "/buyer-qa/",
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa/index.en.html",
+      "expected": "/buyer-qa/?lang=en",
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa/index.en.html?lang=en",
+      "expected": "/buyer-qa/?lang=en",
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/buyer-qa/index.en.html?lang=zh",
+      "expected": "/buyer-qa/?lang=en",
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite/index.html",
+      "expected": "/services/amazon-offsite/",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite/index.html?lang=en",
+      "expected": "/services/amazon-offsite/?lang=en",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite/index.html?lang=zh",
+      "expected": "/services/amazon-offsite/",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite/index.en.html",
+      "expected": "/services/amazon-offsite/?lang=en",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite/index.en.html?lang=en",
+      "expected": "/services/amazon-offsite/?lang=en",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/amazon-offsite/index.en.html?lang=zh",
+      "expected": "/services/amazon-offsite/?lang=en",
+      "location": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups/index.html",
+      "expected": "/services/facebook-groups/",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups/index.html?lang=en",
+      "expected": "/services/facebook-groups/?lang=en",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups/index.html?lang=zh",
+      "expected": "/services/facebook-groups/",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups/index.en.html",
+      "expected": "/services/facebook-groups/?lang=en",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups/index.en.html?lang=en",
+      "expected": "/services/facebook-groups/?lang=en",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/facebook-groups/index.en.html?lang=zh",
+      "expected": "/services/facebook-groups/?lang=en",
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video/index.html",
+      "expected": "/services/influencer-video/",
+      "location": "https://www.yingyaozw.com/services/influencer-video/",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video/index.html?lang=en",
+      "expected": "/services/influencer-video/?lang=en",
+      "location": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video/index.html?lang=zh",
+      "expected": "/services/influencer-video/",
+      "location": "https://www.yingyaozw.com/services/influencer-video/",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video/index.en.html",
+      "expected": "/services/influencer-video/?lang=en",
+      "location": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video/index.en.html?lang=en",
+      "expected": "/services/influencer-video/?lang=en",
+      "location": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/influencer-video/index.en.html?lang=zh",
+      "expected": "/services/influencer-video/?lang=en",
+      "location": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media/index.html",
+      "expected": "/services/pr-media/",
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media/index.html?lang=en",
+      "expected": "/services/pr-media/?lang=en",
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media/index.html?lang=zh",
+      "expected": "/services/pr-media/",
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media/index.en.html",
+      "expected": "/services/pr-media/?lang=en",
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media/index.en.html?lang=en",
+      "expected": "/services/pr-media/?lang=en",
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "pass": true
+    },
+    {
+      "request": "/services/pr-media/index.en.html?lang=zh",
+      "expected": "/services/pr-media/?lang=en",
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "pass": true
+    }
+  ],
+  "temporaryNginxStopped": true
+}

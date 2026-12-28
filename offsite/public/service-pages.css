@@ -18,3 +18,5 @@
 .public-page article { padding: 20px 0; border-bottom: 1px solid #e9e4df; scroll-margin-top: 24px; }
 .public-page h3 { font-size: 19px; line-height: 1.5; margin: 8px 0; }
 .public-page section[id] { scroll-margin-top: 24px; }
+
+.site-entity-footer{width:100%;font-size:13px;line-height:1.8;padding-top:18px}.site-entity-footer nav{display:flex;flex-wrap:wrap;gap:6px 12px}.site-entity-footer p{margin:8px 0}.site-entity-footer a{text-underline-offset:3px}

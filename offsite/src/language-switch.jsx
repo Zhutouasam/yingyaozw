@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { getLanguage, switchLanguageHref } from '../shared/language.mjs'
 import './language-switch.css'
 
-export default function LanguageSwitch() {
+export default function LanguageSwitch({ path = '/' }) {
   const language = getLanguage()
-  const [href, setHref] = useState('/')
+  const [href, setHref] = useState(path)
   useEffect(() => setHref(window.location.href), [])
   return <nav className="language-switch" aria-label={language === 'en' ? 'Language' : 'Language / 语言'}>
     {[['zh', language === 'en' ? 'ZH' : '中文'], ['en', 'EN']].map(([code, label]) =>

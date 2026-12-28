@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-12-28T18:47:25.790003+00:00",
+  "build": "passed",
+  "backendTests": {
+    "passed": 54,
+    "failed": 0
+  },
+  "runtimeSourceFilesMatchingProduction": 1777,
+  "changedCoreHashesMatching": 34,
+  "productionRelease": "/opt/yingyao-offsite/releases/20261229-indexability",
+  "nativeOptionalPackages": [
+    {
+      "package": "node_modules/@img/sharp-libvips-linux-x64",
+      "version": "1.2.4",
+      "integrityVerified": true
+    },
+    {
+      "package": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.12",
+      "integrityVerified": true
+    }
+  ],
+  "notes": "Optional native packages were downloaded from the exact package-lock URLs and verified against their integrity fields after registry resolution failures. Production dependencies were not changed."
+}

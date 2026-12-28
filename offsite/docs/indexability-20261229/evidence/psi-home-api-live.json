@@ -1,0 +1,44 @@
+{
+  "url": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fwww.yingyaozw.com%2F&strategy=mobile&category=performance",
+  "testedAt": "2026-12-28T17:34:14.083113+00:00",
+  "status": 429,
+  "body": {
+    "error": {
+      "code": 429,
+      "message": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
+      "errors": [
+        {
+          "message": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
+          "domain": "global",
+          "reason": "rateLimitExceeded"
+        }
+      ],
+      "status": "RESOURCE_EXHAUSTED",
+      "details": [
+        {
+          "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+          "reason": "RATE_LIMIT_EXCEEDED",
+          "domain": "googleapis.com",
+          "metadata": {
+            "quota_metric": "pagespeedonline.googleapis.com/default",
+            "quota_location": "global",
+            "quota_limit_value": "0",
+            "quota_limit": "defaultPerDayPerProject",
+            "consumer": "projects/583797351490",
+            "quota_unit": "1/d/{project}",
+            "service": "pagespeedonline.googleapis.com"
+          }
+        },
+        {
+          "@type": "type.googleapis.com/google.rpc.Help",
+          "links": [
+            {
+              "description": "Request a higher quota limit.",
+              "url": "https://cloud.google.com/docs/quotas/help/request_increase"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

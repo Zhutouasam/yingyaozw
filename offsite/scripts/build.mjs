@@ -1,3 +1,5 @@
+import { buildImages } from './build-images.mjs'
+import { finalizePublic } from './finalize-public.mjs'
 import { buildCreatorPages } from './build-creator-pages.mjs'
 import { buildPublicPages } from './build-public-pages.mjs'
 import { build } from 'vite'
@@ -7,6 +9,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = resolve(import.meta.dirname, '..')
+await buildImages(root)
 await build({ root, build: { manifest: true } })
 await writeFile(resolve(root, 'dist/language-switch.css'), await readFile(resolve(root, 'src/language-switch.css')))
 const temporary = await mkdtemp(resolve(root, '.home-render-'))
@@ -35,3 +38,4 @@ try {
 } finally { await rm(temporary, { recursive: true, force: true }) }
 
 await buildPublicPages(root)
+await finalizePublic(root)

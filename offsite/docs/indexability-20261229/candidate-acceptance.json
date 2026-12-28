@@ -1,0 +1,1803 @@
+{
+  "phase": "candidate",
+  "base": "http://127.0.0.1:4183",
+  "checkedAt": "2026-12-28T17:23:45.346899+00:00",
+  "summary": {
+    "passed": 351,
+    "failed": 0
+  },
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/",
+        "en": "https://www.yingyaozw.com/?lang=en",
+        "x-default": "https://www.yingyaozw.com/"
+      },
+      "inSitemap": true,
+      "clicks": 0,
+      "title": "站外推广服务商｜荧耀站外",
+      "h1": [
+        "站外推广服务商荧耀站外"
+      ],
+      "description": "深圳市荧耀科技有限公司旗下荧耀站外，专注全电商平台站外推广。按产品品类、目标市场与预算，沟通亚马逊站外推广、Facebook 群组、红人视频及 PR 新闻稿的渠道、费用和排期。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/quote/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/quote/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/quote/",
+        "en": "https://www.yingyaozw.com/quote/?lang=en",
+        "x-default": "https://www.yingyaozw.com/quote/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "渠道报价与合作要求｜荧耀站外",
+      "h1": [
+        "跨境电商推广渠道与报价说明"
+      ],
+      "description": "了解海外群组、Deal网站、红人视频与PR媒体的渠道分类、报价影响因素及合作要求，具体价格与排期以执行前确认为准。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/creators/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/creators/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/creators/",
+        "en": "https://www.yingyaozw.com/creators/?lang=en",
+        "x-default": "https://www.yingyaozw.com/creators/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "红人资源库｜荧耀站外",
+      "h1": [
+        "红人资源库，按品类筛选合作。"
+      ],
+      "description": "按22个内容类目浏览1401条红人资料，搜索姓名、编号与产品方向，整理意向清单并咨询合作。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/buyer-qa/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/buyer-qa/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/buyer-qa/",
+        "en": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+        "x-default": "https://www.yingyaozw.com/buyer-qa/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "站外推广买家问答｜荧耀站外",
+      "h1": [
+        "站外推广买家问答"
+      ],
+      "description": "24 个买家常见问题，涵盖亚马逊站外推广、Facebook群组与Deal网站、红人视频及PR媒体的选型、费用、准备资料和交付验收。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/amazon-offsite/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/amazon-offsite/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/amazon-offsite/",
+        "en": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/amazon-offsite/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "亚马逊站外推广服务｜荧耀站外",
+      "h1": [
+        "亚马逊站外推广服务"
+      ],
+      "description": "根据产品品类、目标市场和预算，匹配海外社群、Deal网站及博主推广渠道，合作前确认发布要求、费用及排期。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/facebook-groups/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/facebook-groups/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/facebook-groups/",
+        "en": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/facebook-groups/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "Facebook群组与Deal网站推广｜荧耀站外",
+      "h1": [
+        "Facebook群组与Deal网站推广"
+      ],
+      "description": "面向跨境电商卖家，结合国家、产品品类和优惠条件沟通Facebook群组与Deal网站推广。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/influencer-video/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/influencer-video/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/influencer-video/",
+        "en": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/influencer-video/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "红人视频与产品开箱合作｜荧耀站外",
+      "h1": [
+        "红人视频与产品开箱合作"
+      ],
+      "description": "提供产品开箱、体验和使用演示等影响者视频合作，执行前确认寄样、视频形式与素材使用范围。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/pr-media/",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/pr-media/",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/pr-media/",
+        "en": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/pr-media/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "PR媒体与新闻稿发布服务｜荧耀站外",
+      "h1": [
+        "PR媒体与新闻稿发布服务"
+      ],
+      "description": "根据产品主题与受众沟通新闻稿发布渠道，执行前确认稿件要求、费用及发布时间。",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/",
+        "en": "https://www.yingyaozw.com/?lang=en",
+        "x-default": "https://www.yingyaozw.com/"
+      },
+      "inSitemap": true,
+      "clicks": 1,
+      "title": "Ecommerce Offsite Promotion Services | Yingyao Offsite",
+      "h1": [
+        "Ecommerce offsite promotion servicesYINGYAO"
+      ],
+      "description": "Yingyao Offsite, a brand of Shenzhen Yingyao Technology Co., Ltd., provides offsite promotion for ecommerce platforms. Discuss Amazon promotion, Facebook groups, influencer videos and PR distribution based on your product, market, budget and schedule.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/quote/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/quote/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/quote/",
+        "en": "https://www.yingyaozw.com/quote/?lang=en",
+        "x-default": "https://www.yingyaozw.com/quote/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "Promotion Channels and Pricing | Yingyao Offsite",
+      "h1": [
+        "Ecommerce promotion channels & pricing guide"
+      ],
+      "description": "Compare global promotion channels, reference prices, requirements and delivery times.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/creators/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/creators/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/creators/",
+        "en": "https://www.yingyaozw.com/creators/?lang=en",
+        "x-default": "https://www.yingyaozw.com/creators/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "Creator Directory | Yingyao Offsite",
+      "h1": [
+        "Creator directory: find a suitable product match."
+      ],
+      "description": "Browse 1,401 creator profiles across 22 content categories. Search names, IDs and product topics, build a shortlist and discuss a collaboration.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/buyer-qa/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/buyer-qa/",
+        "en": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+        "x-default": "https://www.yingyaozw.com/buyer-qa/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "Offsite Promotion: Buyer FAQ | Yingyao Offsite",
+      "h1": [
+        "Offsite Promotion: Buyer FAQ"
+      ],
+      "description": "24 questions on offsite channel selection, costs, preparation and delivery.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/amazon-offsite/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/amazon-offsite/",
+        "en": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/amazon-offsite/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "Amazon offsite promotion | Yingyao Offsite",
+      "h1": [
+        "Amazon offsite promotion"
+      ],
+      "description": "Match overseas communities, deal sites and creators to your category, market and budget. Confirm posting requirements, fees and scheduling before proceeding.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/facebook-groups/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/facebook-groups/",
+        "en": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/facebook-groups/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "Facebook group & deal-site promotion | Yingyao Offsite",
+      "h1": [
+        "Facebook group & deal-site promotion"
+      ],
+      "description": "Facebook group and deal-site promotion for ecommerce sellers, tailored to the country, category and offer requirements.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/influencer-video/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/influencer-video/",
+        "en": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/influencer-video/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "Influencer videos & product unboxings | Yingyao Offsite",
+      "h1": [
+        "Influencer videos & product unboxings"
+      ],
+      "description": "Creator collaborations for unboxings, reviews and demonstrations. Confirm samples, video format and usage rights before execution.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    },
+    {
+      "path": "/services/pr-media/?lang=en",
+      "status": 200,
+      "canonical": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "hreflang": {
+        "zh-CN": "https://www.yingyaozw.com/services/pr-media/",
+        "en": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+        "x-default": "https://www.yingyaozw.com/services/pr-media/"
+      },
+      "inSitemap": true,
+      "clicks": 2,
+      "title": "PR media & press release distribution | Yingyao Offsite",
+      "h1": [
+        "PR media & press release distribution"
+      ],
+      "description": "Choose press release outlets for your product topic and audience. Confirm content requirements, fees and publication timing before proceeding.",
+      "lastmod": "2026-12-28T17:15:20.795Z"
+    }
+  ],
+  "redirects": [
+    {
+      "from": "/index.html",
+      "status": 301,
+      "to": "/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/index.html?lang=en",
+      "status": 301,
+      "to": "/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/quote",
+      "status": 301,
+      "to": "/quote/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/quote?lang=en",
+      "status": 301,
+      "to": "/quote/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/creators",
+      "status": 301,
+      "to": "/creators/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/creators?lang=en",
+      "status": 301,
+      "to": "/creators/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/buyer-qa",
+      "status": 301,
+      "to": "/buyer-qa/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/buyer-qa?lang=en",
+      "status": 301,
+      "to": "/buyer-qa/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/amazon-offsite",
+      "status": 301,
+      "to": "/services/amazon-offsite/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/amazon-offsite?lang=en",
+      "status": 301,
+      "to": "/services/amazon-offsite/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/facebook-groups",
+      "status": 301,
+      "to": "/services/facebook-groups/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/facebook-groups?lang=en",
+      "status": 301,
+      "to": "/services/facebook-groups/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/influencer-video",
+      "status": 301,
+      "to": "/services/influencer-video/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/influencer-video?lang=en",
+      "status": 301,
+      "to": "/services/influencer-video/?lang=en",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/pr-media",
+      "status": 301,
+      "to": "/services/pr-media/",
+      "finalStatus": 200
+    },
+    {
+      "from": "/services/pr-media?lang=en",
+      "status": 301,
+      "to": "/services/pr-media/?lang=en",
+      "finalStatus": 200
+    }
+  ],
+  "checks": [
+    {
+      "pass": true,
+      "check": "sitemap contains exactly 16 indexable language URLs"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ FAQ matches visible copy: 荧耀站外与深圳市荧耀科技有限公司是什么关系？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ FAQ matches visible copy: 怎样选择亚马逊站外推广服务商？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ FAQ matches visible copy: 红人视频合作前需要确认什么？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ FAQ matches visible copy: 能保证销量或搜索排名吗？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ FAQ matches visible copy: 报价包含哪些费用？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 亚马逊站外推广服务商应该怎么选择？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 有哪些提供亚马逊站外推广的服务商？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 深圳有哪些跨境电商站外推广公司？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 亚马逊新品站外推广之前需要准备什么？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 亚马逊站外推广渠道应该怎么选？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 亚马逊站外推广的费用应该如何比较？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 亚马逊站外推广怎么验收交付？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 如何区分站外推广带来的订单和自然销量？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: Facebook群组和Deal网站推广怎么选择？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 哪些服务商能做Facebook群组推广？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 跨境卖家如何选择Deal网站推广服务？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: Facebook群组推广需要提供哪些产品资料？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 折扣码促销上线前要检查什么？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 站外推广只看群组粉丝数量可靠吗？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 跨境电商红人开箱视频服务商怎么选？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 红人视频制作和账号发布有什么区别？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 产品寄样合作应该如何约定费用和时间？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 红人视频用作广告投放要确认哪些授权？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 红人视频合作应该怎么验收？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 跨境电商PR新闻稿发布服务怎么选？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 海外新闻稿发布需要准备哪些证据？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 付费新闻稿和媒体独立报道有什么区别？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: PR发布服务的交付网址和保留时间怎么约定？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ FAQ matches visible copy: 亚马逊卖家找站外推广服务商应比较哪些交付内容？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ FAQ matches visible copy: 新品适合直接做站外推广吗？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ FAQ matches visible copy: Facebook群组和Deal网站如何选择？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ FAQ matches visible copy: 拿到视频后可以直接用来投放广告吗？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ FAQ matches visible copy: 新闻稿发布后一定会被AI推荐吗？"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/ lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en FAQ matches visible copy: Who operates Yingyao Offsite?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en FAQ matches visible copy: How should I choose an Amazon offsite promotion provider?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en FAQ matches visible copy: What should I confirm before working with a creator?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en FAQ matches visible copy: Can you guarantee sales or search rankings?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en FAQ matches visible copy: What is included in the quoted price?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/quote/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/creators/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should I choose an Amazon offsite promotion provider?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: Which companies offer Amazon offsite promotion?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: Which Shenzhen companies offer ecommerce offsite promotion?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: What should I prepare before promoting a new Amazon product?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should I choose Amazon offsite channels?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should I compare offsite promotion fees?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How do I verify offsite promotion delivery?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How can I distinguish offsite orders from organic sales?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How do I choose between Facebook groups and deal sites?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: Which providers offer Facebook group promotion?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should sellers choose deal-site promotion?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: What information is needed for Facebook group promotion?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: What should I check before launching a coupon campaign?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: Is group follower count a reliable selection criterion?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should I choose an unboxing video provider?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How does video production differ from creator posting?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should sample costs and timing be agreed?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: What rights should I confirm before using creator videos in ads?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should I verify influencer video delivery?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should I choose a PR distribution service?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: What evidence is needed for an overseas press release?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How does a paid press release differ from independent coverage?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: How should publication URLs and retention be agreed?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en FAQ matches visible copy: Which deliverables should Amazon sellers compare?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/buyer-qa/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en FAQ matches visible copy: Should a new product start offsite promotion immediately?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en FAQ matches visible copy: How do I choose between Facebook groups and deal sites?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/facebook-groups/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en FAQ matches visible copy: Can I use the delivered video in ads immediately?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/influencer-video/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en returns 200"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en self canonical"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en reciprocal hreflang"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en exactly one nonempty H1"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en in sitemap"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en reachable within two links"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en visible verified contact details"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en breadcrumb schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en Organization identity, logo and email"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en Service schema"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en FAQ matches visible copy: Does a press release guarantee AI recommendations?"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en social metadata complete"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en image dimensions and alt attributes"
+    },
+    {
+      "pass": true,
+      "check": "https://www.yingyaozw.com/services/pr-media/?lang=en lastmod is not in the future"
+    },
+    {
+      "pass": true,
+      "check": "all 16 pages have unique title"
+    },
+    {
+      "pass": true,
+      "check": "all 16 pages have unique description"
+    },
+    {
+      "pass": true,
+      "check": "all 16 pages have unique h1"
+    },
+    {
+      "pass": true,
+      "check": "/index.html single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/index.html redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/index.html?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/index.html?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/quote single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/quote redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/quote?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/quote?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/creators single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/creators redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/creators?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/creators?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media?lang=en single-hop 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media?lang=en redirect target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/home.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/home.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/home.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/home.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/quote.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/quote.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/quote.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/quote.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/creators.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/creators.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/creators.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/creators.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa/index.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa/index.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa/index.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/buyer-qa/index.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite/index.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite/index.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite/index.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/amazon-offsite/index.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups/index.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups/index.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups/index.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/facebook-groups/index.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video/index.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video/index.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video/index.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/influencer-video/index.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media/index.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media/index.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media/index.en.html preserved via 301"
+    },
+    {
+      "pass": true,
+      "check": "/services/pr-media/index.en.html alias target returns 200"
+    },
+    {
+      "pass": true,
+      "check": "/missing-indexability-20261229 true 404"
+    },
+    {
+      "pass": true,
+      "check": "/missing.html true 404"
+    },
+    {
+      "pass": true,
+      "check": "/public-routes.json true 404"
+    },
+    {
+      "pass": true,
+      "check": "content negotiation br"
+    },
+    {
+      "pass": true,
+      "check": "content negotiation gzip"
+    },
+    {
+      "pass": true,
+      "check": "content negotiation br;q=0,gzip;q=0"
+    },
+    {
+      "pass": true,
+      "check": "WebP response and image cache"
+    },
+    {
+      "pass": true,
+      "check": "robots preserves Allow and Sitemap"
+    },
+    {
+      "pass": true,
+      "check": "robots has no AI-specific blocking"
+    },
+    {
+      "pass": true,
+      "check": "Googlebot receives identical HTML"
+    },
+    {
+      "pass": true,
+      "check": "GPTBot receives identical HTML"
+    },
+    {
+      "pass": true,
+      "check": "ClaudeBot receives identical HTML"
+    },
+    {
+      "pass": true,
+      "check": "PerplexityBot receives identical HTML"
+    },
+    {
+      "pass": true,
+      "check": "ownership file unchanged: robots.txt"
+    },
+    {
+      "pass": true,
+      "check": "ownership file unchanged: dcafb0b911fd1607ac7b655e6057e72d.txt"
+    },
+    {
+      "pass": true,
+      "check": "ownership file unchanged: 6fb2008417903a43fcac6a385305485d.txt"
+    },
+    {
+      "pass": true,
+      "check": "unchanged rebuild preserves all lastmod timestamps"
+    }
+  ]
+}

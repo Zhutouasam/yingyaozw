@@ -1,0 +1,669 @@
+{
+  "checkedAt": "2026-12-28T17:34:14.998943+00:00",
+  "redirects": [
+    {
+      "url": "http://yingyaozw.com/index.html",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/index.html?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "resolved": "https://www.yingyaozw.com/?lang=en",
+      "expected": "https://www.yingyaozw.com/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/index.html?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/quote",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/quote?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "resolved": "https://www.yingyaozw.com/quote/?lang=en",
+      "expected": "https://www.yingyaozw.com/quote/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/quote?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/creators",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/creators?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "resolved": "https://www.yingyaozw.com/creators/?lang=en",
+      "expected": "https://www.yingyaozw.com/creators/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/creators?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/buyer-qa",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/buyer-qa?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "expected": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/buyer-qa?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/services/facebook-groups",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/services/facebook-groups?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/services/facebook-groups?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/services/pr-media",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/services/pr-media?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://yingyaozw.com/services/pr-media?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/index.html",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/index.html?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "resolved": "https://www.yingyaozw.com/?lang=en",
+      "expected": "https://www.yingyaozw.com/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/index.html?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/quote",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/quote?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "resolved": "https://www.yingyaozw.com/quote/?lang=en",
+      "expected": "https://www.yingyaozw.com/quote/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/quote?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/creators",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/creators?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "resolved": "https://www.yingyaozw.com/creators/?lang=en",
+      "expected": "https://www.yingyaozw.com/creators/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/creators?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/buyer-qa",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/buyer-qa?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "expected": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/buyer-qa?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/services/facebook-groups",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/services/facebook-groups?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/services/facebook-groups?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/services/pr-media",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/services/pr-media?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "http://www.yingyaozw.com/services/pr-media?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/index.html",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/index.html?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/?lang=en",
+      "resolved": "https://www.yingyaozw.com/?lang=en",
+      "expected": "https://www.yingyaozw.com/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/index.html?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/quote",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/quote?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/?lang=en",
+      "resolved": "https://www.yingyaozw.com/quote/?lang=en",
+      "expected": "https://www.yingyaozw.com/quote/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/quote?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/creators",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/creators?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/?lang=en",
+      "resolved": "https://www.yingyaozw.com/creators/?lang=en",
+      "expected": "https://www.yingyaozw.com/creators/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/creators?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/buyer-qa",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/buyer-qa?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "expected": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/buyer-qa?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/services/facebook-groups",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/services/facebook-groups?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/services/facebook-groups?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/services/pr-media",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/services/pr-media?lang=en",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://yingyaozw.com/services/pr-media?lang=zh",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/index.html",
+      "status": 301,
+      "location": "/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/index.html?lang=en",
+      "status": 301,
+      "location": "/?lang=en",
+      "resolved": "https://www.yingyaozw.com/?lang=en",
+      "expected": "https://www.yingyaozw.com/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/index.html?lang=zh",
+      "status": 301,
+      "location": "/",
+      "resolved": "https://www.yingyaozw.com/",
+      "expected": "https://www.yingyaozw.com/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/quote",
+      "status": 301,
+      "location": "/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/quote?lang=en",
+      "status": 301,
+      "location": "/quote/?lang=en",
+      "resolved": "https://www.yingyaozw.com/quote/?lang=en",
+      "expected": "https://www.yingyaozw.com/quote/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/quote?lang=zh",
+      "status": 301,
+      "location": "/quote/",
+      "resolved": "https://www.yingyaozw.com/quote/",
+      "expected": "https://www.yingyaozw.com/quote/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators",
+      "status": 301,
+      "location": "/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators?lang=en",
+      "status": 301,
+      "location": "/creators/?lang=en",
+      "resolved": "https://www.yingyaozw.com/creators/?lang=en",
+      "expected": "https://www.yingyaozw.com/creators/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators?lang=zh",
+      "status": 301,
+      "location": "/creators/",
+      "resolved": "https://www.yingyaozw.com/creators/",
+      "expected": "https://www.yingyaozw.com/creators/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/buyer-qa",
+      "status": 301,
+      "location": "/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/buyer-qa?lang=en",
+      "status": 301,
+      "location": "/buyer-qa/?lang=en",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "expected": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/buyer-qa?lang=zh",
+      "status": 301,
+      "location": "/buyer-qa/",
+      "resolved": "https://www.yingyaozw.com/buyer-qa/",
+      "expected": "https://www.yingyaozw.com/buyer-qa/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/facebook-groups",
+      "status": 301,
+      "location": "/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/facebook-groups?lang=en",
+      "status": 301,
+      "location": "/services/facebook-groups/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/facebook-groups?lang=zh",
+      "status": 301,
+      "location": "/services/facebook-groups/",
+      "resolved": "https://www.yingyaozw.com/services/facebook-groups/",
+      "expected": "https://www.yingyaozw.com/services/facebook-groups/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/pr-media",
+      "status": 301,
+      "location": "/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/pr-media?lang=en",
+      "status": 301,
+      "location": "/services/pr-media/?lang=en",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "expected": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "finalStatus": 200,
+      "passed": true
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/pr-media?lang=zh",
+      "status": 301,
+      "location": "/services/pr-media/",
+      "resolved": "https://www.yingyaozw.com/services/pr-media/",
+      "expected": "https://www.yingyaozw.com/services/pr-media/",
+      "finalStatus": 200,
+      "passed": true
+    }
+  ],
+  "admin": [
+    {
+      "url": "https://www.yingyaozw.com/admin1101",
+      "status": 200,
+      "finalUrl": "https://www.yingyaozw.com/admin1101/login?returnTo=%2F",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:8081/admin1101",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:8081/admin1101/login?returnTo=%2F",
+      "passed": true
+    }
+  ],
+  "passed": 72,
+  "failed": 0
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/",
+    "file": "home.html"
+  },
+  {
+    "path": "/quote/",
+    "file": "quote.html"
+  },
+  {
+    "path": "/creators/",
+    "file": "creators.html"
+  },
+  {
+    "path": "/buyer-qa/",
+    "file": "buyer-qa/index.html"
+  },
+  {
+    "path": "/services/amazon-offsite/",
+    "file": "services/amazon-offsite/index.html"
+  },
+  {
+    "path": "/services/facebook-groups/",
+    "file": "services/facebook-groups/index.html"
+  },
+  {
+    "path": "/services/influencer-video/",
+    "file": "services/influencer-video/index.html"
+  },
+  {
+    "path": "/services/pr-media/",
+    "file": "services/pr-media/index.html"
+  }
+]

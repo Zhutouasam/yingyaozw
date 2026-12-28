@@ -1,0 +1,32 @@
+{
+  "websiteDeployed": true,
+  "urlMapAwaitingApproval": false,
+  "temporaryPreviewStopped": true,
+  "backendImage": "yingyao-admin-v2-app:533d425715db",
+  "containersRemoved": 20,
+  "containersKept": 6,
+  "backendTestsPassed": 54,
+  "pageChecksPassed": 350,
+  "edgeChecksPassed": 72,
+  "browserErrors": [],
+  "urlMapApproved": true,
+  "deployedAt": "2026-12-28T17:30:10.893993+00:00",
+  "updatedAt": "2026-12-28T18:18:40.982227+00:00",
+  "activeRelease": "/opt/yingyao-offsite/releases/20261229-indexability",
+  "rollbackBackup": "/opt/yingyao-backups/indexability-20261229-013007",
+  "candidatePageChecksPassed": 351,
+  "liveRedirectChecksPassed": 72,
+  "noonSubsitesPassed": 5,
+  "verificationFilesUnchanged": true,
+  "externalVerification": {
+    "pageSpeed": "incomplete: API 429 quota=0; web Unable to resolve",
+    "richResults": "incomplete: Something went wrong / Log in and try again",
+    "scoresAvailable": false,
+    "officialRichResultsPassed": false
+  },
+  "remaining": [
+    "负责人登录 Google 官方工具重跑 PageSpeed 和富媒体结果测试，保存实际结果",
+    "负责人在 GSC 重新提交 sitemap，并对改动的核心规范网址请求编入索引",
+    "选定邮件服务商后提供 MX/SPF/DKIM/DMARC 正式值"
+  ]
+}

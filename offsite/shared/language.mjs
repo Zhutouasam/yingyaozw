@@ -1,3 +1,5 @@
+import { canonicalHref } from './site-routes.mjs'
+import { siteEnglish } from './translations/site-en.mjs'
 import { english } from './translations/en.mjs'
 
 let serverLanguage = 'zh'
@@ -16,7 +18,7 @@ export function format(pattern, values, language = getLanguage()) {
 export function t(value, language = getLanguage()) {
   if (language !== 'en' || typeof value !== 'string') return value
   const key = value.trim().replace(/\s+/g, ' ')
-  const translated = Object.hasOwn(english, key) ? english[key] : undefined
+  const translated = siteEnglish[key] || (Object.hasOwn(english, key) ? english[key] : undefined)
   if (!translated) return value
   return value.replace(value.trim(), translated)
 }
@@ -27,11 +29,12 @@ export function languageHref(href, language = getLanguage()) {
   const url = new URL(href, 'https://www.yingyaozw.com')
   if (normalizeLanguage(language) === 'en') url.searchParams.set('lang', 'en')
   else url.searchParams.delete('lang')
-  return url.pathname + url.search + url.hash
+  return canonicalHref(url.pathname + url.search + url.hash)
 }
 
 export function switchLanguageHref(href, language) {
   const url = new URL(href, 'https://www.yingyaozw.com')
-  url.searchParams.set('lang', normalizeLanguage(language))
-  return url.pathname + url.search + url.hash
+  if (normalizeLanguage(language) === 'en') url.searchParams.set('lang', 'en')
+  else url.searchParams.delete('lang')
+  return canonicalHref(url.pathname + url.search + url.hash)
 }
