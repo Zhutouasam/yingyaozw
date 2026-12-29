@@ -137,8 +137,8 @@ export default function Home() {
           <div className="hero-copy">
             <span className="home-kicker">
               <i />{t("美国本土 · 品类匹配 · 定制推广")}</span>
-            <h1 id="home-title">{t("站外推广服务商")}<br />
-              <span>{t("荧耀站外")}</span>
+            <h1 id="home-title">{t("让好产品，")}<br />
+              <span>{t("被更多人看见。")}</span>
             </h1>
             <p>
               <strong>{t("为你的品类，找到适合的群组与红人。")}</strong>
