@@ -1,5 +1,11 @@
 # 荧耀站外官网：项目说明与 Agent 交接主文档
 
+## 2026-12-29 恢复首页原品牌口号
+
+- 首页首屏恢复原有两行：`让好产品，` / `被更多人看见。`；英文恢复 `Great products.` / `A wider audience.`，保持原样式和换行。不得为 SEO 关键词或品牌名替换这一品牌口号。
+- 原因：`723430d` 的索引/品牌信息优化修改了首页 H1。此次仅恢复首屏文案，保留现有搜索元信息、canonical/hreflang、sitemap/lastmod、301、robots/llms、验证文件及 IndexNow。
+- 已上线 `20261229-home-hero-restored`；63 项后端测试、线上双语四档宽度 8 组浏览器验证通过。此次真实内容更新自动通知 IndexNow，16 条 URL 返回 200。
+
 ## 2026-12-29 IndexNow 通知接入（官网线上已启用）
 
 - 已上线 `/opt/yingyao-offsite/releases/20261229-indexnow`；[IndexNow 交付与验收](offsite/docs/indexnow-20261229/README.md)。首次部署事件 POST 官方接口返回 202，当前 sitemap 16 条全部提交并在线 200。
