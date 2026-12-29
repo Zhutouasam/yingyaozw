@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-29T08:52:06.077Z",
+  "reason": "deployment",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "fingerprint": "50a4083a919520847f0133748e186f0f6a232a7f2403a45ffe291fc0725d593e",
+  "payload": {
+    "host": "www.yingyaozw.com",
+    "key": "ccc7b950d47b47d79c4c9c8c71136b18",
+    "keyLocation": "https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt",
+    "urlList": [
+      "https://www.yingyaozw.com/",
+      "https://www.yingyaozw.com/?lang=en",
+      "https://www.yingyaozw.com/quote/",
+      "https://www.yingyaozw.com/quote/?lang=en",
+      "https://www.yingyaozw.com/creators/",
+      "https://www.yingyaozw.com/creators/?lang=en",
+      "https://www.yingyaozw.com/buyer-qa/",
+      "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "https://www.yingyaozw.com/services/amazon-offsite/",
+      "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "https://www.yingyaozw.com/services/facebook-groups/",
+      "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "https://www.yingyaozw.com/services/influencer-video/",
+      "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "https://www.yingyaozw.com/services/pr-media/",
+      "https://www.yingyaozw.com/services/pr-media/?lang=en"
+    ]
+  }
+}

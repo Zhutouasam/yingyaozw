@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "start": "node --env-file-if-exists=.env server/index.mjs",
     "test:backend": "node --test server/*.test.mjs",
-    "sync:pricing": "node scripts/sync-snow123.mjs"
+    "sync:pricing": "node scripts/sync-snow123.mjs",
+    "indexnow:submit": "node --env-file-if-exists=.env scripts/indexnow.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

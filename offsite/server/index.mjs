@@ -1,4 +1,6 @@
 import { publicRoutes, canonicalHref } from '../shared/site-routes.mjs'
+import { indexNowConfig } from '../shared/indexnow-config.mjs'
+import { startIndexNowNotifications } from './indexnow.mjs'
 import { servicePages, servicePath } from '../shared/public-content.mjs'
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
@@ -41,6 +43,13 @@ export function createWebsiteServer(options = {}) {
     } catch {
       res.writeHead(400)
       res.end()
+      return
+    }
+    // IndexNow ownership proof is independent of page/language canonicalization.
+    if (pathname === `/${indexNowConfig.key}.txt`) {
+      const body = indexNowConfig.key + '\n'
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Length': Buffer.byteLength(body) })
+      res.end(req.method === 'HEAD' ? undefined : body)
       return
     }
     if (pathname.startsWith('/data/')) {
@@ -108,8 +117,13 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
   const { server } = createWebsiteServer()
   const port = Number(process.env.PORT || 4173),
     host = process.env.HOST || '127.0.0.1'
-  server.listen(port, host, () =>
+  server.listen(port, host, () => {
     console.log(`荧耀站外: http://${host}:${port}\n管理后台: http://${host}:${port}/admin`)
-  )
+    const stopIndexNow = startIndexNowNotifications({
+      assets: resolve(projectRoot, 'dist'),
+      publicDbPath: process.env.PUBLIC_CONTENT_DB_PATH || process.env.PRICING_DB_PATH
+    })
+    server.once('close', stopIndexNow)
+  })
   for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => server.close(() => process.exit(0)))
 }
