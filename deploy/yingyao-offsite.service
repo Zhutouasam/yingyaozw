@@ -17,6 +17,8 @@ Environment=PORT=4173
 Environment=PUBLIC_ORIGIN=https://www.yingyaozw.com
 Environment=PRICING_DB_PATH=/opt/yingyao-offsite/data/pricing.sqlite
 Environment=PUBLIC_CONTENT_DB_PATH=/opt/yingyao-offsite/data/public-content.sqlite
+Environment=INDEXNOW_ENABLED=true
+Environment=INDEXNOW_STATE_DIR=/opt/yingyao-offsite/data/indexnow
 ExecStart=/usr/bin/node server/index.mjs
 Restart=always
 RestartSec=3

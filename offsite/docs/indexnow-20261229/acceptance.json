@@ -1,0 +1,584 @@
+{
+  "completedAt": "2026-12-29T08:54:36.016505+00:00",
+  "release": "/opt/yingyao-offsite/releases/20261229-indexnow",
+  "key": "ccc7b950d47b47d79c4c9c8c71136b18",
+  "firstStatus": 202,
+  "firstResponseTime": "2026-12-29T08:52:12.688Z",
+  "urlList": [
+    "https://www.yingyaozw.com/",
+    "https://www.yingyaozw.com/?lang=en",
+    "https://www.yingyaozw.com/quote/",
+    "https://www.yingyaozw.com/quote/?lang=en",
+    "https://www.yingyaozw.com/creators/",
+    "https://www.yingyaozw.com/creators/?lang=en",
+    "https://www.yingyaozw.com/buyer-qa/",
+    "https://www.yingyaozw.com/buyer-qa/?lang=en",
+    "https://www.yingyaozw.com/services/amazon-offsite/",
+    "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+    "https://www.yingyaozw.com/services/facebook-groups/",
+    "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+    "https://www.yingyaozw.com/services/influencer-video/",
+    "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+    "https://www.yingyaozw.com/services/pr-media/",
+    "https://www.yingyaozw.com/services/pr-media/?lang=en"
+  ],
+  "http": [
+    {
+      "url": "https://www.yingyaozw.com/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "4957d279c0a2ae9c27e3167840de2e861de87e92902ef2382987b657d5d71537"
+    },
+    {
+      "url": "https://www.yingyaozw.com/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "43c3c80132eb505261eeb60a2b9ea2162c782313b7895a1e224eb1a1c3e31bc4"
+    },
+    {
+      "url": "https://www.yingyaozw.com/quote/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "4e0067bd646f659470d96354d76f11f277c365ca606da4950f0833e6ff92e704"
+    },
+    {
+      "url": "https://www.yingyaozw.com/quote/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "88064ca9fac47be508814a10cd4f9478e3230d692810b10a501ef48a660d85e9"
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "55bbc2e080d02526c1f4fa6f4bb17270e7c78d70aa26d47a096902c468ef8f11"
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "aed02c3c4c5f7ac90e632ffd599dafa003d881c3cf43c005db7b342354754fe8"
+    },
+    {
+      "url": "https://www.yingyaozw.com/buyer-qa/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "185d3b71e6b5342c9c78ff546e61e973c4d627ef7e4c568c23d7967327514442"
+    },
+    {
+      "url": "https://www.yingyaozw.com/buyer-qa/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "7017167e05a58cdb8e54ad1c84fd6875a3f21610843659afe39f880dc91d8056"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/amazon-offsite/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8c7e73395ac74eb1e66851d61a0ed88061ed13a60dd8efe135f15aef47c1cb1e"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/amazon-offsite/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "cec207e45eb593a2464171ebd4f5e8b054125e0eb77f910a303a5f7fd94f4924"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/facebook-groups/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "5947a355d28ac720d942c76dcf44aec5a78c1e8600521d3a513c3088a900d700"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/facebook-groups/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "a07fc3ffcbbe2a7b237124b6431a5c09e84ef3cc1b77a3214847fc141abb3475"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/influencer-video/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "43d9c1787c6ae02e7775e11bb292626e130f55f302af16c976ca9e7fa625046d"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/influencer-video/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "d9129bf09ff8699be205d795d6d0500ef0c05288ec493b23ba70af0382ed714c"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/pr-media/",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "2fe6a3243162600cacd7b29e4b97e53fb823fa9b2d617f25e127320bd8a0a627"
+    },
+    {
+      "url": "https://www.yingyaozw.com/services/pr-media/?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "59e6eb439569346193ef0537bfd7eb8c35e5f16dca9789636e567c8a94ed30b0"
+    },
+    {
+      "url": "https://www.yingyaozw.com/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "application/xml; charset=utf-8",
+      "sha256": "26ce00ce5177d90a762d2d92e85abe0174cb998d9d1cf0d718772a0167390193"
+    },
+    {
+      "url": "https://www.yingyaozw.com/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "a722375f85c830dd908367e4905c5b60b9f56656c070f6c90c6beec3b2cb07f9"
+    },
+    {
+      "url": "https://www.yingyaozw.com/llms.txt",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "24a5e7412946dcc2a1f0ff2a0ce5212f8e84d45fd48516d33f4e0097600cd7ea"
+    },
+    {
+      "url": "https://www.yingyaozw.com/api/catalog",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "sha256": "9df4539e497cddeb6311ea117772fbf6836d20c5cd40527238e8d3c103113b0a"
+    },
+    {
+      "url": "https://www.yingyaozw.com/api/home",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json; charset=utf-8",
+      "sha256": "3b43fa82d79c45d849f7219bd5c71651b3cf63a9491928266b4f0d5506e78ec9"
+    },
+    {
+      "url": "https://www.yingyaozw.com/dcafb0b911fd1607ac7b655e6057e72d.txt",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "4627ffdace40a7ccb8fe76c75f6874d93e08a61560d8c8906586b0ce03c3bc94"
+    },
+    {
+      "url": "https://www.yingyaozw.com/googlee56ae85158104476.html",
+      "method": "GET",
+      "status": 404,
+      "location": null,
+      "contentType": null,
+      "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "url": "https://www.yingyaozw.com/6fb2008417903a43fcac6a385305485d.txt",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "630908f7266e7a9d810809fb42b305217488caf399265565c1b85b5eab017062"
+    },
+    {
+      "url": "https://www.yingyaozw.com/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "application/xml; charset=utf-8",
+      "sha256": "26ce00ce5177d90a762d2d92e85abe0174cb998d9d1cf0d718772a0167390193"
+    }
+  ],
+  "keyChecks": [
+    {
+      "url": "https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "2a5082a6d085c79c40fffa0015908895dea836e43593b6d07143ef80701192e3"
+    },
+    {
+      "url": "https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt?lang=en",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "2a5082a6d085c79c40fffa0015908895dea836e43593b6d07143ef80701192e3"
+    },
+    {
+      "url": "https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt?lang=zh",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "2a5082a6d085c79c40fffa0015908895dea836e43593b6d07143ef80701192e3"
+    },
+    {
+      "url": "https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt?lang=fr&from=acceptance",
+      "method": "GET",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "2a5082a6d085c79c40fffa0015908895dea836e43593b6d07143ef80701192e3"
+    },
+    {
+      "url": "https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt",
+      "method": "HEAD",
+      "status": 200,
+      "location": null,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "redirects": [
+    {
+      "url": "https://www.yingyaozw.com/quote",
+      "status": 301,
+      "location": "/quote/"
+    },
+    {
+      "url": "https://www.yingyaozw.com/quote.html",
+      "status": 301,
+      "location": "/quote/"
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators",
+      "status": 301,
+      "location": "/creators/"
+    },
+    {
+      "url": "https://www.yingyaozw.com/creators.en.html",
+      "status": 301,
+      "location": "/creators/?lang=en"
+    },
+    {
+      "url": "http://yingyaozw.com/quote",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/quote/"
+    },
+    {
+      "url": "https://yingyaozw.com/creators/",
+      "status": 301,
+      "location": "https://www.yingyaozw.com/creators/"
+    }
+  ],
+  "existingFileChanges": [
+    "server/index.mjs"
+  ],
+  "checks": [
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/quote/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/quote/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/creators/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/creators/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/buyer-qa/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/buyer-qa/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/amazon-offsite/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/amazon-offsite/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/facebook-groups/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/facebook-groups/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/influencer-video/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/influencer-video/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/pr-media/"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/services/pr-media/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/sitemap.xml"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/robots.txt"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/llms.txt"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/api/catalog"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/api/home"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/dcafb0b911fd1607ac7b655e6057e72d.txt"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/googlee56ae85158104476.html"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/6fb2008417903a43fcac6a385305485d.txt"
+    },
+    {
+      "ok": true,
+      "message": "Unchanged HTTP status and body: https://www.yingyaozw.com/sitemap.xml"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/quote/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/quote/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/creators/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/creators/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/buyer-qa/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/buyer-qa/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/amazon-offsite/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/amazon-offsite/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/facebook-groups/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/facebook-groups/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/influencer-video/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/influencer-video/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/pr-media/"
+    },
+    {
+      "ok": true,
+      "message": "Sitemap URL direct 200: https://www.yingyaozw.com/services/pr-media/?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Key plain text direct 200: https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt"
+    },
+    {
+      "ok": true,
+      "message": "Key plain text direct 200: https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt?lang=en"
+    },
+    {
+      "ok": true,
+      "message": "Key plain text direct 200: https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt?lang=zh"
+    },
+    {
+      "ok": true,
+      "message": "Key plain text direct 200: https://www.yingyaozw.com/ccc7b950d47b47d79c4c9c8c71136b18.txt?lang=fr&from=acceptance"
+    },
+    {
+      "ok": true,
+      "message": "Key HEAD 200"
+    },
+    {
+      "ok": true,
+      "message": "Physical ownership file: public/ccc7b950d47b47d79c4c9c8c71136b18.txt"
+    },
+    {
+      "ok": true,
+      "message": "Physical ownership file: dist/ccc7b950d47b47d79c4c9c8c71136b18.txt"
+    },
+    {
+      "ok": true,
+      "message": "Existing 301 preserved: https://www.yingyaozw.com/quote"
+    },
+    {
+      "ok": true,
+      "message": "Existing 301 preserved: https://www.yingyaozw.com/quote.html"
+    },
+    {
+      "ok": true,
+      "message": "Existing 301 preserved: https://www.yingyaozw.com/creators"
+    },
+    {
+      "ok": true,
+      "message": "Existing 301 preserved: https://www.yingyaozw.com/creators.en.html"
+    },
+    {
+      "ok": true,
+      "message": "Existing 301 preserved: http://yingyaozw.com/quote"
+    },
+    {
+      "ok": true,
+      "message": "Existing 301 preserved: https://yingyaozw.com/creators/"
+    },
+    {
+      "ok": true,
+      "message": "All existing server/shared/public/dist files unchanged except IndexNow route/startup additions"
+    },
+    {
+      "ok": true,
+      "message": "Existing infrastructure/redirect configuration unchanged: /opt/yingyao-static/nginx/default.conf"
+    },
+    {
+      "ok": true,
+      "message": "Existing infrastructure/redirect configuration unchanged: /opt/yingyao-static/nginx/security-headers.conf"
+    },
+    {
+      "ok": true,
+      "message": "Existing infrastructure/redirect configuration unchanged: /etc/systemd/system/yingyao-offsite.service"
+    },
+    {
+      "ok": true,
+      "message": "Real first POST accepted with 200/202"
+    },
+    {
+      "ok": true,
+      "message": "First POST triggered automatically by deployment"
+    },
+    {
+      "ok": true,
+      "message": "Exact requested payload with all 16 live sitemap URLs"
+    },
+    {
+      "ok": true,
+      "message": "Installed manual command succeeds and skips unchanged public content"
+    },
+    {
+      "ok": true,
+      "message": "Manual command made no duplicate POST"
+    },
+    {
+      "ok": true,
+      "message": "Live file watcher works and suppresses a file event with unchanged content"
+    },
+    {
+      "ok": true,
+      "message": "Live file event made no duplicate POST"
+    },
+    {
+      "ok": true,
+      "message": "Website service remains active/running"
+    },
+    {
+      "ok": true,
+      "message": "Production event notifications enabled with persistent state"
+    }
+  ],
+  "manualCommand": "yingyao-indexnow",
+  "manualSkippedUnchanged": true,
+  "liveWatcherSkippedUnchanged": true,
+  "actualPostCount": 1,
+  "service": "MainPID=1486371\nNRestarts=0\nActiveState=active\nSubState=running\n",
+  "tests": {
+    "backendPassed": 63,
+    "backendFailed": 0,
+    "indexnowPassed": 9
+  }
+}

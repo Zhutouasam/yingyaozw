@@ -1,5 +1,12 @@
 # 荧耀站外官网：项目说明与 Agent 交接主文档
 
+## 2026-12-29 IndexNow 通知接入（官网线上已启用）
+
+- 已上线 `/opt/yingyao-offsite/releases/20261229-indexnow`；[IndexNow 交付与验收](offsite/docs/indexnow-20261229/README.md)。首次部署事件 POST 官方接口返回 202，当前 sitemap 16 条全部提交并在线 200。
+- 公开 key `ccc7b950d47b47d79c4c9c8c71136b18`；根目录 key 文件直接 200，不经过语言/页面跳转。部署完成和真实公开内容变更触发；内容指纹去重，无定时刷提交。
+- 生产手动命令 `yingyao-indexnow`，持久化状态 `/opt/yingyao-offsite/data/indexnow`。保持 `INDEXNOW_ENABLED=true` 和 `INDEXNOW_STATE_DIR`；后续发布保留模块与 public key。
+- 本次现有 HTML、canonical/hreflang、sitemap/lastmod、301、robots/llms 和验证文件保持不变。IndexNow 源码、部署配置与验收记录均纳入本次版本管理。
+
 ## 2026-12-29 当前生产与主分支同步（优先于历史记录）
 
 - 官网已发布索引与品牌信息优化版本 `20261229-indexability`，统一 HTTPS + www + 页面尾斜杠；保留真实中英文 `?lang=en` 及互指 hreflang。
